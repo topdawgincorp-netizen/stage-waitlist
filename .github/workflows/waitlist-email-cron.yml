@@ -1,9 +1,6 @@
 name: Waitlist reminder emails
 
 on:
-  schedule:
-    # 15:00 UTC daily (~10:00 AM US Eastern)
-    - cron: "0 15 * * *"
   workflow_dispatch:
 
 jobs:

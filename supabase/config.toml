@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.waitlist-email-cron]
 verify_jwt = false
+
+[functions.waitlist-unsubscribe]
+verify_jwt = false

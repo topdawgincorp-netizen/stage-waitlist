@@ -1,8 +1,9 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+﻿import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   buildWaitlistEmail,
   loadMailConfig,
-  sendResendEmail,
+  loadSmtpConfig,
+  sendSmtpEmail,
   type WaitlistEmailKind
 } from "../_shared/waitlist-mail.ts";
 
@@ -18,69 +19,54 @@ function requireEnv(name: string): string {
   return v;
 }
 
-function utcDayStart(d: Date): Date {
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-}
-
-function isLaunchEveDay(now: Date, releaseAt: Date): boolean {
-  const launchDay = utcDayStart(releaseAt);
-  const eve = new Date(launchDay.getTime() - 86_400_000);
-  const today = utcDayStart(now);
-  return today.getTime() === eve.getTime();
-}
-
-function isPastMidpoint(createdAt: Date, releaseAt: Date, now: Date): boolean {
-  const span = releaseAt.getTime() - createdAt.getTime();
-  if (span < 7 * 86_400_000) return false;
-  const midpoint = createdAt.getTime() + span / 2;
-  return now.getTime() >= midpoint;
-}
-
-type WaitlistRow = {
+type ClaimedDelivery = {
   id: string;
-  email: string;
+  waitlist_id: string;
+  recipient_email: string;
+  kind: WaitlistEmailKind;
+  due_at: string | null;
+  attempts: number;
+  lease_token: string;
   artist_name: string | null;
-  created_at: string;
-  welcome_sent_at: string | null;
-  mid_reminder_sent_at: string | null;
-  launch_eve_sent_at: string | null;
+  unsubscribe_token: string | null;
 };
 
-async function sendBatch(
-  admin: ReturnType<typeof createClient>,
-  rows: WaitlistRow[],
-  kind: WaitlistEmailKind,
-  mailCfg: ReturnType<typeof loadMailConfig>,
-  resendKey: string,
-  column: "welcome_sent_at" | "mid_reminder_sent_at" | "launch_eve_sent_at"
-): Promise<string[]> {
-  const sentIds: string[] = [];
-  for (const row of rows) {
-    const content = buildWaitlistEmail(kind, mailCfg, {
-      email: row.email,
-      artistName: row.artist_name
-    });
-    const result = await sendResendEmail({
-      apiKey: resendKey,
-      from: mailCfg.fromEmail,
-      to: row.email,
-      ...content
-    });
-    if (!result.ok) {
-      console.error(`waitlist_${kind}_failed`, row.id, result.error);
-      continue;
-    }
-    const { error } = await admin
-      .from("waitlist")
-      .update({ [column]: new Date().toISOString() })
-      .eq("id", row.id);
-    if (error) {
-      console.error(`waitlist_${kind}_stamp_failed`, row.id, error);
-      continue;
-    }
-    sentIds.push(row.id);
+const KIND_TO_WAITLIST_COLUMN: Record<
+  WaitlistEmailKind,
+  "welcome_sent_at" | "mid_reminder_sent_at" | "launch_eve_sent_at"
+> = {
+  welcome: "welcome_sent_at",
+  mid_reminder: "mid_reminder_sent_at",
+  launch_eve: "launch_eve_sent_at"
+};
+
+async function claimDeliveries(admin: ReturnType<typeof createClient>, limit = 10) {
+  const { data, error } = await admin.rpc("claim_waitlist_email_deliveries", {
+    p_limit: limit,
+    p_lease_seconds: 240
+  });
+  if (error) {
+    throw new Error(`claim_failed:${error.code ?? "unknown"}`);
   }
-  return sentIds;
+  return (data ?? []) as ClaimedDelivery[];
+}
+
+async function completeDelivery(
+  admin: ReturnType<typeof createClient>,
+  delivery: ClaimedDelivery,
+  success: boolean,
+  errorMessage?: string
+) {
+  const { data, error } = await admin.rpc("complete_waitlist_email_delivery", {
+    p_delivery_id: delivery.id,
+    p_lease_token: delivery.lease_token,
+    p_success: success,
+    p_error: errorMessage ?? null
+  });
+  if (error) {
+    throw new Error(`complete_failed:${error.code ?? "unknown"}`);
+  }
+  return Boolean(data);
 }
 
 Deno.serve(async (req) => {
@@ -93,9 +79,9 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const resendKey = Deno.env.get("RESEND_API_KEY");
-    if (!resendKey) {
-      return json(503, { ok: false, error: "resend_not_configured" });
+    const smtp = loadSmtpConfig();
+    if (!smtp) {
+      return json(503, { ok: false, error: "smtp_not_configured" });
     }
 
     const admin = createClient(
@@ -103,75 +89,77 @@ Deno.serve(async (req) => {
       requireEnv("SUPABASE_SERVICE_ROLE_KEY")
     );
     const mailCfg = loadMailConfig();
-    const now = new Date();
 
-    const { data: rows, error } = await admin
-      .from("waitlist")
-      .select(
-        "id, email, artist_name, created_at, welcome_sent_at, mid_reminder_sent_at, launch_eve_sent_at"
-      );
+    const metrics = {
+      claimed: 0,
+      sent: 0,
+      failed: 0,
+      lease_conflicts: 0,
+      welcome_sent: 0,
+      mid_sent: 0,
+      launch_eve_sent: 0
+    };
 
-    if (error) {
-      console.error("waitlist_cron_fetch", error);
-      return json(500, { ok: false, error: "fetch_failed" });
+    for (let cycle = 0; cycle < 6; cycle += 1) {
+      const claimed = await claimDeliveries(admin, 8);
+      if (!claimed.length) break;
+      metrics.claimed += claimed.length;
+
+      for (const delivery of claimed) {
+        const content = buildWaitlistEmail(delivery.kind, mailCfg, {
+          email: delivery.recipient_email,
+          artistName: delivery.artist_name,
+          unsubscribeToken: delivery.unsubscribe_token
+        });
+
+        const sendResult = await sendSmtpEmail({
+          smtp,
+          to: delivery.recipient_email,
+          ...content
+        });
+
+        const completed = await completeDelivery(
+          admin,
+          delivery,
+          sendResult.ok,
+          sendResult.error
+        );
+
+        if (!completed) {
+          metrics.lease_conflicts += 1;
+          continue;
+        }
+
+        if (!sendResult.ok) {
+          metrics.failed += 1;
+          continue;
+        }
+
+        metrics.sent += 1;
+        if (delivery.kind === "welcome") metrics.welcome_sent += 1;
+        if (delivery.kind === "mid_reminder") metrics.mid_sent += 1;
+        if (delivery.kind === "launch_eve") metrics.launch_eve_sent += 1;
+
+        const column = KIND_TO_WAITLIST_COLUMN[delivery.kind];
+        await admin
+          .from("waitlist")
+          .update({ [column]: new Date().toISOString() })
+          .eq("id", delivery.waitlist_id)
+          .is(column, null);
+
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
     }
-
-    const all = (rows ?? []) as WaitlistRow[];
-
-    const welcomePending = all.filter((r) => !r.welcome_sent_at);
-    const welcomeIds = await sendBatch(
-      admin,
-      welcomePending,
-      "welcome",
-      mailCfg,
-      resendKey,
-      "welcome_sent_at"
-    );
-    const welcomed = new Set([
-      ...all.filter((r) => r.welcome_sent_at).map((r) => r.id),
-      ...welcomeIds
-    ]);
-
-    const midCandidates = all.filter((r) => {
-      if (!welcomed.has(r.id)) return false;
-      if (r.mid_reminder_sent_at) return false;
-      return isPastMidpoint(new Date(r.created_at), mailCfg.releaseAt, now);
-    });
-
-    const launchEveCandidates = isLaunchEveDay(now, mailCfg.releaseAt)
-      ? all.filter((r) => welcomed.has(r.id) && !r.launch_eve_sent_at)
-      : [];
-
-    const midIds = await sendBatch(
-      admin,
-      midCandidates,
-      "mid_reminder",
-      mailCfg,
-      resendKey,
-      "mid_reminder_sent_at"
-    );
-
-    const eveIds = await sendBatch(
-      admin,
-      launchEveCandidates,
-      "launch_eve",
-      mailCfg,
-      resendKey,
-      "launch_eve_sent_at"
-    );
 
     return json(200, {
       ok: true,
-      welcome_pending: welcomePending.length,
-      welcome_sent: welcomeIds.length,
-      mid_candidates: midCandidates.length,
-      mid_sent: midIds.length,
-      launch_eve_candidates: launchEveCandidates.length,
-      launch_eve_sent: eveIds.length,
-      launch_eve_today: isLaunchEveDay(now, mailCfg.releaseAt)
+      ...metrics
     });
   } catch (e) {
-    console.error("waitlist_cron_error", e);
-    return json(500, { ok: false, error: "server_error" });
+    return json(500, {
+      ok: false,
+      error: "server_error",
+      detail: e instanceof Error ? e.message.slice(0, 220) : "unknown"
+    });
   }
 });
