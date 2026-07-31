@@ -1,5 +1,6 @@
 -- STAGE waitlist backend (dedicated pre-registration store)
--- Public: anon can INSERT only. No anon SELECT — emails stay private until launch.
+-- Signups go through the validated waitlist-signup Edge Function.
+-- No anonymous table access — emails stay private until launch.
 
 create table if not exists public.waitlist (
   id uuid primary key default gen_random_uuid(),
@@ -7,7 +8,9 @@ create table if not exists public.waitlist (
   email text not null,
   phone text,
   artist_name text,
-  role text,
+  role text not null
+    constraint waitlist_role_allowed
+    check (role in ('artist', 'producer', 'dj', 'engineer', 'creator', 'fan', 'industry')),
   goals text[],
   feature_suggestion text,
   heard_from text,
@@ -18,20 +21,23 @@ create table if not exists public.waitlist (
   constraint waitlist_email_unique unique (email)
 );
 
+alter table public.waitlist
+  alter column role set not null;
+
+alter table public.waitlist
+  drop constraint if exists waitlist_role_allowed;
+
+alter table public.waitlist
+  add constraint waitlist_role_allowed
+  check (role in ('artist', 'producer', 'dj', 'engineer', 'creator', 'fan', 'industry'));
+
 create index if not exists waitlist_created_at_idx on public.waitlist (created_at desc);
 create index if not exists waitlist_account_status_idx on public.waitlist (account_status);
 
 alter table public.waitlist enable row level security;
 
 drop policy if exists "anyone can join the waitlist" on public.waitlist;
-create policy "anyone can join the waitlist"
-  on public.waitlist for insert to anon
-  with check (
-    email is not null
-    and length(trim(email)) > 3
-    and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
-    and account_status = 'preregistered'
-  );
+revoke all on table public.waitlist from anon;
 
 -- Public signup counter only (no row data exposed)
 create or replace function public.waitlist_count()

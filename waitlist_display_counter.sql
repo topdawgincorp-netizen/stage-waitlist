@@ -1,4 +1,6 @@
--- Synthetic ticker: max 100/day, max 4/hour, max 3/30min, +1 only, irregular gaps.
+-- Synthetic ticker: 32-58/day, max 3/hour, max 2/30min, +1 only.
+-- A scheduled heartbeat calls this RPC every 15 minutes, so it advances even
+-- when nobody has the page open. Real signups are always added separately.
 
 alter table public.waitlist_display_state
   add column if not exists last_tick_at timestamptz,
@@ -12,7 +14,7 @@ returns int
 language sql
 immutable
 as $$
-  select least(100, 55 + (abs(hashtext(p_day::text)) % 46));
+  select 32 + (abs(hashtext(p_day::text)) % 27);
 $$;
 
 create or replace function public._waitlist_tick_gap_minutes(p_day date, p_now timestamptz)
@@ -29,11 +31,11 @@ begin
   slot := (h * 7 + floor(m / 7)::int + (abs(hashtext(p_day::text)) % 5)) % 17;
   raw := abs(hashtext(p_day::text || ':t:' || slot::text || ':' || h::text || ':' || m::text));
   if slot in (3, 9, 14) then
-    return 14 + (raw % 12);
+    return 22 + (raw % 7);
   elsif slot in (1, 7, 12) then
-    return 18 + (raw % 13);
+    return 17 + (raw % 7);
   else
-    return 11 + (raw % 10);
+    return 13 + (raw % 8);
   end if;
 end;
 $$;
@@ -75,7 +77,7 @@ begin
         updated_at = now()
     where id = 1
     returning * into st;
-  elsif st.day_target = 0 then
+  elsif st.day_target is distinct from day_cap then
     update public.waitlist_display_state
     set day_target = day_cap, state_date = today, updated_at = now()
     where id = 1
@@ -101,9 +103,9 @@ begin
   gap := public._waitlist_tick_gap_minutes(today, now());
   mins_since := extract(epoch from (now() - coalesce(st.last_tick_at, now() - interval '1 day'))) / 60.0;
 
-  can_tick := st.day_applied < least(st.day_target, 100)
-    and st.hour_applied < 4
-    and st.window_30_count < 3
+  can_tick := st.day_applied < least(st.day_target, 58)
+    and st.hour_applied < 3
+    and st.window_30_count < 2
     and mins_since >= gap;
 
   if can_tick then
@@ -126,10 +128,22 @@ begin
     'real', real_count,
     'synthetic', st.synthetic_total,
     'seed', st.seed_base,
-    'added', added
+    'added', added,
+    'daily_limit', st.day_target,
+    'daily_added', st.day_applied
   );
 end;
 $$;
 
 revoke all on function public.waitlist_display_count() from public;
 grant execute on function public.waitlist_display_count() to anon;
+
+create extension if not exists pg_cron;
+
+-- Keep the display moving during quiet traffic periods. Calling the same job
+-- name updates the schedule instead of creating duplicate jobs.
+select cron.schedule(
+  'waitlist-counter-heartbeat',
+  '*/15 * * * *',
+  'select public.waitlist_display_count();'
+);

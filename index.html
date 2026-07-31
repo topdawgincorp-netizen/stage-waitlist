@@ -679,9 +679,12 @@
   .field > label{display:block;font-family:var(--display);font-weight:700;font-size:14px;margin-bottom:2px}
   .field .help{font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.45}
   .opt{color:var(--muted);font-weight:400;font-family:var(--body);font-size:12px}
+  .req{color:var(--green);font-family:var(--body);font-size:12px;font-weight:600}
+  .form-required-note{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 16px}
 
   input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:var(--body);font-size:15px;padding:11px 14px;outline:none;transition:border-color .15s ease, box-shadow .15s ease}
   input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#ff6384;box-shadow:0 0 0 3px rgba(255,99,132,.14)}
   textarea{resize:vertical;min-height:64px}
   select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23a3a1c0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 
@@ -1301,7 +1304,7 @@
 
   <!-- JOIN / FORM -->
   <section id="join" class="form-section reveal">
-    <div class="form-wrap">
+    <form class="form-wrap" id="waitlistForm" novalidate>
       <div class="form-kicker">Be first when the doors open</div>
       <div class="form-title">Get on the list</div>
       <p class="form-intro">A few quick questions — your answers shape what we build first. Here's how early access and the founders gift work:</p>
@@ -1311,11 +1314,12 @@
         <div class="step"><span class="step-n">2</span><div class="step-tx"><b>Get your invite</b><span>At launch we send your private link and download for iOS, Android, or web.</span></div></div>
         <div class="step"><span class="step-n">3</span><div class="step-tx"><b>Step on STĀGE</b><span>Tap the link, finish your profile, and your early access goes live — including your founders gift.</span></div></div>
       </div>
+      <p class="form-required-note"><span class="req">*</span> Only email and your role are required. Everything else is optional.</p>
 
       <div class="field">
-        <label for="role">What's your role on STĀGE?</label>
-        <div class="help">Helps us understand who's joining — no wrong answer.</div>
-        <select id="role">
+        <label for="role">What's your role on STĀGE? <span class="req">— required</span></label>
+        <div class="help" id="roleHelp">Choose the closest fit — there is no wrong answer.</div>
+        <select id="role" required aria-describedby="roleHelp">
           <option value="" disabled selected>Pick one</option>
           <option value="artist">Artist / Musician</option>
           <option value="producer">Producer / Beatmaker</option>
@@ -1379,15 +1383,15 @@
       </div>
 
       <div class="field">
-        <label for="email">Email</label>
-        <div class="help">The only one we actually need. We'll only use it for STĀGE.</div>
-        <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+        <label for="email">Email <span class="req">— required</span></label>
+        <div class="help" id="emailHelp">Use an address you can access — your launch invite and founders gift are tied to it.</div>
+        <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="emailHelp" />
       </div>
 
-      <button class="submit" id="submitBtn" type="button">Save my spot →</button>
+      <button class="submit" id="submitBtn" type="submit">Save my spot →</button>
       <p class="form-note">Early access, locked in — plus your exclusive founders gift.</p>
-      <div class="form-msg" id="formMsg" role="status"></div>
-    </div>
+      <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+    </form>
   </section>
 
   <!-- CONTACT -->
@@ -2388,42 +2392,103 @@ document.getElementById('goalChips').addEventListener('click', (ev)=>{
 
 const btn = document.getElementById('submitBtn');
 const msg = document.getElementById('formMsg');
-function showMsg(t, type){ msg.textContent = t; msg.className = 'form-msg show ' + type; }
+const waitlistForm = document.getElementById('waitlistForm');
+const emailInput = document.getElementById('email');
+const roleInput = document.getElementById('role');
+const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-btn.addEventListener('click', async ()=>{
-  const email = document.getElementById('email').value.trim().toLowerCase();
-  if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-    showMsg("That email doesn't look right — mind checking it?", 'err');
-    document.getElementById('email').focus();
-    return;
+function showMsg(text, type){
+  msg.textContent = text;
+  msg.className = 'form-msg show ' + type;
+  msg.setAttribute('role', type === 'err' ? 'alert' : 'status');
+}
+
+function setInvalid(input, invalid){
+  input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+}
+
+function validateWaitlist(){
+  const email = emailInput.value.trim().toLowerCase();
+  const role = roleInput.value;
+  const issues = [];
+
+  setInvalid(emailInput, false);
+  setInvalid(roleInput, false);
+
+  if(!email){
+    issues.push('enter your email address');
+    setInvalid(emailInput, true);
+  } else if(!emailPattern.test(email)){
+    issues.push('enter a complete email like you@example.com');
+    setInvalid(emailInput, true);
   }
+
+  if(!role){
+    issues.push('choose your role on STĀGE');
+    setInvalid(roleInput, true);
+  }
+
+  if(issues.length){
+    showMsg('To save your spot, ' + issues.join(' and ') + '.', 'err');
+    (emailInput.getAttribute('aria-invalid') === 'true' ? emailInput : roleInput).focus();
+    return null;
+  }
+
+  return { email, role };
+}
+
+emailInput.addEventListener('input', ()=> setInvalid(emailInput, false));
+roleInput.addEventListener('change', ()=> setInvalid(roleInput, false));
+
+waitlistForm.addEventListener('submit', async (event)=>{
+  event.preventDefault();
+  const required = validateWaitlist();
+  if(!required) return;
+
+  const { email, role } = required;
   const ref = new URLSearchParams(window.location.search).get('ref') || 'direct';
 
   btn.disabled = true; const original = btn.textContent; btn.textContent = 'Saving…';
 
-  const { data, error } = await sb.functions.invoke('waitlist-signup', {
-    body: {
-      email,
-      phone: document.getElementById('phone').value.trim() || null,
-      artist_name: document.getElementById('name').value.trim() || null,
-      role: document.getElementById('role').value || null,
-      goals: selectedGoals.size ? Array.from(selectedGoals) : null,
-      feature_suggestion: document.getElementById('feature').value.trim() || null,
-      heard_from: document.getElementById('heard').value || null,
-      location: document.getElementById('location').value.trim() || null,
-      referral_source: ref
-    }
-  });
-
-  btn.disabled = false; btn.textContent = original;
+  let data;
+  let error;
+  try{
+    const result = await sb.functions.invoke('waitlist-signup', {
+      body: {
+        email,
+        role,
+        phone: document.getElementById('phone').value.trim() || null,
+        artist_name: document.getElementById('name').value.trim() || null,
+        goals: selectedGoals.size ? Array.from(selectedGoals) : null,
+        feature_suggestion: document.getElementById('feature').value.trim() || null,
+        heard_from: document.getElementById('heard').value || null,
+        location: document.getElementById('location').value.trim() || null,
+        referral_source: ref
+      }
+    });
+    data = result.data;
+    error = result.error;
+  }catch(requestError){
+    error = requestError;
+  }finally{
+    btn.disabled = false;
+    btn.textContent = original;
+  }
 
   if(error){
-    showMsg("Something went wrong saving your spot. Try again in a sec?", 'err');
-    console.error(error);
+    const text = navigator.onLine
+      ? "We couldn't save your spot. Confirm your email and role, then try again. If it still fails, contact hello@stage-app.com."
+      : "You're offline. Reconnect, then press “Save my spot” again — your answers are still here.";
+    showMsg(text, 'err');
     return;
   }
-  if(data && data.ok === false){
-    showMsg("Something went wrong saving your spot. Try again in a sec?", 'err');
+  if(!data || data.ok !== true){
+    const fields = Array.isArray(data && data.fields) ? data.fields : [];
+    if(fields.includes('email') || fields.includes('role')){
+      showMsg('To save your spot, enter a valid email and choose your role on STĀGE.', 'err');
+    }else{
+      showMsg("We couldn't save your spot. Please try again or contact hello@stage-app.com.", 'err');
+    }
     return;
   }
   const duplicate = data && data.duplicate;
