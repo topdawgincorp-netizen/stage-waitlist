@@ -974,6 +974,29 @@
   .tk-adm{min-height:44px;text-align:center;font-family:var(--display);font-weight:800}
   .tk-adm .ring{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#081018;margin-right:6px;animation:plIn .4s cubic-bezier(.2,1.4,.3,1)}
   .tk-door{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+  .cover{position:relative;height:84px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}.cover svg{display:block;width:100%;height:100%}
+  .cover .tag{position:absolute;left:8px;bottom:6px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.42);padding:3px 8px;border-radius:999px}
+  .cover svg *{vector-effect:non-scaling-stroke}.cover .fl{animation:covf 6s ease-in-out infinite alternate}@keyframes covf{to{transform:translateY(-4px)}}
+  .pl-good,.pl-prof{display:block!important;padding:8px!important}
+  .pl-good .row2,.pl-prof .row2{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .pl-prof .cover{height:62px}.pl-prof .pl-av{margin-top:-26px;border:3px solid #12121f;width:44px;height:44px}
+  .pl-prof .row2{margin-top:6px}.pl-prof .pl-av{position:relative;z-index:2}.pl-prof .cover .tag{left:auto;right:8px}
+  .pl-swipe .cov{position:absolute;left:0;right:0;top:0;height:60%;border-radius:20px 20px 0 0;overflow:hidden;opacity:.9;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}.pl-swipe .cov svg{width:100%;height:100%;display:block}
+  .pl-swipe>*:not(.cov){position:relative}.pl-swipe .stamp2{position:absolute}
+  .wrap>.bridge{order:1}
+  .bridge{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 26px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .bridge i{display:block;width:2px;height:54px;background:linear-gradient(transparent,var(--accent),var(--green));position:relative;border-radius:2px}
+  .bridge i::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:brdot 1.8s ease-in-out infinite}
+  @keyframes brdot{0%{top:0;opacity:0}20%{opacity:1}100%{top:46px;opacity:0}}
+  .bridge span b{color:var(--green)}
+  .crew-q{display:grid;gap:10px;max-width:560px;margin:18px auto}
+  .crew-q div{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;overflow:hidden}
+  .crew-q b{font-family:var(--display);font-size:13px;min-width:92px}.crew-q small{display:block;color:var(--muted);font-size:11px}
+  .crew-q .tr{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.1);position:relative}
+  .crew-q .tr u{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:cqrun var(--d) ease-in-out infinite}
+  .crew-q em{font-style:normal;font-size:18px}
+  .crew-q .w1{border-color:rgba(77,255,180,.45)}.crew-q .w2{border-color:rgba(167,139,250,.4)}
+  @keyframes cqrun{0%{left:0}70%,100%{left:calc(100% - 14px)}}
   .pl-ring{position:relative;width:150px;height:150px;margin:6px auto 12px}
   .pl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
   .pl-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
@@ -1020,7 +1043,7 @@
   #crewCard{margin:0 auto 14px;max-width:480px}
   .pl-app{position:absolute;top:44px;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:7;border-bottom:1px solid rgba(167,139,250,.1)}
   .pl-logo{background:none;border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:1.5px;color:var(--text);padding:4px 0}
-  .pl-logo b{color:var(--green)}
+  .pl-logo{color:#b8a9ff}.pl-logo b{color:#b8a9ff}.pl-logo em{font-style:normal;color:#4de8c2}
   .pl-live{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--green)}
   .pl-screens{inset:78px 0 62px}
   .pl-tabs button svg{width:21px;height:21px;transition:.2s}
@@ -1249,6 +1272,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h12z"/></svg>
     </button>
   </header>
+  <div class="bridge" aria-hidden="true"><span>Don't sign up yet. <b>Play the app first</b></span><i></i></div>
 
   <div class="explore-wrap" id="explore">
 
@@ -1261,7 +1285,7 @@
     <div class="pl-wrap"><div class="pl-device" id="plDevice">
       <div class="pl-notch" aria-hidden="true"></div>
       <div class="pl-status" aria-hidden="true"><span>9:41</span><b id="plPts">0 HQ · $0</b></div>
-      <div class="pl-app"><button type="button" class="pl-logo" data-t="home" id="plLogo" aria-label="Home">ST<b>Ā</b>GE</button><span class="pl-live">● LIVE DEMO</span></div>
+      <div class="pl-app"><button type="button" class="pl-logo" data-t="home" id="plLogo" aria-label="Home">ST<b>Ā</b><em>GE</em></button><span class="pl-live">● LIVE DEMO</span></div>
       <div class="pl-screens" id="plScreens"></div>
       <nav class="pl-tabs" id="plTabs" aria-label="Demo app tabs">
         <button type="button" data-t="hq" aria-label="HQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><em>HQ</em></button>
@@ -1376,11 +1400,6 @@
           <p><b>Trust you can't fake.</b> A finished collab and its rating come from the other person, so your reputation is earned, never bought.</p></div>
       </div>
       <div class="xp-trust"><span>✓ Verified profiles</span><span>✓ Signed before work</span><span>✓ Paid per milestone</span><span>✓ Rated by your partner</span></div>
-      <div class="im" id="xpIm"><div class="im-h"><b>INSIGHTS MANAGER</b><span>Pro</span></div><p class="d">Reads your HQ and collab data and tells you the next smart move. Tap one.</p>
-        <button type="button" class="im-c open"><b>Discovery tip</b><span>Add a 15s teaser. Profiles with teasers get found more by collaborators.</span></button>
-        <button type="button" class="im-c"><b>Best-fit collaborator</b><span>Kojo Beats replies in under 2 hours and finished 3 collabs with a 5-star average.</span><u>Unlock with Pro</u></button>
-        <button type="button" class="im-c"><b>Consistency gap</b><span>Post 3 times this week to keep your HQ consistency on track.</span><u>Unlock with Pro</u></button>
-        <p class="d" style="margin:10px 0 0;font-size:11px">Demo content. Pro is the optional AI Manager subscription.</p></div>
       <p class="xp-try">Now try it yourself ↓</p>
     </div>
     <button type="button" class="collapse-toggle" id="collabCollapseBtn" aria-expanded="false">
@@ -1514,11 +1533,16 @@
         <svg class="xp-spark" viewBox="0 0 300 70" preserveAspectRatio="none"><path id="xpLine" d="M0 55 L30 48 L60 50 L90 36 L120 40 L150 26 L180 30 L210 18 L240 22 L270 10 L300 6" fill="none" stroke="#4dffb4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="xp-ai"><span class="xp-badge">AI Manager · subscription</span><p id="xpAi"><b>Views are up 18%.</b> Your two posts with a snippet drove most of it. Post one more this week while the momentum is on.</p></div>
       </div>
+      <div class="im" id="xpIm"><div class="im-h"><b>INSIGHTS MANAGER</b><span>Pro</span></div><p class="d">Connected to the numbers above. It reads your HQ and tells you the next smart move. Tap one.</p>
+        <button type="button" class="im-c open"><b>Discovery tip</b><span>Add a 15s teaser. Profiles with teasers get found more by collaborators.</span></button>
+        <button type="button" class="im-c"><b>Best-fit collaborator</b><span>Kojo Beats replies in under 2 hours and finished 3 collabs with a 5-star average.</span><u>Unlock with Pro</u></button>
+        <button type="button" class="im-c"><b>Consistency gap</b><span>Post 3 times this week to keep your HQ consistency on track.</span><u>Unlock with Pro</u></button>
+        <p class="d" style="margin:10px 0 0;font-size:11px">Demo content. Pro is the optional AI Manager subscription.</p></div>
       <p class="xp-note">Every number is organised like a resume: views, revenue, fans and engagement, with your HQ score on top. The AI Manager reads them for you and tells you what to do next, so you don't have to guess.</p>
       <p class="xp-try">Tap a stat, then explore the live HQ ↓</p>
     </div>
     <button type="button" class="collapse-toggle" id="hqCollapseBtn" aria-expanded="false">
-      <b>Stage HQ · live demo</b>
+      <b>Open the live HQ · poke around</b>
       <span>Tap to test your command center — score, stats, meeting mode &amp; more</span>
     </button>
     <div class="collapse-body">
@@ -1828,8 +1852,14 @@
     <div class="crew-steps">
       <div><b>1</b><h4>Join</h4><p>You get the founders gift and a personal link.</p></div>
       <div><b>2</b><h4>Share</h4><p>A friend joins through it. They get the founders gift too.</p></div>
-      <div><b>3</b><h4>Move up</h4><p>3 friends = Wave 2 invites. 5 friends = Wave 1, first through the door.</p></div>
+      <div><b>3</b><h4>Move up</h4><p>Doors open in 3 waves. Every friend who joins moves you into an earlier one.</p></div>
     </div>
+    <div class="crew-q" aria-label="How waves work">
+      <div class="w3"><em>🚪</em><b>Just you<small>Wave 3 · opens last</small></b><span class="tr"><u style="--c:#8a8aa0;--d:7s"></u></span></div>
+      <div class="w2"><em>🚪</em><b>3 friends<small>Wave 2 · opens sooner</small></b><span class="tr"><u style="--c:#a78bfa;--d:4.5s"></u></span></div>
+      <div class="w1"><em>✨</em><b>5 friends<small>Wave 1 · first in</small></b><span class="tr"><u style="--c:#4dffb4;--d:2.6s"></u></span></div>
+    </div>
+    <p class="pl-sub" style="font-size:12px">Everyone gets the founders gift in every wave. Friends only change how soon your door opens.</p>
     <div id="crewCard"></div>
     <button type="button" class="pl-cta crew-cta" id="crewCta">Claim my gift + my link →</button>
   </section>
@@ -3313,17 +3343,31 @@ waitlistForm.addEventListener('submit', async (event)=>{
   });
 
   /* ---- DISCOVER ---- */
-  const ACTS=[['Nia Vale','R&B · Raleigh','#a78bfa','#4dffb4'],['Kojo Beats','Producer · Atlanta','#ff6b8a','#f5c842'],['Luna Park','Video editor · LA','#23b6e0','#a78bfa'],['Mira Rose','Violin · Nashville','#7c5cff','#1dd3b0']];
+  const W='rgba(255,255,255,.',
+  ART={
+   mic:`<rect class="fl" x="88" y="12" width="24" height="40" rx="12" fill="${W}85)"/><path d="M78 40c0 20 44 20 44 0M100 62v18M84 80h32" fill="none" stroke="${W}85)" stroke-width="3" stroke-linecap="round"/><path d="M20 70q40-30 70-6M180 20q-30 10-60 30" fill="none" stroke="${W}25)" stroke-width="2"/>`,
+   pack:`<circle cx="62" cy="46" r="34" fill="${W}18)"/><circle cx="62" cy="46" r="22" fill="none" stroke="${W}6)" stroke-width="2"/><circle cx="62" cy="46" r="7" fill="${W}9)"/>${[0,1,2].map(i=>`<rect x="${112+i*26}" y="${18+i*10}" width="22" height="22" rx="5" fill="${W}${30+i*15})"/>`).join('')}<path d="M112 70h70" stroke="${W}5)" stroke-width="3" stroke-linecap="round"/>`,
+   pedals:[0,1,2].map(i=>`<g class="fl" style="animation-delay:${i*.7}s"><rect x="${14+i*62}" y="${22+i%2*8}" width="52" height="50" rx="8" fill="${W}${25+i*15})"/><circle cx="${30+i*62}" cy="${36+i%2*8}" r="5" fill="${W}9)"/><circle cx="${50+i*62}" cy="${36+i%2*8}" r="5" fill="${W}9)"/><circle cx="${40+i*62}" cy="${58+i%2*8}" r="7" fill="${W}7)"/></g>`).join(''),
+   loops:Array.from({length:8},(_,i)=>`<rect class="fl" style="animation-delay:${i*.35}s" x="${20+(i%4)*42}" y="${10+Math.floor(i/4)*38}" width="36" height="32" rx="7" fill="${W}${i%3==0?9:22})"/>`).join(''),
+   violin:`<path d="M100 8c30 0 30 24 14 32 20 10 20 44-14 44s-34-34-14-44c-16-8-16-32 14-32z" fill="${W}7)"/><path d="M96 24v50M104 24v50" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><path d="M20 60q40-40 60-8M180 30q-40 20-60-2" fill="none" stroke="${W}35)" stroke-width="2"/>`,
+   wave:Array.from({length:26},(_,i)=>{const h=10+Math.abs(Math.sin(i*1.3)*58);return `<rect x="${8+i*7.3}" y="${45-h/2}" width="4" height="${h}" rx="2" fill="${W}${i%5==0?9:45})"/>`}).join(''),
+   film:`<rect x="10" y="14" width="180" height="62" rx="8" fill="${W}15)"/>${Array.from({length:9},(_,i)=>`<rect x="${16+i*20}" y="18" width="8" height="6" rx="1" fill="${W}6)"/><rect x="${16+i*20}" y="66" width="8" height="6" rx="1" fill="${W}6)"/>`).join('')}<path d="M88 32l30 13-30 13z" fill="${W}95)"/>`,
+   moon:`<circle cx="150" cy="28" r="16" fill="${W}9)"/><circle cx="156" cy="24" r="14" fill="rgba(0,0,0,.18)"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${6+i*28}" y="${50-((i*37)%26)}" width="22" height="${60}" fill="${W}${14+i%3*8})"/>`).join('')}`,
+   faders:Array.from({length:6},(_,i)=>`<rect x="${24+i*28}" y="10" width="4" height="70" rx="2" fill="${W}25)"/><rect class="fl" style="animation-delay:${i*.4}s" x="${17+i*28}" y="${20+(i*23)%40}" width="18" height="10" rx="3" fill="${W}9)"/>`).join(''),
+   lights:`<path d="M30 0L10 90h50zM100 0L70 90h60zM170 0L140 90h50z" fill="${W}22)"/><circle cx="30" cy="4" r="5" fill="${W}9)"/><circle cx="100" cy="4" r="5" fill="${W}9)"/><circle cx="170" cy="4" r="5" fill="${W}9)"/>`
+  },
+  art=(k,tag)=>`<div class="cover"><svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[k]}</svg>${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+  const ACTS=[['Nia Vale','R&B · Raleigh','#a78bfa','#4dffb4','moon','12.4K fans'],['Kojo Beats','Producer · Atlanta','#ff6b8a','#f5c842','wave','HQ 640'],['Luna Park','Video editor · LA','#23b6e0','#a78bfa','film','48 reels'],['Mira Rose','Violin · Nashville','#7c5cff','#1dd3b0','violin','HQ 698'],['The Night Shift','Live band · Durham','#f5c842','#ff6b8a','lights','Books gigs']];
   scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="discover"><div class="pl-h"><h3>Discover</h3><span class="pl-pill">Artists near you</span></div>
-    ${ACTS.map((a,i)=>`<div class="pl-card pl-act"><div class="pl-av" style="--c1:${a[2]};--c2:${a[3]}"></div><div style="flex:1"><div class="pl-name">${a[0]}</div><div class="pl-meta">${a[1]} · demo</div></div><button type="button" class="pl-btn pl-fol" data-i="${i}">Follow</button></div>`).join('')}
+    ${ACTS.map((a,i)=>`<div class="pl-card pl-prof" style="--c1:${a[2]};--c2:${a[3]}">${art(a[4],a[5])}<div class="row2"><div class="pl-av" style="--c1:${a[2]};--c2:${a[3]}"></div><div style="flex:1"><div class="pl-name">${a[0]} <span style="color:var(--green)">✓</span></div><div class="pl-meta">${a[1]} · demo</div></div><button type="button" class="pl-btn pl-fol" data-i="${i}" style="flex:none;width:86px">Follow</button></div></div>`).join('')}
     <p class="pl-note">Find artists, producers and fans by city and sound. Follows are free; nothing here earns HQ points.</p></div>`);
   scr.querySelector('[data-s=discover]').addEventListener('click', e => { const b = e.target.closest('.pl-fol'); if(!b) return; const on = b.classList.toggle('on'); b.textContent = on ? 'Following' : 'Follow'; if(on) { vib(10); toast('Following ' + ACTS[b.dataset.i][0]); } });
 
   /* ---- MARKET ---- */
-  const GOODS=[['Condenser mic','Like new · Raleigh','$85','#23b6e0','#a78bfa'],['Sample pack vol. 1','Instant download','$20','#ff6b8a','#f5c842'],['Pedalboard','Local pickup · Durham','$140','#7c5cff','#1dd3b0']];
+  const GOODS=[['Condenser mic','Like new · Raleigh','$85','#23b6e0','#a78bfa','mic','Gear'],['Sample pack vol. 1','Instant download','$20','#ff6b8a','#f5c842','pack','Digital'],['Pedalboard','Local pickup · Durham','$140','#7c5cff','#1dd3b0','pedals','Gear'],['Studio hour · Raleigh','Mix + master session','$60','#f5c842','#ff6b8a','faders','Service']], SELLART={'Sample pack vol. 2':['pack','#4dffb4','#7c5cff'],'Drum loops':['loops','#ff6b8a','#a78bfa']};
   scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="market"><div class="pl-h"><h3>Market</h3><span class="pl-pill">Local pickup</span></div>
     <button type="button" class="pl-cta" id="plSell">+ Sell something</button>
-    <div id="plGoods" style="margin-top:12px">${GOODS.map((g,i)=>`<div class="pl-card pl-act"><div class="pl-thumb" style="--c1:${g[3]};--c2:${g[4]}"></div><div style="flex:1"><div class="pl-name">${g[0]}</div><div class="pl-meta">${g[1]}</div></div><button type="button" class="pl-btn pl-res" data-i="${i}">${g[2]}</button></div>`).join('')}</div>
+    <div id="plGoods" style="margin-top:12px">${GOODS.map((g,i)=>`<div class="pl-card pl-good" style="--c1:${g[3]};--c2:${g[4]}">${art(g[5],g[6])}<div class="row2"><div style="flex:1"><div class="pl-name">${g[0]}</div><div class="pl-meta">${g[1]}</div></div><button type="button" class="pl-btn pl-res" data-i="${i}" style="flex:none;width:78px">${g[2]}</button></div></div>`).join('')}</div>
     <p class="pl-note">Buyers reserve, pay by card and scan a QR at pickup. Sellers keep the sale.</p></div>`);
   scr.querySelector('[data-s=market]').addEventListener('click', e => {
     const r = e.target.closest('.pl-res'); if(r && !r.classList.contains('on')){ const g = GOODS[r.dataset.i]; openSheet(`<h4>Reserve ${g[0]}?</h4><p class="pl-note" style="margin:0 0 12px">${g[2]} · pay by card · scan the QR at pickup.</p><button type="button" class="pl-cta" data-res="${r.dataset.i}">Reserve</button>`); }
@@ -3332,12 +3376,12 @@ waitlistForm.addEventListener('submit', async (event)=>{
   sheet.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     if(b.dataset.res){ const r = scr.querySelector(`.pl-res[data-i="${b.dataset.res}"]`); closeSheet(); r.classList.add('on'); r.textContent = 'Reserved'; toast('✅ Reserved · show the QR at pickup'); }
-    if(b.dataset.sell){ closeSheet(); $('plGoods').insertAdjacentHTML('afterbegin', `<div class="pl-card pl-act new"><div class="pl-thumb" style="--c1:#f5c842;--c2:#ff6b8a"></div><div style="flex:1"><div class="pl-name">${b.dataset.sell}</div><div class="pl-meta">You · just listed</div></div><button type="button" class="pl-btn on">$20</button></div>`);
+    if(b.dataset.sell){ closeSheet(); $('plGoods').insertAdjacentHTML('afterbegin', `<div class="pl-card pl-good new" style="--c1:${SELLART[b.dataset.sell][1]};--c2:${SELLART[b.dataset.sell][2]}">${art(SELLART[b.dataset.sell][0],'Just listed')}<div class="row2"><div style="flex:1"><div class="pl-name">${b.dataset.sell}</div><div class="pl-meta">You · just listed</div></div><button type="button" class="pl-btn on" style="flex:none;width:78px">$20</button></div></div>`);
       setTimeout(()=>{ S.buyers++; addPts(5, 20); toast('✅ <b>Jaylen</b> bought it · +5 HQ (a new buyer, paid with their own card) · +$20'); dot('hq'); }, 1800); }
   });
 
   /* ---- COLLAB ---- */
-  const COLORS = [['#7c5cff','#1dd3b0','Mira Rose','Session violin · EP, 4 tracks','$750'],['#ff6b8a','#f5c842','Kojo Beats','Needs a mix engineer · single','$400'],['#23b6e0','#a78bfa','Luna Park','Hype video editor · tour reel','$600']];
+  const COLORS = [['#7c5cff','#1dd3b0','Mira Rose','Session violin · EP, 4 tracks','$750','violin'],['#ff6b8a','#f5c842','Kojo Beats','Needs a mix engineer · single','$400','faders'],['#23b6e0','#a78bfa','Luna Park','Hype video editor · tour reel','$600','film'],['#f5c842','#ff6b8a','The Night Shift','Opening act wanted · Fri show','$300','lights']];
   scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="collab"><div class="pl-h"><h3>Collab</h3><span class="pl-pill">Swipe → match</span></div>
     <div id="plCStage"><div class="pl-stack" id="plStack"></div>
     <div class="pl-acts"><button type="button" class="pl-btn" id="plNo">✕ Pass</button><button type="button" class="pl-btn on" id="plYes" style="color:var(--green);border-color:rgba(77,255,180,.5);background:rgba(77,255,180,.1)">✓ Apply</button></div>
@@ -3348,7 +3392,7 @@ waitlistForm.addEventListener('submit', async (event)=>{
   const stack = $('plStack'); let ci = 0;
   function renderStack(){
     stack.innerHTML = '';
-    for(let k = COLORS.length - 1; k >= 0; k--){ const i = (ci + k) % COLORS.length, c = COLORS[i], d = document.createElement('div'); d.className = 'pl-swipe'; d.style.cssText = `--c1:${c[0]};--c2:${c[1]};transform:scale(${1 - k * .05}) translateY(${k * 12}px);z-index:${9 - k}`; d.innerHTML = `<span class="stamp2 yes">APPLY</span><span class="stamp2 no">PASS</span><h5>${c[2]}</h5><p>${c[3]}</p><span class="pay">${c[4]} budget</span>`; stack.appendChild(d); if(k === 0) attach(d); }
+    for(let k = COLORS.length - 1; k >= 0; k--){ const i = (ci + k) % COLORS.length, c = COLORS[i], d = document.createElement('div'); d.className = 'pl-swipe'; d.style.cssText = `--c1:${c[0]};--c2:${c[1]};transform:scale(${1 - k * .05}) translateY(${k * 12}px);z-index:${9 - k}`; d.innerHTML = `<div class="cov"><svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice">${ART[c[5]]}</svg></div><span class="stamp2 yes">APPLY</span><span class="stamp2 no">PASS</span><h5>${c[2]}</h5><p>${c[3]}</p><span class="pay">${c[4]} budget</span>`; stack.appendChild(d); if(k === 0) attach(d); }
   }
   function decide(dir){
     const top = stack.lastElementChild; if(!top) return;
