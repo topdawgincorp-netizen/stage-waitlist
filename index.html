@@ -1042,6 +1042,35 @@
   .cv-rules{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.cv-rules span{font-size:11.5px;padding:5px 10px;border-radius:10px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)}.cv-rules b{color:var(--green);margin-left:4px}
   .pl-tabs button{min-width:0}.pl-tabs button em{font-size:8.5px;letter-spacing:.4px}
   @media(prefers-reduced-motion:reduce){.cv-wave i,.cv-pop,.cv-stamp,.cv-sign path,.cv-ms span,.cv-ring .b{animation:none}.cv-ring .b{stroke-dashoffset:210}.cv-pop{display:none}.cv-ms span{background:var(--green);color:#081018}.cv-sign path{stroke-dashoffset:0}}
+  /* ===== explainers above the original Collab / HQ demos ===== */
+  .xp{max-width:640px;margin:0 auto 22px;text-align:center}
+  .xp h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0 16px}
+  .xp-steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .xp-steps button{display:flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.2s}
+  .xp-steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(167,139,250,.2);font-size:11px}
+  .xp-steps .on{color:var(--text);border-color:var(--green);background:rgba(77,255,180,.1)}.xp-steps .on b{background:var(--green);color:#081018}
+  .xp-stage{position:relative;min-height:250px;border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(30,28,56,.7),rgba(12,12,24,.8));border:1px solid rgba(167,139,250,.22)}
+  .xp-pane{display:none;animation:xpin .45s both}.xp-pane.on{display:block}
+  @keyframes xpin{from{opacity:0;transform:translateY(10px)}}
+  .xp-pane p{color:var(--muted);font-size:14.5px;margin:14px auto 0;max-width:460px}.xp-pane p b{color:var(--text)}
+  .xp-vis{min-height:120px;display:grid;place-content:center;gap:8px}
+  .xp-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);text-align:left;min-width:280px}.xp-chip i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--c,#a78bfa),#4dffb4)}.xp-chip u{margin-left:auto;text-decoration:none;font-size:11px;color:var(--green);font-weight:700}
+  .xp-doc{display:grid;gap:8px;min-width:280px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);text-align:left;font-size:14px}.xp-doc em{font-style:normal;color:var(--green);font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+  .xp-ms{display:grid;gap:8px;min-width:280px}.xp-ms div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14px;font-weight:600}.xp-ms s{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);text-decoration:none;font-size:11px;color:#081018}.xp-ms div:nth-child(-n+2) s{background:var(--green);border-color:var(--green)}.xp-ms b{margin-left:auto;color:var(--gold)}
+  .xp-rate{display:grid;gap:6px;min-width:280px;padding:16px;border-radius:14px;background:rgba(255,255,255,.05)}.xp-rate span{font-size:26px;color:var(--gold);letter-spacing:4px}.xp-rate em{font-style:normal;color:var(--muted);font-size:13px}.xp-rate b{color:var(--green)}
+  .xp-trust{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.xp-trust span{font-size:12px;font-weight:700;color:var(--green);padding:6px 12px;border-radius:999px;background:rgba(77,255,180,.08);border:1px solid rgba(77,255,180,.25)}
+  .xp-try{margin-top:16px;color:var(--green);font-weight:700;font-size:13px;letter-spacing:.3px}
+  .xp-resume{padding:18px;border-radius:22px;background:linear-gradient(160deg,rgba(30,28,56,.7),rgba(12,12,24,.8));border:1px solid rgba(167,139,250,.22);text-align:left}
+  .xp-id{display:flex;gap:12px;align-items:center;margin-bottom:14px}.xp-id small{display:block;color:var(--muted);font-size:12px}.xp-id em{font-style:normal;color:var(--green)}.xp-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#4dffb4)}
+  .xp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .xp-kpis button{cursor:pointer;text-align:left;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);font-family:inherit;transition:.2s}
+  .xp-kpis small{display:block;color:var(--muted);font-size:10.5px}.xp-kpis b{font:800 18px var(--display)}.xp-kpis em{display:block;font-style:normal;font-size:11px;color:var(--green);font-weight:700}.xp-kpis em.dn{color:#ff6b8a}
+  .xp-kpis .on{border-color:var(--green);background:rgba(77,255,180,.08)}
+  .xp-spark{width:100%;height:70px;margin:14px 0 4px}
+  .xp-ai{margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.35)}.xp-ai p{margin:6px 0 0;font-size:14px}
+  .xp-badge{display:inline-block;font:800 10px var(--body);letter-spacing:1.2px;text-transform:uppercase;color:#0a0a14;background:linear-gradient(90deg,var(--accent),var(--green));padding:3px 9px;border-radius:999px}
+  .xp-note{color:var(--muted);font-size:14px;margin-top:14px}
+  @media(max-width:520px){.xp-kpis{grid-template-columns:repeat(2,1fr)}.xp-chip,.xp-doc,.xp-ms,.xp-rate{min-width:0;width:100%}}
 </style>
 <script>
 (function(){
@@ -1063,7 +1092,6 @@
   <a href="#top" class="un-logo" id="unLogo">STĀGE</a>
   <a href="#reel" data-sec="reel">Tour</a>
   <a href="#play" data-sec="play">Play</a>
-  <a href="#feed" data-sec="feed">Feed</a>
   <a href="#collab" data-sec="collab">Collab</a>
   <a href="#hq" data-sec="hq">HQ</a>
   <a href="#inside" data-sec="inside">Inside</a>
@@ -1220,7 +1248,7 @@
   </section>
 
   <!-- ETHOS · rendered as a native STĀGE post -->
-  <section class="reveal chap-on ethos" id="feed">
+  <section class="reveal chap-on ethos" id="feed" hidden style="display:none">
     <div class="chap" data-ch="feed"><div class="chap-copy"><span class="pl-kicker">① Post</span><h2>Post it.<br><span class="hl">Get tipped.</span></h2><p>Fans pay you straight to your account.</p>
       <div class="chap-cta"><button type="button" class="pl-cta" data-try="home">Try it in the phone ↑</button></div>
       <form class="chap-form" novalidate><input type="email" placeholder="you@email.com" aria-label="Email for the waitlist" autocomplete="email"><button type="submit">Claim my first tip spot →</button></form></div>
@@ -1292,13 +1320,29 @@
   </section>
 
   <!-- STĀGE COLLAB · swipe mini demo -->
-  <section class="reveal chap-on collapse-section" id="collab">
-    <div class="chap" data-ch="collab"><div class="chap-copy"><span class="pl-kicker">② Collab</span><h2>Match. Sign.<br><span class="hl">Get paid.</span></h2><p>Contract first. Paid per milestone.</p>
-      <div class="chap-cta"><button type="button" class="pl-cta" data-try="collab">Try it in the phone ↑</button></div>
-      <form class="chap-form" novalidate><input type="email" placeholder="you@email.com" aria-label="Email for the waitlist" autocomplete="email"><button type="submit">Lock my spot →</button></form></div>
-    <div class="chap-vis"><div class="cv-card"><div class="cv-row"><div class="cv-av" style="--c1:#7c5cff;--c2:#1dd3b0"></div><div><b>Mira Rose</b><small>Session violin · EP, 4 tracks</small></div><span class="cv-stamp">MATCH</span></div>
-  <div class="cv-sign"><svg viewBox="0 0 200 40"><path d="M5 28 C25 4 35 40 55 18 S90 6 105 26 S150 34 195 10" fill="none" stroke="#4dffb4" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg><small>Contract signed</small></div>
-  <div class="cv-ms"><div><span>✓</span>Stems delivered<b>$250</b></div><div><span>✓</span>Mix approved<b>$250</b></div><div><span>✓</span>Master + release<b>$250</b></div></div></div></div></div>
+  <section class="reveal collapse-section" id="collab">
+    <div class="xp" id="xpCollab">
+      <span class="pl-kicker">How a collab works</span>
+      <h2>Find. Sign. Build. <span class="hl">Get rated.</span></h2>
+      <div class="xp-steps" role="tablist">
+        <button type="button" class="on" data-i="0" role="tab"><b>1</b>Discover</button>
+        <button type="button" data-i="1" role="tab"><b>2</b>Contract</button>
+        <button type="button" data-i="2" role="tab"><b>3</b>Project room</button>
+        <button type="button" data-i="3" role="tab"><b>4</b>Results</button>
+      </div>
+      <div class="xp-stage">
+        <div class="xp-pane on" data-i="0"><div class="xp-vis"><div class="xp-chip"><i></i><b>Mira Rose</b><u>Verified · HQ 698</u></div><div class="xp-chip"><i style="--c:#ff6b8a"></i><b>Kojo Beats</b><u>Verified · HQ 412</u></div><div class="xp-chip"><i style="--c:#f5c842"></i><b>Luna Park</b><u>Verified · HQ 560</u></div></div>
+          <p><b>Swipe real opportunities.</b> Every profile shows a verified HQ score, so you know who you're working with before you say hi.</p></div>
+        <div class="xp-pane" data-i="1"><div class="xp-vis"><div class="xp-doc"><span>Scope</span><span>Payment</span><span>Deadline</span><em>✓ Both sign before any work starts</em></div></div>
+          <p><b>Terms in writing, first.</b> Scope, payment and deadline are agreed and signed by both sides before phase 3 unlocks.</p></div>
+        <div class="xp-pane" data-i="2"><div class="xp-vis"><div class="xp-ms"><div><s>✓</s>Stems delivered<b>$250</b></div><div><s>✓</s>Mix approved<b>$250</b></div><div><s></s>Master + release<b>$250</b></div></div></div>
+          <p><b>One room, paid by milestone.</b> Files, feedback and checkpoints live in one project room. Payment releases as each milestone is approved.</p></div>
+        <div class="xp-pane" data-i="3"><div class="xp-vis"><div class="xp-rate"><span>★★★★★</span><em>Rated by the person you worked with</em><b>+10 HQ · finished collab</b></div></div>
+          <p><b>Trust you can't fake.</b> A finished collab and its rating come from the other person, so your reputation is earned, never bought.</p></div>
+      </div>
+      <div class="xp-trust"><span>✓ Verified profiles</span><span>✓ Signed before work</span><span>✓ Paid per milestone</span><span>✓ Rated by your partner</span></div>
+      <p class="xp-try">Now try it yourself ↓</p>
+    </div>
     <button type="button" class="collapse-toggle" id="collabCollapseBtn" aria-expanded="false">
       <b>Collab swipe deck · live</b>
       <span>Swipe to hire or get hired — any genre, any role — then test what happens next</span>
@@ -1415,13 +1459,24 @@
   </section>
 
   <!-- STĀGE HQ LIVE DEMO -->
-  <section class="reveal chap-on collapse-section" id="hq">
-    <div class="chap" data-ch="hq"><div class="chap-copy"><span class="pl-kicker">③ HQ</span><h2>A score you<br><span class="hl">can’t buy.</span></h2><p>Only real, verified work counts.</p>
-      <div class="chap-cta"><button type="button" class="pl-cta" data-try="hq">Try it in the phone ↑</button></div>
-      <form class="chap-form" novalidate><input type="email" placeholder="you@email.com" aria-label="Email for the waitlist" autocomplete="email"><button type="submit">Start my score →</button></form></div>
-    <div class="chap-vis"><div class="cv-card cv-hq"><div class="cv-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="a"/><circle cx="60" cy="60" r="50" class="b"/></svg><div><b class="cv-score">0</b><small>HQ score</small></div></div>
-  <div class="cv-tiers"><span class="on">Bronze</span><span>Silver</span><span>Gold</span><span>Platinum</span><span>Diamond</span></div>
-  <div class="cv-rules"><span>Post <b>+1</b></span><span>New fan scanned in <b>+5</b></span><span>Collab finished <b>+10</b></span><span>Likes <b>0</b></span></div></div></div></div>
+  <section class="reveal collapse-section" id="hq">
+    <div class="xp" id="xpHq">
+      <span class="pl-kicker">Your HQ</span>
+      <h2>Your career, <span class="hl">on one page.</span></h2>
+      <div class="xp-resume">
+        <div class="xp-id"><div class="xp-av"></div><div><b>Nia Vale <em>✓</em></b><small>Artist · Raleigh, NC · Silver · demo data</small></div></div>
+        <div class="xp-kpis" role="tablist">
+          <button type="button" class="on" data-k="views"><small>Views</small><b>54.6K</b><em>+18%</em></button>
+          <button type="button" data-k="rev"><small>Revenue</small><b>$888</b><em>+14%</em></button>
+          <button type="button" data-k="fans"><small>Fans</small><b>12.4K</b><em>+5%</em></button>
+          <button type="button" data-k="eng"><small>Engagement</small><b>4.7%</b><em class="dn">-0.2%</em></button>
+        </div>
+        <svg class="xp-spark" viewBox="0 0 300 70" preserveAspectRatio="none"><path id="xpLine" d="M0 55 L30 48 L60 50 L90 36 L120 40 L150 26 L180 30 L210 18 L240 22 L270 10 L300 6" fill="none" stroke="#4dffb4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="xp-ai"><span class="xp-badge">AI Manager · subscription</span><p id="xpAi"><b>Views are up 18%.</b> Your two posts with a snippet drove most of it. Post one more this week while the momentum is on.</p></div>
+      </div>
+      <p class="xp-note">Every number is organised like a resume: views, revenue, fans and engagement, with your HQ score on top. The AI Manager reads them for you and tells you what to do next, so you don't have to guess.</p>
+      <p class="xp-try">Tap a stat, then explore the live HQ ↓</p>
+    </div>
     <button type="button" class="collapse-toggle" id="hqCollapseBtn" aria-expanded="false">
       <b>Stage HQ · live demo</b>
       <span>Tap to test your command center — score, stats, meeting mode &amp; more</span>
@@ -2188,7 +2243,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
     });
   });
-  const watchIds = ['reel','play','feed','collab','hq','inside','join'];
+  const watchIds = ['reel','play','collab','hq','inside','join'];
   if('IntersectionObserver' in window && railLinks.length){
     const railObs = new IntersectionObserver(entries=>{
       entries.forEach(en=>{
@@ -3321,6 +3376,18 @@ waitlistForm.addEventListener('submit', async (event)=>{
   }));
   const sc = document.querySelector('.cv-score');
   if(sc && 'IntersectionObserver' in window){ new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ let n = 0; clearInterval(sc._t); sc._t = setInterval(() => { n = (n + 1) % 63; sc.textContent = n; }, 90); } else clearInterval(sc._t); })).observe(sc); }
+})();
+/* ===== EXPLAINERS ===== */
+(function explainers(){
+  const c=document.getElementById('xpCollab');
+  if(c){ const st=[...c.querySelectorAll('.xp-steps button')], pn=[...c.querySelectorAll('.xp-pane')]; let cur=0,t;
+    const show=i=>{cur=i;st.forEach((b,k)=>b.classList.toggle('on',k===i));pn.forEach((p,k)=>p.classList.toggle('on',k===i));};
+    st.forEach((b,k)=>b.addEventListener('click',()=>{clearInterval(t);show(k);}));
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{clearInterval(t);if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show((cur+1)%4),4500);})).observe(c); }
+  const h=document.getElementById('xpHq');
+  if(h){ const AI={views:'<b>Views are up 18%.</b> Your posts with a snippet drove most of it. Post one more this week while the momentum is on.',rev:'<b>Revenue is up 14%.</b> Tips and tickets both grew. Your next event is the biggest lever, so announce it now.',fans:'<b>12.4K fans, steady growth.</b> Collabs bring new listeners. Finish one this month to reach a new audience.',eng:'<b>Engagement dipped 0.2%.</b> Shorter, more frequent posts tend to recover it. Try a quick studio snippet.'};
+    const P={views:'M0 55 L30 48 L60 50 L90 36 L120 40 L150 26 L180 30 L210 18 L240 22 L270 10 L300 6',rev:'M0 58 L40 50 L80 54 L120 40 L160 44 L200 28 L240 24 L300 8',fans:'M0 50 L50 46 L100 42 L150 38 L200 30 L250 26 L300 18',eng:'M0 20 L40 26 L80 22 L120 34 L160 30 L200 40 L240 36 L300 44'};
+    h.querySelectorAll('.xp-kpis button').forEach(b=>b.addEventListener('click',()=>{h.querySelectorAll('.xp-kpis button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('xpAi').innerHTML=AI[b.dataset.k];document.getElementById('xpLine').setAttribute('d',P[b.dataset.k]);})); }
 })();
 </script>
 </body>
