@@ -166,6 +166,16 @@ Deno.serve(async (req) => {
       return json(500, { ok: false, error: "row_not_found" });
     }
 
+    // Referral: credit the friend who shared their link (once, real different person).
+    const refCode = (payload.referral_source ?? "").toLowerCase();
+    if (!duplicate && /^[a-f0-9]{8}$/.test(refCode)) {
+      await admin.rpc("waitlist_credit_referral", { p_new_id: rowId, p_code: refCode });
+    }
+    const { data: mine } = await admin.from("waitlist").select("referral_code, claim_token").eq("id", rowId).single();
+    const myCode = (mine as { referral_code: string | null } | null)?.referral_code ?? null;
+    const myClaim = (mine as { claim_token: string | null } | null)?.claim_token ?? null;
+    const { data: status } = myCode ? await admin.rpc("waitlist_status", { p_code: myCode }) : { data: null };
+
     // Send welcome before sync so cron cannot claim a due-now pending welcome
     // in the same window as the inline SMTP send (double-send race).
     let emailSent = false;
@@ -176,7 +186,9 @@ Deno.serve(async (req) => {
       const content = buildWaitlistEmail("welcome", mailCfg, {
         email: payload.email,
         artistName: payload.artist_name ?? row?.artist_name,
-        unsubscribeToken: row?.unsubscribe_token
+        unsubscribeToken: row?.unsubscribe_token,
+        referralCode: myCode,
+        claimToken: myClaim
       });
       const sent = await sendSmtpEmail({
         smtp,
@@ -203,7 +215,9 @@ Deno.serve(async (req) => {
     return json(200, {
       ok: true,
       duplicate,
-      email_sent: emailSent
+      email_sent: emailSent,
+      referral_code: myCode,
+      status
     });
   } catch {
     return json(500, { ok: false, error: "server_error" });

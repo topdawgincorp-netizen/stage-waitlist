@@ -6,6 +6,8 @@ export type MailRecipient = {
   email: string;
   artistName?: string | null;
   unsubscribeToken?: string | null;
+  referralCode?: string | null;
+  claimToken?: string | null;
 };
 
 export type MailConfig = {
@@ -188,6 +190,38 @@ function footerText(cfg: MailConfig, r: MailRecipient): string {
   ].join("\n");
 }
 
+function claimLink(cfg: MailConfig, r: MailRecipient): string | null {
+  return r.claimToken ? `${cfg.siteUrl}${cfg.siteUrl.includes("?") ? "&" : "?"}claim=${r.claimToken}` : null;
+}
+function shareLink(cfg: MailConfig, r: MailRecipient): string | null {
+  return r.referralCode ? `${cfg.siteUrl}${cfg.siteUrl.includes("?") ? "&" : "?"}ref=${r.referralCode}` : null;
+}
+function inviteText(cfg: MailConfig, r: MailRecipient): string[] {
+  const claim = claimLink(cfg, r);
+  const share = shareLink(cfg, r);
+  if (!claim && !share) return [];
+  return [
+    "YOUR PERSONAL LINKS",
+    claim ? `- Your private claim link (keep it to yourself): ${claim}` : "",
+    "- At launch we email you a one-tap magic link to create your account.",
+    share ? `- Invite friends: ${share} (3 friends = Wave 2, 5 friends = Wave 1 invites)` : "",
+    ""
+  ].filter((x, i, a) => x !== "" || a[i - 1] !== "");
+}
+function inviteBlock(cfg: MailConfig, r: MailRecipient): string {
+  const claim = claimLink(cfg, r);
+  const share = shareLink(cfg, r);
+  if (!claim && !share) return "";
+  return [
+    '<div style="margin:0 0 16px;background:#141a2e;border:1px solid #2e3b61;border-radius:12px;padding:14px;">',
+    '<p style="margin:0 0 6px;color:#f4f3ff;"><strong>Your personal links</strong></p>',
+    '<p style="margin:0 0 10px;color:#b8b4d1;font-size:13px;">At launch we email you a one-tap magic link to create your account. Your claim page keeps your spot:</p>',
+    claim ? `<p style="margin:0 0 12px;"><a href="${escapeHtml(claim)}" style="color:#4dffb4;word-break:break-all;font-size:13px;">${escapeHtml(claim)}</a></p>` : "",
+    share ? `<p style="margin:0 0 4px;color:#f4f3ff;font-size:13px;"><strong>Invite friends</strong> — 3 friends move you to Wave 2, 5 to Wave 1 (first invites):</p><p style="margin:0;"><a href="${escapeHtml(share)}" style="color:#a78bfa;word-break:break-all;font-size:13px;">${escapeHtml(share)}</a></p>` : "",
+    "</div>"
+  ].join("");
+}
+
 function buildWelcome(cfg: MailConfig, r: MailRecipient) {
   const name = displayName(r);
   const when = formatReleaseDate(cfg.releaseAt);
@@ -205,6 +239,7 @@ function buildWelcome(cfg: MailConfig, r: MailRecipient) {
     "- Sign in with this same email - your account will be ready for you.",
     "- Your exclusive founders gift is reserved and waiting at launch.",
     "",
+    ...inviteText(cfg, r),
     "A NOTE FROM THE FOUNDER",
     cfg.founderNote,
     footerText(cfg, r)
@@ -228,6 +263,7 @@ function buildWelcome(cfg: MailConfig, r: MailRecipient) {
       `<img src="${escapeHtml(cfg.giftImageUrl)}" width="240" alt="STĀGE founders gift pass" style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto;border-radius:10px;border:1px solid #374878;background:#0b1020;">`,
       '<p style="margin:8px 0 0;color:#b8b4d1;font-size:13px;">A welcome gift is waiting inside your account on launch day.</p>',
       "</div>",
+      inviteBlock(cfg, r),
       founderBlock(cfg.founderNote, accent),
       '<p style="margin:0 0 20px;color:#9f9ab9;font-size:13px;">We\'ll send one midpoint reminder and one launch-eve reminder right on schedule.</p>',
       ctaButton(cfg.siteUrl, "Visit the waitlist page", accent)

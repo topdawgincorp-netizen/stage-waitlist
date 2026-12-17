@@ -96,7 +96,7 @@
   .collapse-section.open .collapse-body{max-height:4000px;opacity:1}
 
   .mobile-cta{
-    display:none;position:fixed;bottom:0;left:0;right:0;z-index:20;
+    display:block;position:fixed;bottom:0;left:0;right:0;z-index:20;
     padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     background:linear-gradient(180deg,transparent,rgba(8,8,16,.92) 28%,rgba(8,8,16,.98));
     transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
@@ -104,7 +104,7 @@
   }
   .mobile-cta.show{transform:translateY(0);pointer-events:auto}
   .mobile-cta a{
-    display:block;text-align:center;text-decoration:none;font-family:var(--display);font-weight:800;
+    display:block;max-width:440px;margin:0 auto;text-align:center;text-decoration:none;font-family:var(--display);font-weight:800;
     font-size:15px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));
     padding:14px;border-radius:12px;box-shadow:0 8px 32px -8px rgba(77,255,180,.5);
   }
@@ -729,6 +729,217 @@
     .reveal{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
   }
+
+  /* ===== CINEMATIC LAYER (reel, spotlight, quick-join, nudge) ===== */
+  @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @property --n{syntax:'<integer>';inherits:false;initial-value:0}
+  header{position:relative}
+  .hero-spot{position:absolute;inset:-40px -24px;pointer-events:none;z-index:-1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,20%),rgba(167,139,250,.16),transparent 60%)}
+  header h1{animation:blurIn .9s cubic-bezier(.2,.7,.2,1) both}
+  header .sub{animation:blurIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes blurIn{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+  .hl{background:linear-gradient(90deg,var(--accent),var(--green)) no-repeat;background-size:0% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hlSweep 1.2s .5s ease forwards}
+  @keyframes hlSweep{to{background-size:100% 100%}}
+
+  /* countdown held at zero: urgency, not a bug */
+  .countdown.late .num{color:var(--gold);text-shadow:0 0 22px rgba(245,200,66,.55);animation:lateBeat 1.2s ease-in-out infinite}
+  .countdown.late .unit{border-color:rgba(245,200,66,.4)}
+  .countdown-label.late{color:var(--gold)}
+  @keyframes lateBeat{0%,100%{opacity:1}50%{opacity:.55}}
+
+  /* the 40s reel (explainer) */
+  .reel{margin:6px auto 26px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:blurIn .9s .3s both}
+  .reel-label{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .reel-label b{color:var(--green)}
+  .reel-phone{position:relative;width:min(300px,86vw,calc((100svh - 260px)*.66));min-width:240px;aspect-ratio:9/14;border-radius:30px;background:#0b0b16;overflow:hidden;isolation:isolate;box-shadow:0 40px 90px -30px rgba(167,139,250,.55),0 0 0 1px rgba(167,139,250,.25);touch-action:pan-y;user-select:none}
+  .reel-phone::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 70%,var(--green),var(--accent),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;z-index:5;pointer-events:none}
+  @keyframes spin{to{--ang:360deg}}
+  .reel-bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:6}
+  .reel-bars button{flex:1;height:14px;background:none;border:0;padding:5px 0;cursor:pointer}
+  .reel-bars i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+  .reel-bars i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:#fff}
+  .reel-pp{position:absolute;top:26px;right:12px;z-index:6;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:10px;cursor:pointer}
+  .reel-tap{position:absolute;top:40px;bottom:70px;width:28%;z-index:4}
+  .reel-tap.l{left:0}.reel-tap.r{right:0}
+  .rs{position:absolute;inset:0;padding:46px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s}
+  .rs.on{opacity:1;visibility:visible}
+  .rs .cap{position:absolute;left:18px;right:18px;bottom:20px;text-align:center;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.25;color:#fff;text-shadow:0 2px 18px #000;opacity:0}
+  .rs.on .cap{animation:capIn .6s .25s both}
+  @keyframes capIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .rs .cap em{font-style:normal;color:var(--green)}
+  .rs .stage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;margin-bottom:70px}
+  /* s0 chaos */
+  .chaos i{position:absolute;left:var(--x);top:var(--y);font-style:normal;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);opacity:0}
+  .rs.on .chaos i{animation:pop .4s var(--d) both,bob 2.2s var(--d) ease-in-out infinite alternate}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  @keyframes bob{to{transform:translate(6px,-8px) rotate(3deg)}}
+  /* s1 merge */
+  .merge i{position:absolute;font-style:normal;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);opacity:0}
+  .rs.on .merge i{animation:conv 1.7s var(--d) ease-in both}
+  @keyframes conv{0%{opacity:1;transform:translate(var(--x),var(--y))}70%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(0,0) scale(.1)}}
+  .bigLogo{position:absolute;font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px;color:#fff;opacity:0}
+  .bigLogo b{color:var(--accent)}
+  .rs.on .bigLogo{animation:logoIn .9s 1.7s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes logoIn{from{opacity:0;transform:scale(.4);filter:blur(10px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 24px rgba(167,139,250,.8))}}
+  /* cards */
+  .mcard{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;font-size:12px}
+  .mcard .row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--green));flex:none}
+  .wave{display:flex;align-items:center;gap:3px;height:34px;margin:6px 0 12px}
+  .wave s{display:block;flex:1;background:var(--accent);border-radius:2px;height:30%}
+  .rs.on .wave s{animation:wv .8s ease-in-out infinite alternate;animation-delay:calc(var(--k)*70ms)}
+  @keyframes wv{to{height:100%;background:var(--green)}}
+  .heart{display:inline-block;font-size:20px;opacity:.5}
+  .rs.on .heart{animation:heart .5s 1.2s both}
+  @keyframes heart{50%{transform:scale(1.7)}to{opacity:1;filter:drop-shadow(0 0 8px #ff6b8a)}}
+  .tip{position:absolute;right:12px;bottom:14px;font-family:var(--display);font-weight:800;color:var(--bg);background:var(--gold);border-radius:999px;padding:5px 11px;opacity:0}
+  .rs.on .tip{animation:tipUp 1.6s 2s ease-out both}
+  @keyframes tipUp{0%{opacity:0;transform:translateY(14px)}25%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+  .stamp{position:absolute;right:10px;top:10px;font-family:var(--display);font-weight:800;font-size:18px;color:var(--green);border:2px solid var(--green);border-radius:8px;padding:1px 9px;transform:rotate(-10deg);opacity:0}
+  .rs.on .stamp{animation:stampIn .35s 1s both}
+  @keyframes stampIn{from{opacity:0;transform:rotate(-10deg) scale(2.4)}to{opacity:1;transform:rotate(-10deg)}}
+  .ms{display:flex;gap:6px;margin-top:10px}
+  .ms u{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);text-decoration:none}
+  .rs.on .ms u{animation:fillMs .4s calc(2s + var(--k)*.55s) forwards}
+  @keyframes fillMs{to{background:var(--green)}}
+  .signed{margin-top:10px;font-weight:700;color:var(--green);opacity:0}
+  .rs.on .signed{animation:capIn .4s 1.8s both}
+  .qr{width:96px;height:96px;margin:6px auto 10px;position:relative;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/16px 16px;border-radius:6px;outline:6px solid #fff;overflow:hidden}
+  .qr::after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--green);box-shadow:0 0 14px 4px var(--green);top:-6px;opacity:0}
+  .rs.on .qr::after{animation:scan 1.5s 1s ease-in-out both}
+  @keyframes scan{0%{top:-6px;opacity:1}100%{top:100%;opacity:1}}
+  .adm{text-align:center;font-family:var(--display);font-weight:800;color:var(--green);opacity:0}
+  .rs.on .adm{animation:stampIn .35s 2.6s both}
+  .hring{position:relative;width:150px;height:150px}
+  .hring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .hring circle{fill:none;stroke-width:10;stroke-linecap:round}
+  .hring .bg{stroke:rgba(255,255,255,.1)}
+  .hring .fg{stroke:var(--gold);stroke-dasharray:314;stroke-dashoffset:314;filter:drop-shadow(0 0 8px rgba(245,200,66,.6))}
+  .rs.on .hring .fg{animation:ringF 2.2s .4s ease-out forwards}
+  @keyframes ringF{to{stroke-dashoffset:112}}
+  .hring .num2{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:36px;--n:0;counter-reset:n var(--n)}
+  .hring .num2::after{content:counter(n)}
+  .rs.on .hring .num2{animation:cnt 2.2s .4s ease-out forwards}
+  @keyframes cnt{to{--n:612}}
+  .tier{margin-top:12px;font-family:var(--display);font-weight:800;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:12px;opacity:0}
+  .rs.on .tier{animation:capIn .5s 2.7s both}
+  .big1{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05;text-align:center}
+  .big1 span{color:var(--gold)}
+  .zeros{font-family:var(--display);font-weight:800;font-size:28px;color:var(--gold);margin:14px 0;letter-spacing:2px;animation:lateBeat 1.2s infinite}
+  .rs-cta{border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:15px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));padding:13px 22px;border-radius:12px;position:relative;z-index:7}
+  .reel-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .reel-tabs button{font-family:var(--display);font-weight:700;font-size:11px;color:var(--muted);background:rgba(26,26,40,.8);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+  .reel-tabs button.on{color:var(--green);border-color:rgba(77,255,180,.4)}
+
+  /* one-tap join */
+  .qj-roles,.qj-done{max-width:440px;margin:10px auto 0;text-align:center}
+  .qj-roles[hidden],.qj-done[hidden]{display:none}
+  .qj-q{font-family:var(--display);font-weight:800;font-size:15px;margin-bottom:8px}
+  .qj-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+  .qj-chips button{font-family:var(--display);font-weight:700;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;transition:transform .15s,border-color .15s}
+  .qj-chips button:hover,.qj-chips button:focus-visible{border-color:var(--green);transform:translateY(-2px)}
+  .qj-done{background:linear-gradient(160deg,rgba(77,255,180,.1),rgba(167,139,250,.1));border:1px solid rgba(77,255,180,.4);border-radius:16px;padding:18px}
+  .qj-done h3{font-family:var(--display);font-size:22px;margin-bottom:4px}
+  .qj-done p{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .qj-link{display:flex;gap:6px}
+  .qj-link input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:12px;padding:9px}
+  .qj-link button,.qj-more{font-family:var(--display);font-weight:800;font-size:12px;border:0;border-radius:10px;padding:9px 13px;cursor:pointer;background:var(--accent);color:var(--bg)}
+  .qj-more{display:inline-block;margin-top:10px;background:none;color:var(--green);text-decoration:underline}
+  .capture.hide,.capture-note.hide{display:none}
+  .demo-lab{background:linear-gradient(160deg,rgba(32,32,54,.72),rgba(12,12,24,.78));backdrop-filter:blur(10px);border-color:rgba(167,139,250,.26);box-shadow:0 36px 90px -44px rgba(167,139,250,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+  .demo-lab-title{background:linear-gradient(90deg,#fff,#cfc6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .claim-banner{position:relative;z-index:40;text-align:center;font-size:13px;font-weight:600;padding:10px 14px;background:linear-gradient(90deg,rgba(167,139,250,.25),rgba(77,255,180,.25));color:var(--text)}
+  .nudge{position:fixed;left:50%;bottom:84px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(26,26,40,.96);border:1px solid rgba(77,255,180,.45);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 14px 40px -10px #000;transition:.35s;max-width:92vw}
+  .nudge.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .nudge button{font-family:var(--display);font-weight:800;font-size:12px;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--green));color:var(--bg);white-space:nowrap}
+  .nudge .x{background:none;color:var(--muted);padding:4px 6px}
+  @media(prefers-reduced-motion:reduce){
+    header h1,header .sub,.reel,.hl{animation:none;background-size:100% 100%}
+    .reel-phone::before,.countdown.late .num,.zeros,.rs *{animation:none!important}
+    .rs .cap,.rs .chaos i,.rs .merge i,.rs .tip,.rs .stamp,.rs .signed,.rs .adm,.rs .tier,.rs .bigLogo{opacity:1!important}
+    .rs .merge i{display:none}
+  }
+
+  /* ===== PLAYGROUND: your first week on STĀGE ===== */
+  .play{margin:8px 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .pl-kicker{display:inline-flex;gap:7px;align-items:center;font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--green);border:1px solid rgba(77,255,180,.3);background:rgba(77,255,180,.07);padding:5px 12px;border-radius:999px}
+  .play h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,38px);line-height:1.08}
+  .play .pl-sub{color:var(--muted);font-size:14.5px;max-width:440px}
+  .pl-missions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .pl-missions span{font-family:var(--display);font-weight:700;font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(26,26,40,.7);transition:.3s}
+  .pl-missions span.done{color:var(--bg);background:var(--green);border-color:var(--green);box-shadow:0 0 22px -4px var(--green)}
+  .pl-wrap{position:relative;padding:14px;border-radius:50px;background:linear-gradient(160deg,#2a2a44,#0c0c18 40%,#23233a);box-shadow:0 50px 100px -30px rgba(167,139,250,.5),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 2px rgba(0,0,0,.6)}
+  .pl-wrap::after{content:"";position:absolute;inset:-60px;z-index:-1;background:radial-gradient(closest-side,rgba(167,139,250,.28),transparent);filter:blur(30px)}
+  .pl-device{position:relative;width:min(330px,84vw);height:min(640px,calc(100svh - 150px));min-height:520px;border-radius:38px;overflow:hidden;background:#090912;text-align:left;font-size:13px;isolation:isolate}
+  .pl-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:9}
+  .pl-status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:12px;font-weight:700;z-index:8;pointer-events:none}
+  .pl-status b{color:var(--gold)}
+  .pl-screens{position:absolute;inset:44px 0 62px}
+  .pl-screen{position:absolute;inset:0;overflow-y:auto;padding:6px 14px 18px;opacity:0;visibility:hidden;transform:translateX(24px);transition:.35s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+  .pl-screen::-webkit-scrollbar{display:none}
+  .pl-screen.on{opacity:1;visibility:visible;transform:none}
+  .pl-h{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
+  .pl-h h3{font-family:var(--display);font-weight:800;font-size:21px}
+  .pl-pill{font-size:11px;font-weight:800;color:var(--gold);border:1px solid rgba(245,200,66,.4);border-radius:999px;padding:4px 10px;background:rgba(245,200,66,.08);font-variant-numeric:tabular-nums}
+  .pl-card{background:linear-gradient(160deg,rgba(32,32,54,.95),rgba(20,20,34,.95));border:1px solid rgba(167,139,250,.16);border-radius:18px;padding:13px;margin-bottom:11px;position:relative;transition:transform .3s,opacity .3s}
+  .pl-card.new{animation:plIn .5s cubic-bezier(.2,1.2,.3,1)}
+  @keyframes plIn{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+  .pl-row{display:flex;align-items:center;gap:9px}
+  .pl-av{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--c1,#a78bfa),var(--c2,#4dffb4))}
+  .pl-name{font-weight:700;font-size:13px;line-height:1.2}.pl-meta{font-size:11px;color:var(--muted)}
+  .pl-wave{display:flex;align-items:center;gap:2px;height:32px;margin:10px 0 6px;cursor:pointer}
+  .pl-wave i{flex:1;border-radius:2px;background:rgba(167,139,250,.55);height:var(--h)}
+  .pl-wave.play i{animation:wv .7s ease-in-out infinite alternate;animation-delay:calc(var(--k)*40ms);background:var(--green)}
+  .pl-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:10px}.pl-bar b{display:block;height:100%;width:0;background:var(--green)}
+  .pl-acts{display:flex;gap:6px}
+  .pl-btn{flex:1;font-family:var(--display);font-weight:700;font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);padding:9px 6px;border-radius:11px;cursor:pointer;transition:transform .12s,background .2s}
+  .pl-btn:active{transform:scale(.95)}
+  .pl-btn.on{color:#ff6b8a;border-color:rgba(255,107,138,.5);background:rgba(255,107,138,.1)}
+  .pl-cta{width:100%;border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:14px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));padding:13px;border-radius:13px;margin-top:6px;transition:transform .12s,opacity .2s}
+  .pl-cta:active{transform:scale(.97)}.pl-cta[disabled]{opacity:.4;cursor:default}
+  .pl-ghost{background:none;border:1px solid var(--line);color:var(--text)}
+  .pl-tabs{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;background:rgba(10,10,20,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(167,139,250,.14);padding-bottom:6px;z-index:8}
+  .pl-tabs button{flex:1;background:none;border:0;color:var(--muted);font-family:var(--display);font-weight:700;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative}
+  .pl-tabs button span{font-size:19px;filter:grayscale(1);transition:.2s}
+  .pl-tabs button.on{color:var(--green)}.pl-tabs button.on span{filter:none;transform:translateY(-2px)}
+  .pl-tabs button.dot::after{content:"";position:absolute;top:9px;left:55%;width:8px;height:8px;border-radius:50%;background:#ff6b8a;box-shadow:0 0 8px #ff6b8a}
+  .pl-sheet{position:absolute;left:0;right:0;bottom:0;z-index:12;background:#15152a;border-top:1px solid rgba(167,139,250,.3);border-radius:24px 24px 0 0;padding:18px 16px 24px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.2,1);box-shadow:0 -30px 60px -20px #000}
+  .pl-sheet.open{transform:none}
+  .pl-scrim{position:absolute;inset:0;z-index:11;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}.pl-scrim.on{opacity:1;pointer-events:auto}
+  .pl-sheet h4{font-family:var(--display);font-size:17px;margin-bottom:10px}
+  .pl-opts{display:flex;gap:8px;flex-wrap:wrap}.pl-opts .pl-btn{flex:1 1 40%}
+  .pl-toast{position:absolute;top:50px;left:12px;right:12px;z-index:13;background:rgba(21,21,42,.96);border:1px solid rgba(77,255,180,.4);border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:600;transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,1.1,.3,1);box-shadow:0 16px 40px -10px #000}
+  .pl-toast.show{transform:none}
+  .pl-stack{position:relative;height:300px;margin-bottom:12px}
+  .pl-swipe{position:absolute;inset:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,var(--c1),var(--c2));touch-action:pan-y;cursor:grab;user-select:none;box-shadow:0 20px 40px -18px #000;transition:transform .3s}
+  .pl-swipe.drag{transition:none;cursor:grabbing}
+  .pl-swipe h5{font-family:var(--display);font-size:21px;line-height:1.1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .pl-swipe p{color:rgba(255,255,255,.85);font-size:12px;margin:5px 0 8px}
+  .pl-swipe .pay{align-self:flex-start;font-weight:800;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px;color:var(--gold)}
+  .pl-swipe .stamp2{position:absolute;top:18px;font-family:var(--display);font-weight:800;font-size:22px;border:3px solid;border-radius:10px;padding:2px 10px;opacity:0}
+  .pl-swipe .yes{left:16px;color:var(--green);transform:rotate(-12deg)}.pl-swipe .no{right:16px;color:#ff6b8a;transform:rotate(12deg)}
+  .pl-sign{width:100%;height:96px;border-radius:12px;background:#0b0b16;border:1px dashed rgba(167,139,250,.5);touch-action:none;display:block}
+  .pl-ms{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+  .pl-ms .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:.3s}
+  .pl-ms.done .ck{background:var(--green);border-color:var(--green);color:var(--bg)}
+  .pl-ms b{margin-left:auto;color:var(--gold)}
+  .pl-qr{width:120px;height:120px;margin:10px auto;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/15px 15px;outline:7px solid #fff;border-radius:6px;position:relative;overflow:hidden}
+  .pl-qr.scan::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--green);box-shadow:0 0 16px 5px var(--green);animation:scan 1.2s ease-in-out}
+  .pl-ring{position:relative;width:150px;height:150px;margin:6px auto 12px}
+  .pl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .pl-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+  .pl-ring .a{stroke:rgba(255,255,255,.09)}.pl-ring .b{stroke:var(--gold);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 7px rgba(245,200,66,.6))}
+  .pl-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--display);font-weight:800;font-size:38px;line-height:1}
+  .pl-ring small{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+  .pl-bd{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}.pl-bd b{color:var(--green)}
+  .pl-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .pl-confetti{position:absolute;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+  .pl-confetti i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:conf 1.8s ease-in forwards}
+  @keyframes conf{to{transform:translate(var(--dx),620px) rotate(720deg);opacity:0}}
+  .pl-done{max-width:420px;background:linear-gradient(160deg,rgba(77,255,180,.12),rgba(167,139,250,.14));border:1px solid rgba(77,255,180,.45);border-radius:18px;padding:16px 18px;text-align:center}
+  .pl-done[hidden]{display:none}
+  .pl-done h3{font-family:var(--display);font-size:20px;margin-bottom:4px}.pl-done p{font-size:13px;color:var(--muted);margin-bottom:12px}
+  @media(prefers-reduced-motion:reduce){.pl-screen,.pl-sheet,.pl-toast{transition:none}.pl-card.new,.pl-wave.play i,.pl-qr.scan::after,.pl-confetti i{animation:none}}
 </style>
 <script>
 (function(){
@@ -760,6 +971,51 @@
       <p class="sub">For the self-made — the artists turning late nights and raw talent into a career nobody handed them. Here, what you build stays yours, and so does everything it earns.</p>
     </div>
 
+    <section class="reel" id="reel" aria-label="What is STĀGE: a 40 second tour">
+      <div class="reel-label"><b>40-second tour</b> · what is STĀGE?</div>
+      <div class="reel-phone" id="reelPhone">
+        <div class="reel-bars" id="reelBars"></div>
+        <button type="button" class="reel-pp" id="reelPP" aria-label="Pause tour">❚❚</button>
+        <div class="reel-tap l" id="reelPrev"></div><div class="reel-tap r" id="reelNext"></div>
+
+        <div class="rs"><div class="stage chaos">
+          <i style="--x:6%;--y:6%;--d:.1s">🎧 Streaming</i><i style="--x:52%;--y:14%;--d:.3s">📸 Socials</i><i style="--x:12%;--y:34%;--d:.5s">🎟 Tickets</i><i style="--x:50%;--y:44%;--d:.7s">💸 Payments</i><i style="--x:4%;--y:62%;--d:.9s">📄 Contracts</i><i style="--x:46%;--y:74%;--d:1.1s">🤝 Gigs</i></div>
+          <p class="cap">Your music, gigs and money are scattered across <em>six apps.</em></p></div>
+
+        <div class="rs"><div class="stage merge">
+          <i style="--x:-90px;--y:-120px;--d:0s">🎧</i><i style="--x:90px;--y:-100px;--d:.1s">📸</i><i style="--x:-100px;--y:10px;--d:.2s">🎟</i><i style="--x:100px;--y:20px;--d:.3s">💸</i><i style="--x:-70px;--y:120px;--d:.4s">📄</i><i style="--x:80px;--y:110px;--d:.5s">🤝</i>
+          <div class="bigLogo">ST<b>Ā</b>GE</div></div>
+          <p class="cap">One stage. <em>Free</em> on iOS, Android &amp; web.</p></div>
+
+        <div class="rs"><div class="stage"><div class="mcard">
+          <div class="row"><div class="av"></div><div><b>Nia Vale</b><br><span style="color:var(--muted)">new single · demo</span></div></div>
+          <div class="wave"><s style="--k:0"></s><s style="--k:1"></s><s style="--k:2"></s><s style="--k:3"></s><s style="--k:4"></s><s style="--k:5"></s><s style="--k:6"></s><s style="--k:7"></s><s style="--k:8"></s><s style="--k:9"></s><s style="--k:10"></s><s style="--k:11"></s></div>
+          <span class="heart">♥</span> <span class="tip">+$5 tip</span></div></div>
+          <p class="cap">Post, play, get <em>tipped.</em> Fans pay you directly.</p></div>
+
+        <div class="rs"><div class="stage"><div class="mcard">
+          <span class="stamp">MATCH</span>
+          <div class="row"><div class="av" style="background:linear-gradient(135deg,var(--gold),var(--accent))"></div><div><b>Need a mix engineer</b><br><span style="color:var(--muted)">EP · 4 tracks · demo</span></div></div>
+          <div class="signed">✓ Contract signed</div>
+          <div class="ms"><u style="--k:0"></u><u style="--k:1"></u><u style="--k:2"></u></div></div></div>
+          <p class="cap">Swipe a match. Sign. Get paid by <em>milestone.</em></p></div>
+
+        <div class="rs"><div class="stage"><div class="mcard" style="text-align:center">
+          <b>Late Night Sessions</b><div class="qr"></div><div class="adm">ADMITTED · +1 new fan</div></div></div>
+          <p class="cap">Sell tickets. <em>Scan fans in</em> at the door.</p></div>
+
+        <div class="rs"><div class="stage" style="flex-direction:column"><div class="hring">
+          <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div class="num2"></div></div>
+          <div class="tier">Gold · demo score</div></div>
+          <p class="cap">Your HQ score counts only <em>verified</em> work.</p></div>
+
+        <div class="rs"><div class="stage" style="flex-direction:column;margin-bottom:96px">
+          <div class="big1">The doors are<br>opening.</div><div class="zeros">00:00:00:00</div><div class="big1"><span>You're almost late.</span></div></div>
+          <p class="cap" style="bottom:16px"><button type="button" class="rs-cta" id="reelCta">Claim my spot + reward →</button></p></div>
+      </div>
+      <div class="reel-tabs" id="reelTabs"></div>
+    </section>
+
     <div class="hero-cta-block">
       <a href="#join" class="early-access to-form" aria-label="Claim early access and exclusive reward on STĀGE">
         <div class="ea-stage">
@@ -779,7 +1035,7 @@
     </div>
 
     <div class="hero-signup-block">
-      <div class="countdown-label">Doors open in</div>
+      <div class="countdown-label" id="cdLabel">Doors open in</div>
       <div class="countdown" id="countdown" aria-live="polite">
         <div class="unit"><div class="num" id="cd-days">--</div><div class="lbl">Days</div></div>
         <div class="unit"><div class="num" id="cd-hours">--</div><div class="lbl">Hours</div></div>
@@ -796,6 +1052,19 @@
         <button class="capture-btn" id="heroBtn">Claim spot + reward →</button>
       </div>
       <p class="capture-note">Free on iOS, Android &amp; web — plus your exclusive early-access reward when you join.</p>
+      <div class="qj-roles" id="qjRoles" hidden>
+        <div class="qj-q">One tap to lock it in — I'm a…</div>
+        <div class="qj-chips" id="qjChips">
+          <button type="button" data-role="artist">Artist</button><button type="button" data-role="producer">Producer</button><button type="button" data-role="dj">DJ</button><button type="button" data-role="engineer">Engineer</button><button type="button" data-role="creator">Creator</button><button type="button" data-role="fan">Fan</button><button type="button" data-role="industry">Industry</button>
+        </div>
+      </div>
+      <div class="qj-done" id="qjDone" hidden>
+        <h3>You're on the list. 🎉</h3>
+        <p id="qjLine">Your founders reward is reserved. Bring a friend — every signup through your link is tracked to you.</p>
+        <div class="qj-link"><input id="qjLink" readonly aria-label="Your invite link"><button type="button" id="qjCopy">Copy</button><button type="button" id="qjShare">Share</button></div>
+        <a class="qj-more" href="#join" id="qjMore">Add details for a better invite →</a>
+      </div>
+
     </div>
 
     <button type="button" class="scroll-hint" id="scrollHint">
@@ -806,12 +1075,41 @@
 
   <div class="explore-wrap" id="explore">
     <nav class="explore-rail" aria-label="Explore STĀGE">
+      <a href="#play" data-sec="play">Play</a>
       <a href="#feed" data-sec="feed">Feed</a>
       <a href="#collab" data-sec="collab">Collab</a>
       <a href="#hq" data-sec="hq">HQ</a>
       <a href="#inside" data-sec="inside">Inside</a>
       <a href="#join" data-sec="join" class="rail-join">Join</a>
     </nav>
+
+  <!-- PLAYGROUND -->
+  <section class="reveal play" id="play" aria-label="Playable STĀGE demo">
+    <span class="pl-kicker"><span class="live-dot" aria-hidden="true"></span> Playable · no signup</span>
+    <h2>Live your first week<br>on <span class="hl">STĀGE</span></h2>
+    <p class="pl-sub">You're the artist. Four taps, real flows. Your score is earned from real people — same rules as the app.</p>
+    <div class="pl-missions" id="plMissions" aria-live="polite"><span data-m="post">① Post</span><span data-m="collab">② Collab</span><span data-m="event">③ Host</span><span data-m="hq">④ Check HQ</span></div>
+    <div class="pl-wrap"><div class="pl-device" id="plDevice">
+      <div class="pl-notch" aria-hidden="true"></div>
+      <div class="pl-status" aria-hidden="true"><span>9:41</span><b id="plPts">0 HQ · $0</b></div>
+      <div class="pl-screens" id="plScreens"></div>
+      <nav class="pl-tabs" id="plTabs" aria-label="Demo app tabs">
+        <button type="button" data-t="home" class="on"><span>🏠</span>Home</button>
+        <button type="button" data-t="collab"><span>🤝</span>Collab</button>
+        <button type="button" data-t="events"><span>🎟</span>Events</button>
+        <button type="button" data-t="hq"><span>📈</span>HQ</button>
+      </nav>
+      <div class="pl-scrim" id="plScrim"></div>
+      <div class="pl-sheet" id="plSheet" role="dialog" aria-modal="true"></div>
+      <div class="pl-toast" id="plToast" role="status"></div>
+      <div class="pl-confetti" id="plConf" aria-hidden="true"></div>
+    </div></div>
+    <div class="pl-done" id="plDone" hidden>
+      <h3>That was week one. 🎉</h3>
+      <p id="plDoneTx">A real artist week, no middlemen. Lock your spot before the doors open.</p>
+      <button type="button" class="pl-cta" id="plJoin">Save my spot + founders reward →</button>
+    </div>
+  </section>
 
   <!-- ETHOS · rendered as a native STĀGE post -->
   <section class="reveal ethos" id="feed">
@@ -1487,7 +1785,11 @@ function tickCountdown(){
   const m = Math.floor(diff/60000);    diff -= m*60000;
   const s = Math.floor(diff/1000);
   const pad = n => String(n).padStart(2,'0');
-  document.getElementById('cd-days').textContent  = d;
+  const late = target <= Date.now();
+  document.getElementById('countdown').classList.toggle('late', late);
+  const lb = document.getElementById('cdLabel'); lb.classList.toggle('late', late);
+  lb.textContent = late ? "Doors are open — you're almost late" : 'Doors open in';
+  document.getElementById('cd-days').textContent  = pad(d);
   document.getElementById('cd-hours').textContent = pad(h);
   document.getElementById('cd-mins').textContent  = pad(m);
   document.getElementById('cd-secs').textContent  = pad(s);
@@ -1642,12 +1944,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     } else if(isMobile()){
       document.body.classList.add('show-scroll-cue');
     }
-    if(!mobileCta || !join || !header || !isMobile()) return;
+    if(!mobileCta || !join || !header) return;
     const joinTop = join.getBoundingClientRect().top;
     const pastHero = window.scrollY > header.offsetHeight * 0.85;
     const formVisible = joinTop < window.innerHeight * 0.72;
-    mobileCta.classList.toggle('show', pastHero && !formVisible);
-    mobileCta.setAttribute('aria-hidden', !(pastHero && !formVisible));
+    const pl = document.getElementById('play').getBoundingClientRect();
+    const inPlay = pl.top < window.innerHeight * 0.55 && pl.bottom > window.innerHeight * 0.45;
+    const showCta = pastHero && !formVisible && !inPlay;
+    mobileCta.classList.toggle('show', showCta);
+    mobileCta.setAttribute('aria-hidden', !showCta);
   }, {passive:true});
 
   function bindCollapse(btnId, sectionId){
@@ -2492,6 +2797,7 @@ waitlistForm.addEventListener('submit', async (event)=>{
   }
   const duplicate = data && data.duplicate;
   const emailed = data && data.email_sent;
+  if(window.__stageDone) window.__stageDone(email, !!duplicate, data, true);
   if(duplicate){
     showMsg("You're already on the list — your exclusive reward is waiting at launch. 🎶", 'ok');
   } else if(emailed){
@@ -2506,6 +2812,278 @@ waitlistForm.addEventListener('submit', async (event)=>{
   document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));
   await fetchDisplay({ animate: true });
 });
+
+/* ===== CINEMATIC LAYER JS ===== */
+(function cinematic(){
+  const $ = id => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let joined = false;
+  try{ joined = localStorage.getItem('stage_joined') === '1'; }catch(e){}
+
+  /* hero spotlight follows the pointer */
+  const hdr = document.querySelector('header');
+  if(hdr && !reduce){
+    const spot = document.createElement('div'); spot.className = 'hero-spot'; hdr.prepend(spot);
+    hdr.addEventListener('pointermove', e=>{
+      const r = hdr.getBoundingClientRect();
+      spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, {passive:true});
+  }
+
+  /* ---- the reel ---- */
+  const ph = $('reelPhone');
+  if(ph){
+    const sc = [...ph.querySelectorAll('.rs')];
+    const names = ['Problem','One place','Feed','Collab','Events','HQ','Join'];
+    const bars = $('reelBars'), tabs = $('reelTabs'), pp = $('reelPP');
+    const DUR = 5200;
+    let i = 0, elapsed = 0, t0 = 0, playing = false, vis = false, userPaused = reduce, raf = 0;
+    sc.forEach((_, k)=>{
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Scene ' + (k+1) + ': ' + names[k]);
+      b.innerHTML = '<i></i>'; b.onclick = ()=>go(k); bars.appendChild(b);
+      const t = document.createElement('button'); t.type = 'button'; t.textContent = names[k]; t.onclick = ()=>{ userPaused = false; go(k); sync(); }; tabs.appendChild(t);
+    });
+    function paint(){
+      [...bars.children].forEach((b, k)=> b.firstChild.style.setProperty('--w', (k < i ? 100 : k === i ? Math.min(100, elapsed / DUR * 100) : 0) + '%'));
+      [...tabs.children].forEach((t, k)=> t.classList.toggle('on', k === i));
+    }
+    function go(k){
+      i = (k + sc.length) % sc.length; elapsed = 0;
+      sc.forEach(s=>s.classList.remove('on')); void ph.offsetWidth; sc[i].classList.add('on'); paint();
+    }
+    function loop(ts){
+      if(!playing) return;
+      if(!t0) t0 = ts; elapsed += ts - t0; t0 = ts;
+      if(elapsed >= DUR) go(i + 1);
+      paint(); raf = requestAnimationFrame(loop);
+    }
+    function sync(){
+      const want = vis && !userPaused && !document.hidden;
+      if(want && !playing){ playing = true; t0 = 0; raf = requestAnimationFrame(loop); }
+      if(!want && playing){ playing = false; cancelAnimationFrame(raf); }
+      pp.textContent = userPaused ? '▶' : '❚❚'; pp.setAttribute('aria-label', userPaused ? 'Play tour' : 'Pause tour');
+    }
+    pp.onclick = ()=>{ userPaused = !userPaused; sync(); };
+    $('reelPrev').onclick = ()=>go(i - 1);
+    $('reelNext').onclick = ()=>go(i + 1);
+    let held = false;
+    ph.addEventListener('pointerdown', e=>{ if(e.target.closest('button,.reel-tap')) return; held = true; if(playing){ playing = false; cancelAnimationFrame(raf); } });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=> ph.addEventListener(ev, ()=>{ if(held){ held = false; sync(); } }));
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(es=>{ vis = es[0].isIntersecting; sync(); }, {threshold:.5}).observe(ph);
+    $('reelCta').onclick = ()=>{ const e = $('heroEmail'); e.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>e.focus({preventScroll:true}), 500); };
+    go(0); sync();
+  }
+
+  /* ---- one-tap join (email -> role -> done) ---- */
+  const heroBtn = $('heroBtn'), heroEmail = $('heroEmail'), roles = $('qjRoles'), done = $('qjDone');
+  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const refCode = e => { let h = 5381; for(const c of e.toLowerCase()) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return 'r' + h.toString(36); };
+  let pendingEmail = '';
+  function hideCapture(){ document.querySelector('.capture').classList.add('hide'); document.querySelector('.capture-note').classList.add('hide'); }
+  function showDone(email, dup, d, inForm){
+    hideCapture(); roles.hidden = true; done.hidden = false;
+    if(inForm) $('formMsg').after(done);
+    const code = (d && d.referral_code) || refCode(email);
+    const link = location.origin + location.pathname + '?ref=' + code;
+    const st = d && d.status;
+    if(st && st.wave){
+      $('qjLine').textContent = st.next_at
+        ? "You're in Wave " + st.wave + ". Bring " + (st.next_at - st.referrals) + " more friend" + (st.next_at - st.referrals > 1 ? "s" : "") + " through your link to reach Wave " + (st.wave - 1) + " — first invites. We also emailed you your private claim link."
+        : "You're in Wave 1 — first invites. We emailed you your private claim link.";
+    }
+    $('qjLink').value = link;
+    if(dup && !(st && st.wave)) $('qjLine').textContent = "You're already on the list — your reward is waiting. Here is your invite link.";
+    try{ localStorage.setItem('stage_joined', '1'); }catch(e){}
+    joined = true; document.getElementById('mobileCta')?.remove(); $('nudge')?.classList.remove('show');
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+    if(!inForm) return;
+  }
+  window.__stageDone = showDone;
+  const claim = new URLSearchParams(location.search).get('claim');
+  if(claim){
+    try{ localStorage.setItem('stage_joined', '1'); }catch(e){}
+    joined = true;
+    const b = document.createElement('div'); b.className = 'claim-banner'; b.setAttribute('role','status');
+    b.textContent = "✓ Your spot is saved. We'll email your one-tap launch link — keep an eye on your inbox.";
+    document.body.prepend(b);
+  }
+  async function quickJoin(role){
+    const email = pendingEmail;
+    const btns = roles.querySelectorAll('button'); btns.forEach(b=>b.disabled = true);
+    const ref = new URLSearchParams(location.search).get('ref') || 'direct';
+    let data, error;
+    try{ const r = await sb.functions.invoke('waitlist-signup', { body:{ email, role, referral_source: ref, heard_from: null } }); data = r.data; error = r.error; }
+    catch(err){ error = err; }
+    btns.forEach(b=>b.disabled = false);
+    if(error || !data || data.ok !== true){
+      $('qjRoles').querySelector('.qj-q').textContent = navigator.onLine ? "Couldn't save that — tap your role to try again." : "You're offline — reconnect, then tap your role again.";
+      return;
+    }
+    showDone(email, !!data.duplicate, data);
+    fetchDisplay({animate:true}).catch(()=>{});
+  }
+  if(heroBtn && heroEmail){
+    const go = ()=>{
+      const v = heroEmail.value.trim().toLowerCase();
+      if(!emailRe.test(v)){ heroEmail.setAttribute('aria-invalid','true'); heroEmail.focus(); heroEmail.placeholder = 'Enter a full email like you@example.com'; return; }
+      heroEmail.setAttribute('aria-invalid','false'); pendingEmail = v; document.getElementById('email').value = v;
+      roles.hidden = false; roles.querySelector('.qj-q').textContent = "One tap to lock it in — I'm a…";
+      roles.querySelector('button').focus({preventScroll:true});
+    };
+    // replaces the old scroll-to-form click so the hero converts in place
+    heroBtn.replaceWith(heroBtn.cloneNode(true)); const nb = $('heroBtn'); nb.addEventListener('click', go);
+    heroEmail.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+    $('qjChips').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) quickJoin(b.dataset.role); });
+    $('qjCopy').onclick = ()=>{ $('qjLink').select(); (navigator.clipboard ? navigator.clipboard.writeText($('qjLink').value) : Promise.resolve()).then(()=>{ $('qjCopy').textContent = 'Copied ✓'; }); };
+    $('qjShare').onclick = ()=>{ const d = {title:'STĀGE', text:'I just got on the STĀGE waitlist — the app where artists own their sound.', url:$('qjLink').value}; navigator.share ? navigator.share(d).catch(()=>{}) : $('qjCopy').click(); };
+    $('qjMore').onclick = e=>{ e.preventDefault(); document.getElementById('join').scrollIntoView({behavior:'smooth'}); };
+  }
+
+  /* ---- nudge after the visitor plays with demos ---- */
+  const n = document.createElement('div'); n.className = 'nudge'; n.id = 'nudge'; n.setAttribute('role','status');
+  n.innerHTML = '<span>Liking it? Your spot takes 10 seconds.</span><button type="button">Save my spot</button><button type="button" class="x" aria-label="Dismiss">✕</button>';
+  document.body.appendChild(n);
+  let plays = 0, shown = false;
+  document.querySelectorAll('#play,#feed,#collab,#hq,#inside').forEach(s=> s.addEventListener('pointerdown', ()=>{
+    if(joined || shown) return;
+    if(++plays >= 4){ shown = true; n.classList.add('show'); setTimeout(()=>n.classList.remove('show'), 14000); }
+  }, {passive:true}));
+  n.children[1].onclick = ()=>{ n.classList.remove('show'); document.getElementById('join').scrollIntoView({behavior:'smooth'}); };
+  n.children[2].onclick = ()=> n.classList.remove('show');
+})();
+
+/* ===== PLAYGROUND JS: one shared state across Home / Collab / Events / HQ ===== */
+(function playground(){
+  const $ = id => document.getElementById(id), dev = $('plDevice'); if(!dev) return;
+  const S = { pts:0, cash:0, post:false, collab:false, event:false, hq:false, posts:0, fans:0, collabs:0 };
+  const scr = $('plScreens'), sheet = $('plSheet'), scrim = $('plScrim'), toastEl = $('plToast');
+  const vib = n => { try{ navigator.vibrate && navigator.vibrate(n); }catch(e){} };
+  const tier = p => p >= 2000 ? 'Diamond' : p >= 1000 ? 'Platinum' : p >= 500 ? 'Gold' : p >= 200 ? 'Silver' : 'Bronze';
+  const bars = n => Array.from({length:n}, (_, k)=>`<i style="--k:${k};--h:${22 + Math.abs(Math.sin(k * 1.7)) * 70}%"></i>`).join('');
+  let toastT;
+  function toast(t){ toastEl.innerHTML = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove('show'), 2600); vib(15); }
+  function openSheet(html){ sheet.innerHTML = html; sheet.classList.add('open'); scrim.classList.add('on'); }
+  function closeSheet(){ sheet.classList.remove('open'); scrim.classList.remove('on'); }
+  scrim.onclick = closeSheet;
+  function confetti(){
+    const c = $('plConf'); c.innerHTML = '';
+    for(let i = 0; i < 40; i++){ const e = document.createElement('i'); e.style.cssText = `left:${Math.random()*100}%;background:${['#a78bfa','#4dffb4','#f5c842','#ff6b8a'][i%4]};--dx:${(Math.random()-.5)*160}px;animation-delay:${Math.random()*.4}s`; c.appendChild(e); }
+    setTimeout(()=>c.innerHTML = '', 2400);
+  }
+  function addPts(n, cash){ S.pts += n; S.cash += cash || 0; $('plPts').textContent = S.pts + ' HQ · $' + S.cash; renderHQ(); }
+  function mission(k){
+    if(S[k]) return; S[k] = true;
+    document.querySelector(`#plMissions [data-m="${k}"]`).classList.add('done');
+    confetti(); vib([20, 40, 20]);
+    if(S.post && S.collab && S.event && S.hq){
+      $('plDone').hidden = false; $('plDoneTx').textContent = `${S.pts} HQ earned, $${S.cash} made, zero middlemen. Everything you tapped is in the app. Lock your spot before the doors open.`;
+      setTimeout(()=>$('plDone').scrollIntoView({behavior:'smooth', block:'center'}), 900);
+    }
+  }
+  function go(t){
+    document.querySelectorAll('.pl-screen').forEach(s=>s.classList.toggle('on', s.dataset.s === t));
+    document.querySelectorAll('#plTabs button').forEach(b=>{ b.classList.toggle('on', b.dataset.t === t); if(b.dataset.t === t) b.classList.remove('dot'); });
+    closeSheet(); if(t === 'hq'){ mission('hq'); renderHQ(); }
+  }
+  $('plTabs').onclick = e => { const b = e.target.closest('button'); if(b) go(b.dataset.t); };
+  const dot = t => document.querySelector(`#plTabs [data-t="${t}"]`).classList.add('dot');
+
+  /* ---- HOME ---- */
+  scr.insertAdjacentHTML('beforeend', `<div class="pl-screen on" data-s="home"><div class="pl-h"><h3>Home</h3><span class="pl-pill">Feed</span></div>
+    <button type="button" class="pl-cta" id="plPost">✍️ Post a snippet</button>
+    <div id="plFeed" style="margin-top:12px">
+      <div class="pl-card"><div class="pl-row"><div class="pl-av"></div><div><div class="pl-name">Nia Vale</div><div class="pl-meta">new single · demo</div></div></div>
+        <div class="pl-wave" id="plW1" role="button" tabindex="0" aria-label="Play preview">${bars(34)}</div><div class="pl-bar"><b id="plB1"></b></div>
+        <div class="pl-acts"><button type="button" class="pl-btn" id="plLike">♥ 128</button><button type="button" class="pl-btn" id="plTip">💸 Tip</button></div></div>
+      <div class="pl-card"><div class="pl-name">🎟 Late Night Sessions · Fri</div><div class="pl-meta" style="margin:3px 0 10px">Hosted on STĀGE · 80 tickets</div><button type="button" class="pl-btn" style="width:100%" id="plGoEv">See event →</button></div>
+    </div></div>`);
+  let w1t, w1p = 0;
+  const w1 = $('plW1'), b1 = $('plB1');
+  function toggleW1(){ const on = w1.classList.toggle('play'); clearInterval(w1t); if(on) w1t = setInterval(()=>{ w1p = (w1p + 1.2) % 100; b1.style.width = w1p + '%'; }, 90); }
+  w1.onclick = toggleW1; w1.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleW1(); } };
+  $('plLike').onclick = e => { const b = e.currentTarget, on = b.classList.toggle('on'); b.textContent = '♥ ' + (on ? 129 : 128); if(on) vib(10); };
+  $('plTip').onclick = () => openSheet(`<h4>Tip Nia</h4><div class="pl-opts">${[1,5,10,20].map(a=>`<button type="button" class="pl-btn" data-a="${a}">$${a}</button>`).join('')}</div><p class="pl-note">Tips go straight to the artist. STĀGE never holds the money.</p>`);
+  $('plGoEv').onclick = () => go('events');
+  $('plPost').onclick = () => openSheet(`<h4>What are you sharing?</h4><div class="pl-opts"><button type="button" class="pl-btn" data-p="Studio snippet 🎚">Studio snippet 🎚</button><button type="button" class="pl-btn" data-p="New beat preview 🥁">New beat preview 🥁</button><button type="button" class="pl-btn" data-p="Live clip 🎤">Live clip 🎤</button></div>`);
+  sheet.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.a){ closeSheet(); toast(`💸 Sent $${b.dataset.a} to Nia. Straight to her account.`); }
+    if(b.dataset.p){
+      closeSheet(); S.posts++;
+      $('plFeed').insertAdjacentHTML('afterbegin', `<div class="pl-card new"><div class="pl-row"><div class="pl-av" style="--c1:#f5c842;--c2:#ff6b8a"></div><div><div class="pl-name">You</div><div class="pl-meta">just now</div></div></div><div style="margin:10px 0 4px;font-weight:700">${b.dataset.p}</div><div class="pl-wave">${bars(34)}</div></div>`);
+      scr.querySelector('[data-s=home]').scrollTo({top:0, behavior:'smooth'}); addPts(1); toast('✅ Posted · +1 HQ (a post counts, likes do not)');
+      setTimeout(()=>{ addPts(0, 5); toast('💸 <b>Jaylen</b> tipped you $5 on your post'); mission('post'); }, 1700);
+    }
+    if(b.dataset.buy){ closeSheet(); setTimeout(()=>{ S.fans++; $('plTicket').hidden = false; $('plPub').hidden = true; $('plEvSold').textContent = '1 / 80 sold'; toast('🎟 <b>Jaylen</b> bought a ticket · $15'); dot('events'); }, 200); }
+  });
+
+  /* ---- COLLAB ---- */
+  const COLORS = [['#7c5cff','#1dd3b0','Mira Rose','Session violin · EP, 4 tracks','$750'],['#ff6b8a','#f5c842','Kojo Beats','Needs a mix engineer · single','$400'],['#23b6e0','#a78bfa','Luna Park','Hype video editor · tour reel','$600']];
+  scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="collab"><div class="pl-h"><h3>Collab</h3><span class="pl-pill">Swipe → match</span></div>
+    <div id="plCStage"><div class="pl-stack" id="plStack"></div>
+    <div class="pl-acts"><button type="button" class="pl-btn" id="plNo">✕ Pass</button><button type="button" class="pl-btn on" id="plYes" style="color:var(--green);border-color:rgba(77,255,180,.5);background:rgba(77,255,180,.1)">✓ Apply</button></div>
+    <p class="pl-note">Drag the card, or use the buttons. Phase 1 of 4: discover.</p></div>
+    <div id="plCSign" hidden><div class="pl-card"><div class="pl-name">🎉 It's a match: Mira Rose</div><div class="pl-meta" style="margin:4px 0 10px">Phase 2: sign before any work starts. Draw your signature.</div><canvas class="pl-sign" id="plPad" width="600" height="190" aria-label="Signature pad"></canvas><button type="button" class="pl-cta" id="plSignBtn" disabled>Sign contract</button></div></div>
+    <div id="plCRoom" hidden><div class="pl-card"><div class="pl-name">Phase 3: project room</div><div class="pl-meta" style="margin:3px 0 10px">Tap a milestone when delivered. Payment releases per milestone.</div>
+      ${['Stems delivered|$250','Mix approved|$250','Master + release|$250'].map((m,k)=>`<div class="pl-ms" data-k="${k}" role="button" tabindex="0"><span class="ck">✓</span>${m.split('|')[0]}<b>${m.split('|')[1]}</b></div>`).join('')}</div></div></div>`);
+  const stack = $('plStack'); let ci = 0;
+  function renderStack(){
+    stack.innerHTML = '';
+    for(let k = COLORS.length - 1; k >= 0; k--){ const i = (ci + k) % COLORS.length, c = COLORS[i], d = document.createElement('div'); d.className = 'pl-swipe'; d.style.cssText = `--c1:${c[0]};--c2:${c[1]};transform:scale(${1 - k * .05}) translateY(${k * 12}px);z-index:${9 - k}`; d.innerHTML = `<span class="stamp2 yes">APPLY</span><span class="stamp2 no">PASS</span><h5>${c[2]}</h5><p>${c[3]}</p><span class="pay">${c[4]} budget</span>`; stack.appendChild(d); if(k === 0) attach(d); }
+  }
+  function decide(dir){
+    const top = stack.lastElementChild; if(!top) return;
+    top.classList.remove('drag'); top.style.transform = `translateX(${dir * 420}px) rotate(${dir * 22}deg)`; top.style.opacity = '0'; vib(12);
+    setTimeout(()=>{ if(dir > 0 && ci === 0){ $('plCStage').hidden = true; $('plCSign').hidden = false; } else { ci = (ci + 1) % COLORS.length; renderStack(); } }, 280);
+  }
+  function attach(el){
+    let x0 = null, dx = 0;
+    el.onpointerdown = e => { x0 = e.clientX; el.classList.add('drag'); el.setPointerCapture(e.pointerId); };
+    el.onpointermove = e => { if(x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`; el.querySelector('.yes').style.opacity = Math.max(0, dx / 90); el.querySelector('.no').style.opacity = Math.max(0, -dx / 90); };
+    el.onpointerup = () => { if(x0 === null) return; x0 = null; if(Math.abs(dx) > 90) decide(dx > 0 ? 1 : -1); else { el.classList.remove('drag'); el.style.transform = ''; el.querySelectorAll('.stamp2').forEach(s=>s.style.opacity = 0); } dx = 0; };
+  }
+  $('plYes').onclick = () => decide(1); $('plNo').onclick = () => decide(-1); renderStack();
+  const pad = $('plPad'), cx = pad.getContext('2d'); let drawing = false, ink = 0, lx, ly;
+  cx.strokeStyle = '#4dffb4'; cx.lineWidth = 5; cx.lineCap = 'round';
+  const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+  pad.onpointerdown = e => { drawing = true; [lx, ly] = pt(e); pad.setPointerCapture(e.pointerId); };
+  pad.onpointermove = e => { if(!drawing) return; const [x, y] = pt(e); cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(x, y); cx.stroke(); ink += Math.hypot(x - lx, y - ly); [lx, ly] = [x, y]; if(ink > 260) $('plSignBtn').disabled = false; };
+  pad.onpointerup = () => drawing = false;
+  $('plSignBtn').onclick = () => { $('plCSign').hidden = true; $('plCRoom').hidden = false; toast('📄 Contract signed. Phase 3 unlocked.'); };
+  scr.querySelector('#plCRoom').addEventListener('click', e => {
+    const m = e.target.closest('.pl-ms'); if(!m || m.classList.contains('done')) return;
+    m.classList.add('done'); addPts(0, 250); vib(15); toast('💸 <b>$250</b> released to you');
+    if(scr.querySelectorAll('#plCRoom .pl-ms.done').length === 3){ S.collabs++; addPts(10); toast('🏁 Collab finished · +10 HQ (real work, verified by the other person)'); mission('collab'); dot('hq'); }
+  });
+
+  /* ---- EVENTS ---- */
+  scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="events"><div class="pl-h"><h3>Events</h3><span class="pl-pill" id="plEvSold">0 / 80 sold</span></div>
+    <div class="pl-card"><div class="pl-name">Late Night Sessions</div><div class="pl-meta" style="margin:3px 0 10px">Fri · Raleigh, NC · $15</div>
+      <button type="button" class="pl-cta" id="plPub">Publish my event</button>
+      <div id="plTicket" hidden><div class="pl-meta">A fan just bought a ticket. At the door, staff scan it:</div><div class="pl-qr" id="plQr"></div><div id="plAdm" class="pl-name" style="text-align:center;min-height:20px"></div><button type="button" class="pl-cta" id="plScan">Scan at the door</button></div></div>
+    <p class="pl-note">Real events sell tickets, scan QR codes at the door and pay out through Stripe.</p></div>`);
+  $('plPub').onclick = () => openSheet(`<h4>Publish Late Night Sessions?</h4><p class="pl-note" style="margin:0 0 12px">$15 · 80 tickets · fans pay by card, you keep the money.</p><button type="button" class="pl-cta" data-buy="1">Publish</button>`);
+  $('plScan').onclick = () => {
+    const q = $('plQr'); q.classList.remove('scan'); void q.offsetWidth; q.classList.add('scan'); $('plScan').disabled = true;
+    setTimeout(()=>{ $('plAdm').innerHTML = '<span style="color:var(--green)">✓ ADMITTED · new fan scanned in</span>'; addPts(5, 15); toast('🎟 +5 HQ: a new fan was scanned in at the door · +$15'); mission('event'); dot('hq'); }, 1200);
+  };
+
+  /* ---- HQ ---- */
+  scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="hq"><div class="pl-h"><h3>HQ</h3><span class="pl-pill" id="plTier">Bronze</span></div>
+    <div class="pl-ring"><svg viewBox="0 0 120 120"><circle class="a" cx="60" cy="60" r="50"/><circle class="b" id="plArc" cx="60" cy="60" r="50"/></svg><div><span id="plScore">0</span><small>HQ score</small></div></div>
+    <div id="plBd"></div>
+    <p class="pl-note">Only work a separate real person verifies earns points: a fan scanned at the door, a finished collab, a post. Likes and comments earn zero. Capped at 40 a month, so a score cannot be bought or farmed.</p></div>`);
+  function renderHQ(){
+    $('plScore').textContent = S.pts; $('plTier').textContent = tier(S.pts) + ' · Silver at 200';
+    $('plArc').style.strokeDashoffset = 314 - 314 * Math.min(1, S.pts / 200);
+    $('plBd').innerHTML = `<div class="pl-bd"><span>Posts (${S.posts})</span><b>+${S.posts}</b></div><div class="pl-bd"><span>New fans scanned in (${S.fans && S.event ? 1 : 0})</span><b>+${S.event ? 5 : 0}</b></div><div class="pl-bd"><span>Collabs finished (${S.collabs})</span><b>+${S.collabs * 10}</b></div><div class="pl-bd"><span>Earned so far</span><b style="color:var(--gold)">$${S.cash}</b></div>`;
+  }
+  renderHQ();
+  $('plJoin').onclick = () => { const e = $('heroEmail'); e.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>e.focus({preventScroll:true}), 500); };
+  dev.addEventListener('pointerdown', () => { window.dispatchEvent(new Event('stage-play')); }, {passive:true});
+})();
 </script>
 </body>
 </html>
