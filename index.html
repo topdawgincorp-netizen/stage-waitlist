@@ -945,6 +945,35 @@
   .pl-ms b{margin-left:auto;color:var(--gold)}
   .pl-qr{width:120px;height:120px;margin:10px auto;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/15px 15px;outline:7px solid #fff;border-radius:6px;position:relative;overflow:hidden}
   .pl-qr.scan::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--green);box-shadow:0 0 16px 5px var(--green);animation:scan 1.2s ease-in-out}
+
+  /* snippet disc + ticket */
+  .sn{position:relative;border:1px solid var(--line);border-radius:18px;padding:14px;background:radial-gradient(120% 90% at 50% 0%,rgba(124,92,255,.28),rgba(8,8,16,.9) 70%);overflow:hidden}
+  .sn-top{display:flex;align-items:center;gap:9px}.sn-live{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+  .sn-disc{position:relative;width:176px;height:176px;margin:8px auto 4px}
+  .sn-disc i{position:absolute;left:50%;top:50%;width:3px;height:10px;margin:-5px 0 0 -1.5px;border-radius:2px;background:linear-gradient(var(--accent),var(--green));transform:rotate(calc(var(--a)*1deg)) translateY(-62px) scaleY(var(--s,.5));opacity:.55;transition:transform .08s linear,opacity .2s}
+  .sn.on .sn-disc i{opacity:1}
+  .sn-core{position:absolute;inset:34px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(from 0deg,#a78bfa,#4dffb4,#f5c842,#ff6b8a,#a78bfa);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(8,8,16,.9),0 0 30px rgba(124,92,255,.5);animation:snspin 6s linear infinite;animation-play-state:paused}
+  .sn.on .sn-core{animation-play-state:running}
+  .sn-core span{width:46px;height:46px;border-radius:50%;background:#0b0b16;display:grid;place-items:center;color:#fff;font-size:16px;animation:snspin 6s linear infinite reverse;animation-play-state:inherit}
+  @keyframes snspin{to{transform:rotate(360deg)}}
+  .sn-ly{min-height:34px;text-align:center;font-family:var(--display);font-weight:800;font-size:14px;line-height:1.2}
+  .sn-ly b{color:var(--muted);font-weight:700;opacity:.55;transition:all .25s}.sn-ly b.on{color:#fff;opacity:1;text-shadow:0 0 14px var(--accent)}
+  .sn-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:6px 0 8px}
+  .sn-fans{display:flex;align-items:center;gap:0;margin-top:2px;font-size:11px;color:var(--muted)}.sn-fans u{width:18px;height:18px;border-radius:50%;margin-right:-5px;border:2px solid #0b0b16;text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2))}.sn-fans span{margin-left:11px}
+  .tk{position:relative;border-radius:16px;background:linear-gradient(160deg,#1a1633,#0e0e1c);border:1px solid var(--line);padding:12px;overflow:hidden}
+  .tk::before,.tk::after{content:"";position:absolute;top:96px;width:16px;height:16px;border-radius:50%;background:#080810;border:1px solid var(--line)}.tk::before{left:-9px}.tk::after{right:-9px}
+  .tk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tk-h small{color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:10px}
+  .tk-qr{position:relative;width:132px;margin:10px auto 6px;padding:8px;background:#fff;border-radius:10px;overflow:hidden}
+  .tk-qr svg{display:block;width:100%;height:auto}
+  .tk-qr.scan::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--green);box-shadow:0 0 18px 6px var(--green);animation:tkscan 1.1s ease-in-out both;z-index:2}
+  @keyframes tkscan{0%{top:0}50%{top:100%}100%{top:0}}
+  .tk-vf{position:relative;margin:4px 0;border-radius:12px;border:1px dashed rgba(255,255,255,.18);padding:10px 0;transition:background .3s,border-color .3s}
+  .tk-vf em{position:absolute;width:16px;height:16px;border:3px solid var(--green);opacity:0;transition:opacity .2s}
+  .tk-vf em:nth-child(1){left:6px;top:6px;border-right:0;border-bottom:0}.tk-vf em:nth-child(2){right:6px;top:6px;border-left:0;border-bottom:0}.tk-vf em:nth-child(3){left:6px;bottom:6px;border-right:0;border-top:0}.tk-vf em:nth-child(4){right:6px;bottom:6px;border-left:0;border-top:0}
+  .tk-vf.live em{opacity:1}.tk-vf.ok{background:rgba(77,255,180,.12);border-color:var(--green)}
+  .tk-adm{min-height:44px;text-align:center;font-family:var(--display);font-weight:800}
+  .tk-adm .ring{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#081018;margin-right:6px;animation:plIn .4s cubic-bezier(.2,1.4,.3,1)}
+  .tk-door{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
   .pl-ring{position:relative;width:150px;height:150px;margin:6px auto 12px}
   .pl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
   .pl-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
@@ -1070,6 +1099,12 @@
   .xp-ai{margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.35)}.xp-ai p{margin:6px 0 0;font-size:14px}
   .xp-badge{display:inline-block;font:800 10px var(--body);letter-spacing:1.2px;text-transform:uppercase;color:#0a0a14;background:linear-gradient(90deg,var(--accent),var(--green));padding:3px 9px;border-radius:999px}
   .xp-note{color:var(--muted);font-size:14px;margin-top:14px}
+  .im{max-width:520px;margin:18px auto 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left}
+  .im-h{display:flex;align-items:center;justify-content:space-between}.im-h b{font-size:11px;letter-spacing:.14em;color:#b8a9ff}.im-h span{font-size:12px;font-weight:800;color:var(--gold);border:1px solid rgba(245,200,66,.5);border-radius:999px;padding:3px 12px}
+  .im p.d{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+  .im-c{display:block;width:100%;text-align:left;font:inherit;color:inherit;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(8,8,16,.6);cursor:pointer}
+  .im-c b{display:block;font-family:var(--display);font-size:15px}.im-c span{display:block;font-size:13px;color:#8a8aa0;margin-top:3px;filter:blur(3px);transition:filter .3s}.im-c u{display:block;margin-top:6px;text-decoration:none;font-weight:800;font-size:13px;color:var(--gold)}
+  .im-c.open{border-color:rgba(167,139,250,.6)}.im-c.open span{filter:none;color:var(--text)}.im-c.open u{display:none}
   @media(max-width:520px){.xp-kpis{grid-template-columns:repeat(2,1fr)}.xp-chip,.xp-doc,.xp-ms,.xp-rate{min-width:0;width:100%}}
 </style>
 <script>
@@ -1341,6 +1376,11 @@
           <p><b>Trust you can't fake.</b> A finished collab and its rating come from the other person, so your reputation is earned, never bought.</p></div>
       </div>
       <div class="xp-trust"><span>✓ Verified profiles</span><span>✓ Signed before work</span><span>✓ Paid per milestone</span><span>✓ Rated by your partner</span></div>
+      <div class="im" id="xpIm"><div class="im-h"><b>INSIGHTS MANAGER</b><span>Pro</span></div><p class="d">Reads your HQ and collab data and tells you the next smart move. Tap one.</p>
+        <button type="button" class="im-c open"><b>Discovery tip</b><span>Add a 15s teaser. Profiles with teasers get found more by collaborators.</span></button>
+        <button type="button" class="im-c"><b>Best-fit collaborator</b><span>Kojo Beats replies in under 2 hours and finished 3 collabs with a 5-star average.</span><u>Unlock with Pro</u></button>
+        <button type="button" class="im-c"><b>Consistency gap</b><span>Post 3 times this week to keep your HQ consistency on track.</span><u>Unlock with Pro</u></button>
+        <p class="d" style="margin:10px 0 0;font-size:11px">Demo content. Pro is the optional AI Manager subscription.</p></div>
       <p class="xp-try">Now try it yourself ↓</p>
     </div>
     <button type="button" class="collapse-toggle" id="collabCollapseBtn" aria-expanded="false">
@@ -3220,15 +3260,42 @@ waitlistForm.addEventListener('submit', async (event)=>{
   scr.insertAdjacentHTML('beforeend', `<div class="pl-screen on" data-s="home"><div class="pl-h"><h3>Home</h3><span class="pl-pill">Feed</span></div>
     <button type="button" class="pl-cta" id="plPost">✍️ Post a snippet</button>
     <div id="plFeed" style="margin-top:12px">
-      <div class="pl-card"><div class="pl-row"><div class="pl-av"></div><div><div class="pl-name">Nia Vale</div><div class="pl-meta">new single · demo</div></div></div>
-        <div class="pl-wave" id="plW1" role="button" tabindex="0" aria-label="Play preview">${bars(34)}</div><div class="pl-bar"><b id="plB1"></b></div>
-        <div class="pl-acts"><button type="button" class="pl-btn" id="plLike">♥ 128</button><button type="button" class="pl-btn" id="plTip">💸 Tip</button></div></div>
+      <div class="sn" id="plSn"><div class="sn-top"><div class="pl-av"></div><div><div class="pl-name">Nia Vale <span style="color:var(--green)">✓</span></div><div class="pl-meta">new single · demo</div></div><span class="sn-live">● 41 LISTENING</span></div>
+        <div class="sn-disc" id="plDisc"></div>
+        <div class="sn-ly" id="plLy"><b>Lights down</b> <b>the city hums</b> <b>this one's mine</b></div>
+        <div class="sn-meta"><span id="plT">0:00</span><span>Tap the disc to play · hold to loop</span><span>0:12</span></div>
+        <div class="pl-acts"><button type="button" class="pl-btn" id="plLike">♥ 128</button><button type="button" class="pl-btn" id="plTip">💸 Tip</button></div>
+        <div class="sn-fans"><u style="--c1:#f5c842;--c2:#ff6b8a"></u><u style="--c1:#23b6e0;--c2:#a78bfa"></u><u style="--c1:#4dffb4;--c2:#7c5cff"></u><span>Maya, Dre +39 hearing it now</span></div></div>
       <div class="pl-card"><div class="pl-name">🎟 Late Night Sessions · Fri</div><div class="pl-meta" style="margin:3px 0 10px">Hosted on STĀGE · 80 tickets</div><button type="button" class="pl-btn" style="width:100%" id="plGoEv">See event →</button></div>
     </div></div>`);
-  let w1t, w1p = 0;
-  const w1 = $('plW1'), b1 = $('plB1');
-  function toggleW1(){ const on = w1.classList.toggle('play'); clearInterval(w1t); if(on) w1t = setInterval(()=>{ w1p = (w1p + 1.2) % 100; b1.style.width = w1p + '%'; }, 90); }
-  w1.onclick = toggleW1; w1.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleW1(); } };
+  const sn = $('plSn'), disc = $('plDisc'); let snAudio, snT = 0, snIv, an, buf;
+  disc.innerHTML = Array.from({length:48},(_,i)=>`<i style="--a:${i*7.5}"></i>`).join('') + '<button type="button" class="sn-core" aria-label="Play preview"><span>▶</span></button>';
+  const bars_ = [...disc.querySelectorAll('i')], lys = [...$('plLy').children], core = disc.querySelector('.sn-core');
+  function snBeat(){
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    snAudio = snAudio || new AC(); const c = snAudio; if(c.state === 'suspended') c.resume();
+    an = c.createAnalyser(); an.fftSize = 128; buf = new Uint8Array(an.frequencyBinCount);
+    const g = c.createGain(); g.gain.value = .5; g.connect(an); an.connect(c.destination);
+    const t0 = c.currentTime + .05, step = .25;
+    for(let i=0;i<48;i++){ const t = t0 + i*step;
+      if(i%4===0){ const o=c.createOscillator(), e=c.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(42,t+.18); e.gain.setValueAtTime(.9,t); e.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(e); e.connect(g); o.start(t); o.stop(t+.25); }
+      if(i%4===2){ const o=c.createOscillator(), e=c.createGain(); o.type='square'; o.frequency.value=1800; e.gain.setValueAtTime(.12,t); e.gain.exponentialRampToValueAtTime(.001,t+.06); o.connect(e); e.connect(g); o.start(t); o.stop(t+.08); }
+      if(i%8===0){ [261.6,329.6,392,493.9].forEach((f,k)=>{ const o=c.createOscillator(), e=c.createGain(); o.type='sine'; o.frequency.value=f*(i%16?.89:1); e.gain.setValueAtTime(.001,t); e.gain.linearRampToValueAtTime(.12,t+.05); e.gain.exponentialRampToValueAtTime(.001,t+1.9); o.connect(e); e.connect(g); o.start(t); o.stop(t+2); }); }
+    }
+  }
+  function snStop(){ clearInterval(snIv); sn.classList.remove('on'); core.firstChild.textContent = '▶'; bars_.forEach(b=>b.style.setProperty('--s',.5)); lys.forEach(l=>l.classList.remove('on')); try{ snAudio && snAudio.close(); }catch(e){} snAudio = null; }
+  function snPlay(){
+    if(sn.classList.contains('on')) return snStop();
+    snT = 0; sn.classList.add('on'); core.firstChild.textContent = '❚❚'; snBeat(); vib(10);
+    snIv = setInterval(()=>{
+      snT += .08; if(snT >= 12) return snStop();
+      $('plT').textContent = '0:' + String(Math.floor(snT)).padStart(2,'0');
+      lys.forEach((l,i)=>l.classList.toggle('on', snT > 1+i*3.6 && snT < 1+(i+1)*3.6 + .4));
+      if(an){ an.getByteFrequencyData(buf); bars_.forEach((b,i)=>b.style.setProperty('--s', .4 + (buf[(i*5)%buf.length]/255)*3)); }
+      else bars_.forEach((b,i)=>b.style.setProperty('--s', .5 + Math.abs(Math.sin(snT*5+i*.6))*2));
+    }, 80);
+  }
+  core.onclick = snPlay;
   $('plLike').onclick = e => { const b = e.currentTarget, on = b.classList.toggle('on'); b.textContent = '♥ ' + (on ? 129 : 128); if(on) vib(10); };
   $('plTip').onclick = () => openSheet(`<h4>Tip Nia</h4><div class="pl-opts">${[1,5,10,20].map(a=>`<button type="button" class="pl-btn" data-a="${a}">$${a}</button>`).join('')}</div><p class="pl-note">Tips go straight to the artist. STĀGE never holds the money.</p>`);
   $('plGoEv').onclick = () => go('events');
@@ -3312,12 +3379,24 @@ waitlistForm.addEventListener('submit', async (event)=>{
   scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="events"><div class="pl-h"><h3>Events</h3><span class="pl-pill" id="plEvSold">0 / 80 sold</span></div>
     <div class="pl-card"><div class="pl-name">Late Night Sessions</div><div class="pl-meta" style="margin:3px 0 10px">Fri · Raleigh, NC · $15</div>
       <button type="button" class="pl-cta" id="plPub">Publish my event</button>
-      <div id="plTicket" hidden><div class="pl-meta">A fan just bought a ticket. At the door, staff scan it:</div><div class="pl-qr" id="plQr"></div><div id="plAdm" class="pl-name" style="text-align:center;min-height:20px"></div><button type="button" class="pl-cta" id="plScan">Scan at the door</button></div></div>
+      <div id="plTicket" hidden><div class="tk"><div class="tk-h"><b class="pl-name">Late Night Sessions</b><small>ADMIT ONE</small></div><div class="pl-meta">Fri · Raleigh, NC · Maya R. · General</div>
+        <div class="tk-qr" id="plQr">QRSVG</div><div class="pl-meta" style="text-align:center">Ticket #0417 · Stripe paid $15</div></div>
+        <div class="pl-meta" style="margin:12px 0 4px">At the door, staff point the camera:</div>
+        <div class="tk-vf" id="plVf"><em></em><em></em><em></em><em></em><div class="tk-adm" id="plAdm"><span class="pl-meta">Ready to scan</span></div></div>
+        <div class="tk-door"><span>Door count</span><b id="plDoor">0 / 80</b></div>
+        <button type="button" class="pl-cta" id="plScan" style="margin-top:10px">Scan at the door</button></div></div>
     <p class="pl-note">Real events sell tickets, scan QR codes at the door and pay out through Stripe.</p></div>`);
   $('plPub').onclick = () => openSheet(`<h4>Publish Late Night Sessions?</h4><p class="pl-note" style="margin:0 0 12px">$15 · 80 tickets · fans pay by card, you keep the money.</p><button type="button" class="pl-cta" data-buy="1">Publish</button>`);
+  (function(){ // deterministic QR-style matrix with real finder patterns
+    const N=25, m=[]; let x=7; const r=()=>((x=(x*1103515245+12345)&0x7fffffff)/0x7fffffff);
+    const fin=(i,j)=>{ for(const [a,b] of [[0,0],[0,N-7],[N-7,0]]){ const di=i-a, dj=j-b; if(di>=0&&di<7&&dj>=0&&dj<7) return (di%6==0||dj%6==0||(di>1&&di<5&&dj>1&&dj<5))?1:0; if(di>=-1&&di<8&&dj>=-1&&dj<8) return 0; } return null; };
+    let p=''; for(let i=0;i<N;i++) for(let j=0;j<N;j++){ const f=fin(i,j); if(f===1||(f===null&&r()>.52)) p+=`M${j} ${i}h1v1h-1z`; }
+    $('plQr').innerHTML = `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges"><path d="${p}" fill="#0b0b16"/></svg>`;
+  })();
   $('plScan').onclick = () => {
-    const q = $('plQr'); q.classList.remove('scan'); void q.offsetWidth; q.classList.add('scan'); $('plScan').disabled = true;
-    setTimeout(()=>{ $('plAdm').innerHTML = '<span style="color:var(--green)">✓ ADMITTED · new fan scanned in</span>'; addPts(5, 15); toast('🎟 +5 HQ: a new fan was scanned in at the door · +$15'); mission('event'); dot('hq'); }, 1200);
+    const q = $('plQr'), vf = $('plVf'); q.classList.remove('scan'); void q.offsetWidth; q.classList.add('scan'); vf.classList.add('live'); vf.classList.remove('ok'); $('plScan').disabled = true;
+    $('plAdm').innerHTML = '<span class="pl-meta">Scanning…</span>';
+    setTimeout(()=>{ vf.classList.add('ok'); $('plAdm').innerHTML = '<span style="color:var(--green)"><span class="ring">✓</span>ADMITTED · new fan</span>'; $('plDoor').textContent = '1 / 80'; vib([20,40,20]); addPts(5, 15); toast('🎟 +5 HQ: a new fan was scanned in at the door · +$15'); mission('event'); dot('hq'); }, 1150);
   };
 
   /* ---- HQ ---- */
@@ -3390,5 +3469,6 @@ waitlistForm.addEventListener('submit', async (event)=>{
     h.querySelectorAll('.xp-kpis button').forEach(b=>b.addEventListener('click',()=>{h.querySelectorAll('.xp-kpis button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('xpAi').innerHTML=AI[b.dataset.k];document.getElementById('xpLine').setAttribute('d',P[b.dataset.k]);})); }
 })();
 </script>
+<script>document.getElementById('xpIm')?.addEventListener('click',e=>{const b=e.target.closest('.im-c');if(b)b.classList.toggle('open')});</script>
 </body>
 </html>
