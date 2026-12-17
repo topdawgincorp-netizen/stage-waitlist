@@ -18,11 +18,9 @@
 <meta name="twitter:title" content="STĀGE — Get on the list" />
 <meta name="twitter:image" content="https://topdawgincorp-netizen.github.io/stage-waitlist/assets/og-stage.jpg" />
 <link rel="canonical" href="https://topdawgincorp-netizen.github.io/stage-waitlist/" />
-
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
 <style>
 :root{
 --bg:#080810;
@@ -38,7 +36,6 @@
 --body:'Inter', sans-serif;
 --maxw:760px;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 html:not(.page-ready){overflow:hidden;height:100%}
@@ -48,7 +45,6 @@ background:var(--bg);color:var(--text);
 font-family:var(--body);font-size:17px;line-height:1.65;
 overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
-
 .stage-lights{
 position:fixed;inset:0;z-index:0;pointer-events:none;
 background:
@@ -64,10 +60,7 @@ opacity:0;transition:opacity .4s ease;
 }
 body.show-scroll-cue .scroll-beam{opacity:1}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-2%,0) scale(1.08)}}
-
 .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;flex-direction:column}
-
-/* scroll cue + mobile conversion */
 .scroll-hint{
 display:none;width:100%;border:none;background:none;text-decoration:none;text-align:center;padding:10px 0 4px;color:var(--muted);
 font-size:12px;font-weight:600;letter-spacing:.3px;cursor:pointer;font-family:inherit;transition:opacity .35s ease, transform .35s ease;
@@ -76,7 +69,6 @@ font-size:12px;font-weight:600;letter-spacing:.3px;cursor:pointer;font-family:in
 .scroll-hint svg{width:20px;height:20px;fill:var(--green);animation:nudgeDown 1.8s ease-in-out infinite}
 @keyframes nudgeDown{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(5px);opacity:1}}
 .scroll-hint.hidden{opacity:0;transform:translateY(-6px);pointer-events:none}
-
 .explore-rail{
 display:flex;position:sticky;top:8px;z-index:12;margin:0 -4px 14px;
 padding:5px;background:rgba(8,8,16,.92);backdrop-filter:blur(12px);
@@ -89,7 +81,6 @@ font-size:12px;letter-spacing:.3px;color:var(--muted);padding:9px 8px;border-rad
 .explore-rail a.on{background:rgba(77,255,180,.12);color:var(--green)}
 .explore-rail a.rail-join{color:var(--accent)}
 .explore-rail a.rail-join.on{background:rgba(167,139,250,.15);color:var(--green)}
-
 .collapse-toggle{
 display:none;width:100%;margin:0 auto 10px;max-width:560px;
 background:rgba(26,26,40,.9);border:1px solid rgba(167,139,250,.2);border-radius:14px;
@@ -101,7 +92,6 @@ padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--text);text-alig
 .collapse-section.open .collapse-toggle::after{content:"−"}
 .collapse-body{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease, opacity .35s ease}
 .collapse-section.open .collapse-body{max-height:4000px;opacity:1}
-
 .mobile-cta{
 display:block;position:fixed;bottom:0;left:0;right:0;z-index:20;
 padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
@@ -115,11 +105,9 @@ display:block;max-width:440px;margin:0 auto;text-align:center;text-decoration:no
 font-size:15px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));
 padding:14px;border-radius:12px;box-shadow:0 8px 32px -8px rgba(77,255,180,.5);
 }
-
 .contact-section{display:block}
 .footer-socials{display:none;gap:10px;justify-content:center;margin-top:12px}
 .footer-socials .social{width:42px;height:42px}
-
 @media(max-width:680px){
 .wrap{padding:0 16px}
 header{padding:4px 0 8px;order:1}
@@ -128,7 +116,6 @@ header{padding:4px 0 8px;order:1}
 .contact-section{display:none}
 footer{order:4}
 .footer-socials{display:flex}
-
 .hero-intro{margin-bottom:12px}
 .hero-intro .sub{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hero-cta-block{margin:14px 0;padding:12px 0}
@@ -141,10 +128,8 @@ footer{order:4}
 section{padding:16px 0}
 .section-sub{margin-bottom:14px;font-size:13.5px}
 .section-title{font-size:22px;margin-bottom:6px}
-
 .scroll-hint{display:block}
 .collapse-toggle{display:block}
-
 .ethos .post-lead{margin-top:0}
 .post-card .manifesto,.post-card .manifesto-punch,.hashtags,.music-card{display:none}
 .ethos.expand-post .post-card .manifesto,
@@ -158,9 +143,7 @@ display:block;width:100%;margin:8px 0 0;background:none;border:1px dashed rgba(1
 color:var(--accent);font-family:var(--display);font-weight:700;font-size:12px;
 padding:10px;border-radius:10px;cursor:pointer;
 }
-
 .mobile-cta{display:block}
-
 .features{grid-template-columns:1fr 1fr;gap:8px}
 .fcard{padding:14px}
 .fcard h3{font-size:14px}
@@ -172,7 +155,6 @@ padding:10px;border-radius:10px;cursor:pointer;
 .steps{margin-bottom:12px}
 body{padding-bottom:72px}
 }
-
 @media(min-width:681px){
 header{order:1}
 .explore-wrap{order:2}
@@ -185,13 +167,10 @@ footer{order:5}
 .explore-rail{top:10px;margin-bottom:18px}
 .explore-rail a{font-size:12px;padding:9px 10px}
 }
-
 nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px;position:relative;z-index:2}
 .logo{font-family:var(--display);font-weight:800;font-size:clamp(18px,4vw,24px);letter-spacing:1px;background:linear-gradient(90deg,var(--accent),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .nav-cta{font-family:var(--display);font-weight:700;font-size:14px;color:var(--bg);background:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(167,139,250,.35)}
-
-/* ---------------- HERO ---------------- */
 header{padding:6px 0 20px;text-align:center}
 .hero-intro{margin-bottom:20px}
 .hero-cta-block{margin:24px 0 28px;padding:20px 0;border-top:1px solid rgba(167,139,250,.08);border-bottom:1px solid rgba(167,139,250,.08)}
@@ -200,7 +179,6 @@ header{padding:6px 0 20px;text-align:center}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6.2vw,46px);line-height:1.06;letter-spacing:-1px;margin-bottom:10px}
 h1 .hl{background:linear-gradient(90deg,var(--accent) 0%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:clamp(13px,1.9vw,15.5px);color:var(--muted);max-width:420px;margin:0 auto;line-height:1.5}
-
 .countdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .unit{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;min-width:64px}
 .unit .num{font-family:var(--display);font-weight:800;font-size:clamp(20px,4vw,28px);color:var(--gold);line-height:1}
@@ -213,7 +191,6 @@ h1 .hl{background:linear-gradient(90deg,var(--accent) 0%,var(--gold) 100%);-webk
 .lc-dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(77,255,180,.8)}
 .lc-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);animation:radar 1.9s ease-out infinite}
 @keyframes radar{0%{transform:scale(1);opacity:.65}100%{transform:scale(3.4);opacity:0}}
-
 .early-access{display:block;text-decoration:none;margin:0;cursor:pointer;text-align:center;position:relative;padding:6px 0 4px}
 .early-access:hover .ea-letter{filter:brightness(1.12)}
 .early-access:hover .ea-stage{transform:scale(1.02)}
@@ -230,9 +207,7 @@ h1 .hl{background:linear-gradient(90deg,var(--accent) 0%,var(--gold) 100%);-webk
 .ea-sub em{font-style:normal;color:var(--green);font-weight:600}
 @keyframes eaJolt{0%,100%{transform:rotateX(8deg) rotateY(-4deg) translateZ(0)}50%{transform:rotateX(12deg) rotateY(2deg) translateZ(14px) scale(1.04)}}
 @keyframes eaSplash{0%,100%{opacity:.22;transform:rotate(-6deg) scale(1.05)}50%{opacity:.36;transform:rotate(4deg) scale(1.15)}}
-
 .countdown-label{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-
 .capture{display:flex;gap:8px;max-width:440px;margin:0 auto 6px;flex-wrap:wrap}
 .capture input{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:var(--text);font-size:14px;padding:11px 13px;font-family:var(--body);outline:none;transition:border-color .15s ease, box-shadow .15s ease}
 .capture input::placeholder{color:var(--muted)}
@@ -240,12 +215,9 @@ h1 .hl{background:linear-gradient(90deg,var(--accent) 0%,var(--gold) 100%);-webk
 .capture-btn{border:none;cursor:pointer;font-family:var(--display);font-weight:800;font-size:14px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));padding:11px 18px;border-radius:11px;white-space:nowrap;transition:transform .15s ease, box-shadow .15s ease}
 .capture-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(167,139,250,.5)}
 .capture-note{font-size:12px;color:var(--muted);margin-bottom:0}
-
 .mid-cta{text-align:center;margin-top:22px}
 .cta-link{display:inline-block;text-decoration:none;font-family:var(--display);font-weight:800;font-size:17px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));padding:16px 34px;border-radius:14px;transition:transform .15s ease, box-shadow .15s ease}
 .cta-link:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(167,139,250,.5)}
-
-/* ---------------- SECTIONS ---------------- */
 section{padding:28px 0}
 .demo-lab{text-align:center;margin:0 auto 16px;max-width:480px;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(77,255,180,.06));border:1px solid rgba(167,139,250,.22);position:relative;overflow:hidden}
 .demo-lab::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 0%,rgba(77,255,180,.1),transparent 70%);pointer-events:none}
@@ -265,13 +237,10 @@ section{padding:28px 0}
 .kicker{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);text-align:center;margin-bottom:8px}
 .section-title{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);letter-spacing:-.5px;margin-bottom:10px;text-align:center}
 .section-sub{color:var(--muted);text-align:center;max-width:520px;margin:0 auto 24px;font-size:15px;line-height:1.55}
-
-/* ---- Ethos · native STĀGE feed post ---- */
 .ethos.reveal{opacity:1;transform:none}
 .post-card{position:relative;overflow:hidden;max-width:560px;margin:0 auto;text-align:left;background:#15151f;border:1px solid rgba(167,139,250,.16);border-radius:18px;padding:16px 16px 12px 20px;box-shadow:0 30px 80px -42px rgba(167,139,250,.55);opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s ease, transform .6s ease}
 .post-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#b8a9ff;border-radius:18px 0 0 18px}
 .ethos.in .post-card{opacity:1;transform:none}
-
 .post-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
 .post-avatar{width:46px;height:46px;border-radius:50%;flex:none;object-fit:cover;border:2px solid rgba(167,139,250,.35);background:var(--surface)}
 .post-avatar-icon{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2d1f4e,#1a3a4a);border:2px solid rgba(77,255,180,.35);box-shadow:0 0 16px -4px rgba(167,139,250,.5)}
@@ -289,7 +258,6 @@ section{padding:28px 0}
 .live{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-weight:600}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:livePulse 1.6s ease-in-out infinite}
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(77,255,180,.5)}70%{box-shadow:0 0 0 8px rgba(77,255,180,0)}100%{box-shadow:0 0 0 0 rgba(77,255,180,0)}}
-
 .post-lead{font-family:var(--display);font-weight:800;font-size:clamp(20px,3.2vw,26px);line-height:1.22;margin:6px 0 12px}
 .post-card .manifesto{font-size:clamp(15.5px,2.1vw,17px);line-height:1.62;color:var(--text);text-align:left;max-width:none;margin:0 0 12px}
 .em-mut{color:var(--text);font-weight:700}
@@ -298,7 +266,6 @@ section{padding:28px 0}
 .em-gold{color:var(--gold);font-weight:700}
 .post-card .manifesto-punch{font-family:var(--display);font-weight:800;font-size:clamp(16px,2.3vw,19px);line-height:1.4;text-align:left;max-width:none;margin:0 0 14px;background:linear-gradient(90deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hashtags{color:var(--accent);font-weight:600;font-size:14.5px;margin:0 0 16px}
-
 .music-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:linear-gradient(135deg,#1c1c2a 0%,#222238 100%);border:1px solid rgba(167,139,250,.16);border-radius:14px;padding:12px;margin-bottom:12px;cursor:pointer;transition:border-color .15s ease, box-shadow .15s ease}
 .music-card:hover{border-color:rgba(167,139,250,.38);box-shadow:0 10px 28px -14px rgba(167,139,250,.4)}
 .music-art-wrap{position:relative;width:56px;flex-shrink:0;align-self:center}
@@ -325,7 +292,6 @@ section{padding:28px 0}
 .playbtn .ic-pause{display:none}
 .playbtn.playing .ic-play{display:none}
 .playbtn.playing .ic-pause{display:block}
-
 .post-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding-top:8px}
 .pa{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:13.5px;font-weight:600;background:none;border:none;padding:4px 2px;font-family:inherit;cursor:pointer;border-radius:8px;transition:color .15s ease, transform .12s ease}
 .pa:hover{color:var(--text);transform:scale(1.04)}
@@ -337,7 +303,6 @@ section{padding:28px 0}
 .pa-tip{color:var(--green)}
 .pa-save{margin-left:auto}
 @keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
-
 .post-comments{display:none;margin-top:10px;padding:10px 12px;background:#12121a;border:1px solid rgba(167,139,250,.12);border-radius:12px}
 .post-comments.open{display:block;animation:fadeSlide .25s ease}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -347,8 +312,6 @@ section{padding:28px 0}
 .pc-row span{color:var(--muted)}
 .post-toast{position:absolute;left:50%;bottom:52px;transform:translateX(-50%) translateY(8px);background:#202036;border:1px solid var(--line);color:var(--green);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;white-space:nowrap;z-index:3}
 .post-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ---- STĀGE Collab swipe mini demo ---- */
 .collab-demo{position:relative;background:#12121c;border:1px solid rgba(167,139,250,.16);border-radius:18px;padding:14px 12px 12px;overflow:hidden}
 .collab-demo::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(124,111,255,.12),transparent 70%);pointer-events:none}
 .collab-toast{position:absolute;top:10px;left:50%;transform:translateX(-50%) translateY(-6px);background:#202036;border:1px solid var(--line);color:var(--green);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;white-space:nowrap;z-index:4}
@@ -459,8 +422,6 @@ section{padding:28px 0}
 @media(prefers-reduced-motion:reduce){
 .collab-coach,.coach-hand,.collab-node.hot .collab-node-ic{animation:none}
 }
-
-/* ---- Feature showcase ---- */
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .fcard{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
 .fcard:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 26px 60px -34px var(--c)}
@@ -471,8 +432,6 @@ section{padding:28px 0}
 .fcard .stroke{stroke:var(--c);fill:none}
 .fcard .fill{fill:var(--c)}
 .fcard .track{stroke:rgba(255,255,255,.09)}
-
-/* motif: collaboration */
 .nd{transform-box:fill-box;transform-origin:center;transition:transform .3s ease}
 .ln{opacity:.3;stroke-width:1.5;transition:opacity .3s ease}
 .fcard:hover .ln{opacity:.9}
@@ -480,29 +439,19 @@ section{padding:28px 0}
 .fcard:hover .nd:nth-of-type(2){animation-delay:.2s}
 .fcard:hover .nd:nth-of-type(3){animation-delay:.4s}
 @keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-
-/* motif: dashboard bars */
 .bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.6);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .fcard:hover .bar{transform:scaleY(1)}
 .fcard:hover .bar:nth-of-type(2){transition-delay:.05s}
 .fcard:hover .bar:nth-of-type(3){transition-delay:.1s}
 .fcard:hover .bar:nth-of-type(4){transition-delay:.15s}
-
-/* motif: HQ ring */
 .ring{transition:stroke-dashoffset .7s ease}
 .fcard:hover .ring{stroke-dashoffset:24}
-
-/* motif: fan rings */
 .rr{transform-box:fill-box;transform-origin:center;transition:transform .45s ease}
 .fcard:hover .rr1{transform:scale(1.18)}
 .fcard:hover .rr2{transform:scale(1.14)}
 .fcard:hover .rr3{transform:scale(1.1)}
-
-/* motif: ticket */
 .tk{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
 .fcard:hover .tk{transform:rotate(-5deg) scale(1.05)}
-
-/* motif: waveform */
 .wv{transform-box:fill-box;transform-origin:center;transition:transform .3s ease}
 .fcard:hover .wv{animation:wave 1s ease-in-out infinite}
 .fcard:hover .wv:nth-of-type(2){animation-delay:.1s}
@@ -512,8 +461,6 @@ section{padding:28px 0}
 .fcard:hover .wv:nth-of-type(6){animation-delay:.15s}
 .fcard:hover .wv:nth-of-type(7){animation-delay:.3s}
 @keyframes wave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.15)}}
-
-/* ---- STĀGE HQ live demo ---- */
 .hq-demo{max-width:580px;margin:0 auto;background:linear-gradient(180deg,#14141f,#0e0e16);border:1px solid rgba(167,139,250,.22);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -50px rgba(77,255,180,.25),0 0 0 1px rgba(255,255,255,.04) inset;font-family:var(--body)}
 .hq-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid rgba(167,139,250,.1);background:rgba(10,10,18,.92);backdrop-filter:blur(12px)}
 .hq-logo{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.5px;background:linear-gradient(90deg,var(--green),#6ee7ff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
@@ -666,8 +613,6 @@ box-shadow:0 6px 24px -10px rgba(0,0,0,.65);
 .hq-grid{grid-template-columns:repeat(2,1fr)}
 .hq-score-num{font-size:19px}
 }
-
-/* ---------------- FORM ---------------- */
 .form-section{padding-top:8px}
 .form-wrap{background:linear-gradient(180deg,var(--surface) 0%,var(--surface-2) 100%);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);box-shadow:0 30px 80px -40px rgba(167,139,250,.5)}
 .form-kicker{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);text-align:center;margin-bottom:4px}
@@ -680,29 +625,24 @@ box-shadow:0 6px 24px -10px rgba(0,0,0,.65);
 .step-tx{display:flex;flex-direction:column;line-height:1.4}
 .step-tx b{font-family:var(--display);font-weight:700;font-size:13px}
 .step-tx span{font-size:12px;color:var(--muted)}
-
 .field{margin-bottom:16px;text-align:left}
 .field > label{display:block;font-family:var(--display);font-weight:700;font-size:14px;margin-bottom:2px}
 .field .help{font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.45}
 .opt{color:var(--muted);font-weight:400;font-family:var(--body);font-size:12px}
 .req{color:var(--green);font-family:var(--body);font-size:12px;font-weight:600}
 .form-required-note{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 16px}
-
 input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:var(--body);font-size:15px;padding:11px 14px;outline:none;transition:border-color .15s ease, box-shadow .15s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,.18)}
 input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#ff6384;box-shadow:0 0 0 3px rgba(255,99,132,.14)}
 textarea{resize:vertical;min-height:64px}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23a3a1c0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-
 .field-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
 @media(min-width:560px){.field-grid{grid-template-columns:1fr 1fr}}
 .field-grid .field{margin-bottom:14px}
-
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:13.5px;cursor:pointer;transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease}
 .chip:hover{border-color:var(--accent);transform:translateY(-1px)}
 .chip.active{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
-
 .submit{width:100%;border:none;cursor:pointer;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.3px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--green));padding:15px;border-radius:12px;margin-top:4px;transition:transform .15s ease, opacity .15s ease}
 .submit:hover{transform:translateY(-2px)}
 .submit:disabled{opacity:.55;cursor:wait;transform:none}
@@ -711,8 +651,6 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .form-msg.show{display:block}
 .form-msg.ok{background:rgba(77,255,180,.1);border:1px solid rgba(77,255,180,.4);color:var(--green)}
 .form-msg.err{background:rgba(255,99,132,.1);border:1px solid rgba(255,99,132,.4);color:#ff90a4}
-
-/* ---------------- CONTACT ---------------- */
 .contact-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:13px 22px;color:var(--text);font-weight:500;font-size:15px;transition:transform .15s ease, border-color .15s ease}
 .pill:hover{transform:translateY(-2px);border-color:var(--green)}
@@ -720,12 +658,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .social{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .15s ease, background .15s ease, color .15s ease}
 .social:hover{transform:translateY(-3px);background:var(--accent);color:var(--bg)}
 .social svg{width:20px;height:20px;fill:currentColor}
-
 footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:16px}
-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
 .reveal.in{opacity:1;transform:none}
-
 @media (prefers-reduced-motion: reduce){
 .stage-lights,.eq span{animation:none}
 .fcard:hover .nd,.fcard:hover .wv{animation:none}
@@ -736,9 +671,6 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13px;b
 .reveal{opacity:1;transform:none;transition:none}
 html{scroll-behavior:auto}
 }
-
-
-/* ===== inside: six glass cards that show what they do and how it is proven ===== */
 #inside .features{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 #inside .fcard{display:block;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 60%),rgba(20,20,34,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;user-select:none}
 #inside .fcard::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.16;pointer-events:none}
@@ -781,8 +713,6 @@ html{scroll-behavior:auto}
 .fcard.live .fp-disc{animation:fpD 3s linear infinite}@keyframes fpD{to{transform:rotate(360deg)}}
 .fx{position:fixed;z-index:80;pointer-events:none;font-size:22px;animation:fxUp 1.1s ease-out forwards}@keyframes fxUp{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-90px) scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.fcard.live .fp *,.fcard.live .fp{animation:none!important}.fx{display:none}}
-
-/* reel upgrades: nothing bare */
 .live1{font:800 9px var(--display);letter-spacing:.08em;color:#ff6b8a;white-space:nowrap}
 .rdwrap{display:flex;align-items:center;gap:12px;margin:2px 0 8px}
 .rdisc{width:78px;height:78px;border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:conic-gradient(#f5c842,#ff6b8a,#a78bfa,#23b6e0,#4dffb4,#f5c842);box-shadow:0 0 24px rgba(167,139,250,.5)}
@@ -808,8 +738,6 @@ html{scroll-behavior:auto}
 .vidsec{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px auto 26px;text-align:center}
 .vidsec-v{width:min(270px,80vw);height:auto;aspect-ratio:9/16;border-radius:26px;background:#080810;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(167,139,250,.55)}
 .vidsec-n{font-size:12px;color:var(--muted)}
-
-/* demo upgrade: real portraits, cover photos, feed, project room, headquarters */
 .pl-av,.av{background-size:cover;background-position:center}
 .pl-av[style*="--img"]{background-image:var(--img),linear-gradient(135deg,var(--c1,#a78bfa),var(--c2,#4dffb4))}
 .cover .ph,.cov .ph{position:absolute;inset:0;background:var(--ph) center/cover;mix-blend-mode:luminosity;opacity:.85}
@@ -843,7 +771,33 @@ html{scroll-behavior:auto}
 .hq-an small{display:block;font:700 9px var(--display);letter-spacing:.1em;color:var(--muted)}.hq-an b{display:block;font:800 19px var(--display);margin:2px 0}.hq-an s{text-decoration:none;font-size:10.5px;color:var(--green);font-weight:700}
 .hq-sp{display:flex;align-items:flex-end;gap:4px;height:46px;margin:2px 0 8px}.hq-sp i{flex:1;background:linear-gradient(180deg,var(--green),rgba(77,255,180,.2));border-radius:3px 3px 0 0;display:block}
 .rdisc{width:64px;height:64px}.rly b{white-space:nowrap;font-size:11.5px}
-/* ===== CINEMATIC LAYER (reel, spotlight, quick-join, nudge) ===== */
+  
+  .sn-np{font-size:11px;color:var(--muted);margin:2px 0 -4px;text-align:center}.sn-np b{color:var(--green);letter-spacing:.12em;font:800 9.5px var(--display);margin-right:4px}
+  .sn-core{background:radial-gradient(circle,#0b0b16 0 11%,transparent 12%),repeating-radial-gradient(circle,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),url(assets/demo/c1.jpg) center/cover!important}
+  .sn.on .sn-core{box-shadow:0 0 0 6px rgba(8,8,16,.9),0 0 46px rgba(77,255,180,.55),0 0 90px rgba(167,139,250,.45)}
+  .rdisc{background:radial-gradient(circle,#0b0b16 0 14%,transparent 15%),repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),url(assets/demo/c1.jpg) center/cover!important}
+  .trk{position:relative;display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 30%,#0c0c18),#0c0c18 70%);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);box-shadow:0 14px 40px -22px var(--g)}
+  .trk-v{position:relative;width:88px;height:70px;flex:none}
+  .trk-sl{position:absolute;left:0;top:0;width:70px;height:70px;border-radius:12px;background:var(--ph) center/cover;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:2;display:block}
+  .trk-d{position:absolute;left:14px;top:5px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#0b0b16 0 12%,transparent 13%),repeating-radial-gradient(circle,#1a1a2a 0 1px,#07070d 1px 3px);display:grid;place-items:center;transition:left .5s cubic-bezier(.2,.9,.3,1.2);z-index:1}
+  .trk-d u{width:24px;height:24px;border-radius:50%;background:var(--ph) center/cover;display:block;border:2px solid #0b0b16}
+  .trk.on .trk-d{left:28px;animation:trkspin 2.6s linear infinite}@keyframes trkspin{to{transform:rotate(360deg)}}
+  .trk-b{flex:1;min-width:0}.trk-n{font:800 15px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trk-a{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .trk-live{display:none;font:800 9px var(--display);letter-spacing:.12em;color:var(--green);margin-bottom:2px}.trk.on .trk-live{display:block;animation:trkblink 1.2s infinite}@keyframes trkblink{50%{opacity:.45}}
+  .trk-eq{display:flex;align-items:flex-end;gap:3px;height:20px;margin:7px 0 5px}.trk-eq s{flex:1;height:25%;background:var(--g);border-radius:2px;display:block;opacity:.8}
+  .trk.on .trk-eq s{animation:trkeq .55s ease-in-out infinite alternate}.trk.on .trk-eq s:nth-child(2n){animation-delay:.12s}.trk.on .trk-eq s:nth-child(3n){animation-delay:.27s}.trk.on .trk-eq s:nth-child(5n){animation-delay:.4s}@keyframes trkeq{to{height:100%}}
+  .trk-t{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--muted)}.trk-t em{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.trk-t u{display:block;height:100%;width:0;background:var(--g)}
+  .trk.on .trk-t u{animation:trkprog 12s linear forwards}@keyframes trkprog{to{width:100%}}
+  .trk-p{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--g);color:#080810;font-weight:800;cursor:pointer;box-shadow:0 0 22px -4px var(--g)}
+  .trk-p:active{transform:scale(.92)}
+  @media (prefers-reduced-motion:reduce){.trk.on *,.trk.on{animation:none!important}}
+  
+  .trust{max-width:880px;margin:30px auto;padding:0 18px;text-align:center}.trust h2{font-family:var(--display);font-size:clamp(26px,5.2vw,40px);line-height:1.1;margin:8px 0 18px}
+  .trust-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;text-align:left}
+  .trust-g>div{padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+  .trust-g b{font-size:24px}.trust-g h4{font-family:var(--display);margin:6px 0 4px;font-size:15px}.trust-g p{font-size:13px;color:var(--muted);line-height:1.45}
+  .faq{margin:18px auto;text-align:left;max-width:640px}.faq details{border-bottom:1px solid var(--line);padding:12px 2px}.faq summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:15px;list-style:none}.faq summary::after{content:"+";float:right;color:var(--green)}.faq details[open] summary::after{content:"–"}.faq p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 header{position:relative}
@@ -853,14 +807,10 @@ header .sub{animation:blurIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
 @keyframes blurIn{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
 .hl{background:linear-gradient(90deg,var(--accent),var(--green)) no-repeat;background-size:0% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hlSweep 1.2s .5s ease forwards}
 @keyframes hlSweep{to{background-size:100% 100%}}
-
-/* countdown held at zero: urgency, not a bug */
 .countdown.late .num{color:var(--gold);text-shadow:0 0 22px rgba(245,200,66,.55);animation:lateBeat 1.2s ease-in-out infinite}
 .countdown.late .unit{border-color:rgba(245,200,66,.4)}
 .countdown-label.late{color:var(--gold)}
 @keyframes lateBeat{0%,100%{opacity:1}50%{opacity:.55}}
-
-/* the 40s reel (explainer) */
 .reel{margin:6px auto 26px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:blurIn .9s .3s both}
 .reel-label{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .reel-label b{color:var(--green)}
@@ -881,12 +831,10 @@ header .sub{animation:blurIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
 @keyframes capIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .rs .cap em{font-style:normal;color:var(--green)}
 .rs .stage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;margin-bottom:70px}
-/* s0 chaos */
 .chaos i{position:absolute;left:var(--x);top:var(--y);font-style:normal;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);opacity:0}
 .rs.on .chaos i{animation:pop .4s var(--d) both,bob 2.2s var(--d) ease-in-out infinite alternate}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @keyframes bob{to{transform:translate(6px,-8px) rotate(3deg)}}
-/* s1 merge */
 .merge i{position:absolute;font-style:normal;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);opacity:0}
 .rs.on .merge i{animation:conv 1.7s var(--d) ease-in both}
 @keyframes conv{0%{opacity:1;transform:translate(var(--x),var(--y))}70%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(0,0) scale(.1)}}
@@ -894,7 +842,6 @@ header .sub{animation:blurIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
 .bigLogo b{color:var(--accent)}
 .rs.on .bigLogo{animation:logoIn .9s 1.7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes logoIn{from{opacity:0;transform:scale(.4);filter:blur(10px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 24px rgba(167,139,250,.8))}}
-/* cards */
 .mcard{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;font-size:12px}
 .mcard .row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
 .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--green));flex:none}
@@ -943,8 +890,6 @@ header .sub{animation:blurIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
 .reel-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .reel-tabs button{font-family:var(--display);font-weight:700;font-size:11px;color:var(--muted);background:rgba(26,26,40,.8);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
 .reel-tabs button.on{color:var(--green);border-color:rgba(77,255,180,.4)}
-
-/* one-tap join */
 .qj-roles,.qj-done{max-width:440px;margin:10px auto 0;text-align:center}
 .qj-roles[hidden],.qj-done[hidden]{display:none}
 .qj-q{font-family:var(--display);font-weight:800;font-size:15px;margin-bottom:8px}
@@ -992,8 +937,6 @@ header h1,header .sub,.reel,.hl{animation:none;background-size:100% 100%}
 .rs .cap,.rs .chaos i,.rs .merge i,.rs .tip,.rs .stamp,.rs .signed,.rs .adm,.rs .tier,.rs .bigLogo{opacity:1!important}
 .rs .merge i{display:none}
 }
-
-/* ===== PLAYGROUND: your first week on STĀGE ===== */
 .play{margin:8px 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .pl-kicker{display:inline-flex;gap:7px;align-items:center;font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--green);border:1px solid rgba(77,255,180,.3);background:rgba(77,255,180,.07);padding:5px 12px;border-radius:999px}
 .play h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,38px);line-height:1.08}
@@ -1058,8 +1001,6 @@ header h1,header .sub,.reel,.hl{animation:none;background-size:100% 100%}
 .pl-ms b{margin-left:auto;color:var(--gold)}
 .pl-qr{width:120px;height:120px;margin:10px auto;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/15px 15px;outline:7px solid #fff;border-radius:6px;position:relative;overflow:hidden}
 .pl-qr.scan::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--green);box-shadow:0 0 16px 5px var(--green);animation:scan 1.2s ease-in-out}
-
-/* snippet disc + ticket */
 .sn{position:relative;border:1px solid var(--line);border-radius:18px;padding:14px;background:radial-gradient(120% 90% at 50% 0%,rgba(124,92,255,.28),rgba(8,8,16,.9) 70%);overflow:hidden}
 .sn-top{display:flex;align-items:center;gap:9px}.sn-live{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
 .sn-disc{position:relative;width:176px;height:176px;margin:8px auto 4px}
@@ -1125,7 +1066,6 @@ header h1,header .sub,.reel,.hl{animation:none;background-size:100% 100%}
 .pl-done[hidden]{display:none}
 .pl-done h3{font-family:var(--display);font-size:20px;margin-bottom:4px}.pl-done p{font-size:13px;color:var(--muted);margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){.pl-screen,.pl-sheet,.pl-toast{transition:none}.pl-card.new,.pl-wave.play i,.pl-qr.scan::after,.pl-confetti i{animation:none}}
-/* ===== v3: universal nav, merged hero, app-true demo tabs, ambience ===== */
 .explore-rail.uni-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 20px));margin:0;z-index:60;align-items:center;box-shadow:0 12px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(167,139,250,.1)}
 .uni-nav .un-logo{flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:1.5px;text-decoration:none;padding:8px 14px;background:linear-gradient(90deg,var(--accent),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
 .uni-nav a.rail-join{background:var(--accent);color:#0a0a14;flex:0 0 auto;padding:9px 18px}
@@ -1170,7 +1110,6 @@ html{overflow-x:clip}
 section[id]{scroll-margin-top:76px}
 .wrap>header{order:1}.wrap>.explore-wrap{order:2}.wrap>.crew{order:3}.wrap>#join{order:4}.wrap>.contact-section{order:5}.wrap>footer{order:6}
 @media(prefers-reduced-motion:reduce){.beams i{animation:none}#dust{display:none}}
-/* ===== v3b: chapters, market, toast ===== */
 .chap-on>*:not(.chap){display:none!important}
 .chap{display:grid;gap:26px;align-items:center;max-width:940px;margin:0 auto;padding:34px 0}
 @media(min-width:820px){.chap{grid-template-columns:1fr 1fr;gap:56px}.chap[data-ch=collab] .chap-vis{order:-1}}
@@ -1207,7 +1146,6 @@ section[id]{scroll-margin-top:76px}
 .cv-rules{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.cv-rules span{font-size:11.5px;padding:5px 10px;border-radius:10px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)}.cv-rules b{color:var(--green);margin-left:4px}
 .pl-tabs button{min-width:0}.pl-tabs button em{font-size:8.5px;letter-spacing:.4px}
 @media(prefers-reduced-motion:reduce){.cv-wave i,.cv-pop,.cv-stamp,.cv-sign path,.cv-ms span,.cv-ring .b{animation:none}.cv-ring .b{stroke-dashoffset:210}.cv-pop{display:none}.cv-ms span{background:var(--green);color:#081018}.cv-sign path{stroke-dashoffset:0}}
-/* ===== explainers above the original Collab / HQ demos ===== */
 .xp{max-width:640px;margin:0 auto 22px;text-align:center}
 .xp h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0 16px}
 .xp-steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
@@ -1255,7 +1193,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </script>
 </head>
 <body>
-
 <div class="stage-lights"></div>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1268,9 +1205,7 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <a href="#inside" data-sec="inside">Inside</a>
 <a href="#join" data-sec="join" class="rail-join">Join</a>
 </nav>
-
 <div class="scroll-beam" aria-hidden="true"></div>
-
 <div class="wrap" id="top">
 <!-- HERO -->
 <header>
@@ -1279,52 +1214,43 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <h1>Your sound deserves<br><span class="hl">a bigger stage.</span></h1>
 <p class="sub">For the self-made — the artists turning late nights and raw talent into a career nobody handed them. Here, what you build stays yours, and so does everything it earns.</p>
 </div>
-
 <section class="reel" id="reel" aria-label="What is STĀGE: a 40 second tour">
 <div class="reel-label"><b>40-second tour</b> · what is STĀGE?</div>
 <div class="reel-phone" id="reelPhone">
 <div class="reel-bars" id="reelBars"></div>
 <button type="button" class="reel-pp" id="reelPP" aria-label="Pause tour">❚❚</button>
 <div class="reel-tap l" id="reelPrev"></div><div class="reel-tap r" id="reelNext"></div>
-
 <div class="rs"><div class="stage chaos">
 <i style="--x:6%;--y:6%;--d:.1s">🎧 Streaming</i><i style="--x:52%;--y:14%;--d:.3s">📸 Socials</i><i style="--x:12%;--y:34%;--d:.5s">🎟 Tickets</i><i style="--x:50%;--y:44%;--d:.7s">💸 Payments</i><i style="--x:4%;--y:62%;--d:.9s">📄 Contracts</i><i style="--x:46%;--y:74%;--d:1.1s">🤝 Gigs</i></div>
 <p class="cap">Your music, gigs and money are scattered across <em>six apps.</em></p></div>
-
 <div class="rs"><div class="stage merge">
 <i style="--x:-90px;--y:-120px;--d:0s">🎧</i><i style="--x:90px;--y:-100px;--d:.1s">📸</i><i style="--x:-100px;--y:10px;--d:.2s">🎟</i><i style="--x:100px;--y:20px;--d:.3s">💸</i><i style="--x:-70px;--y:120px;--d:.4s">📄</i><i style="--x:80px;--y:110px;--d:.5s">🤝</i>
 <div class="bigLogo">ST<b>Ā</b>GE</div></div>
 <p class="cap">One stage. <em>Free</em> on iOS, Android &amp; web.</p></div>
-
 <div class="rs"><div class="stage"><div class="mcard">
 <div class="row"><div class="av" style="background:url(assets/demo/u9.jpg) center/cover"></div><div style="flex:1;min-width:0"><b>Nia Vale</b><br><span style="color:var(--muted)">new single · demo</span></div></div><div class="live1">● 41 LISTENING</div>
 <div class="rdwrap"><div class="rdisc"><span>▶</span></div><div class="rly"><b>Lights down</b><b>the city hums</b><b>this one's mine</b></div></div>
 <div class="wave"><s style="--k:0"></s><s style="--k:1"></s><s style="--k:2"></s><s style="--k:3"></s><s style="--k:4"></s><s style="--k:5"></s><s style="--k:6"></s><s style="--k:7"></s><s style="--k:8"></s><s style="--k:9"></s><s style="--k:10"></s></div>
 <span class="heart">♥</span> <span class="tip">+$5 tip</span><span class="tip t2">+$10</span><span class="cmt1">Maya: this hook 🔥</span></div></div>
 <p class="cap">Post, play, get <em>tipped.</em> Fans pay you directly.</p></div>
-
 <div class="rs"><div class="stage" style="flex-direction:column"><div class="cstack"><div class="cc c2"><b>Kojo Beats</b><small>Needs a mix engineer</small></div><div class="cc c1"><b>Mira Rose</b><small>Session violin · EP, 4 tracks</small></div></div>
 <div class="mcard" style="margin-top:12px"><span class="stamp">MATCH</span>
 <div class="signed">✓ Contract signed</div>
 <div class="ms"><u style="--k:0"></u><u style="--k:1"></u><u style="--k:2"></u></div><div class="msl"><span>Stems $250</span><span>Mix $250</span><span>Master $250</span></div></div></div>
 <p class="cap">Swipe a match. Sign. Get paid by <em>milestone.</em></p></div>
-
 <div class="rs"><div class="stage"><div class="mcard" style="text-align:center">
 <div class="tkh"><b>Late Night Sessions</b><small>ADMIT ONE</small></div><div class="qr"></div><div class="adm">ADMITTED · +1 new fan</div><span class="hqt">+5 HQ</span></div></div>
 <p class="cap">Sell tickets. <em>Scan fans in</em> at the door.</p></div>
-
 <div class="rs"><div class="stage" style="flex-direction:column"><div class="hring">
 <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div class="num2"></div></div>
 <div class="tier">Gold · demo score</div><div class="hqr"><div><span>New fan scanned in</span><b>+5</b></div><div><span>Collab finished</span><b>+10</b></div><div><span>Likes</span><b class="z">0</b></div></div></div>
 <p class="cap">Your HQ score counts only <em>verified</em> work.</p></div>
-
 <div class="rs"><div class="stage" style="flex-direction:column;margin-bottom:96px">
 <div class="big1">The doors are<br>opening.</div><div class="zeros">00:00:00:00</div><div class="big1"><span>You're almost late.</span></div></div>
 <p class="cap" style="bottom:16px"><button type="button" class="rs-cta" id="reelCta">Claim my spot + reward →</button></p></div>
 </div>
 <div class="reel-tabs" id="reelTabs"></div>
 </section>
-
 <div class="hero-cta-block">
 <a href="#join" class="early-access to-form" aria-label="Claim early access and exclusive reward on STĀGE">
 <div class="ea-stage">
@@ -1342,7 +1268,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p class="ea-sub">Exclusive early access <em>and a founders-only reward</em> — claim your spot on the waitlist before the doors open.</p>
 </a>
 </div>
-
 <div class="hero-signup-block">
 <div class="countdown-label" id="cdLabel">Doors open in</div>
 <div class="countdown" id="countdown" aria-live="polite">
@@ -1351,12 +1276,10 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <div class="unit"><div class="num" id="cd-mins">--</div><div class="lbl">Mins</div></div>
 <div class="unit"><div class="num" id="cd-secs">--</div><div class="lbl">Secs</div></div>
 </div>
-
 <a href="#crew" class="welcome-back" id="welcomeBack" hidden>✓ You're on the list. <b>Invite friends, get in sooner ↓</b></a>
 <div class="livecount" id="liveCount" style="display:none">
 <span class="lc-dot"></span><b id="crowd-num">0</b> <span class="lc-label">creators joined the waitlist</span>
 </div>
-
 <div class="capture">
 <input type="email" id="heroEmail" placeholder="Enter your email" autocomplete="email" />
 <button class="capture-btn" id="heroBtn">Claim spot + reward →</button>
@@ -1377,9 +1300,7 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <div class="qj-chan" id="qjChan"><a id="qjWa" target="_blank" rel="noopener">WhatsApp</a><a id="qjSms">Text</a><a id="qjX" target="_blank" rel="noopener">X</a></div>
 <a class="qj-more" href="#join" id="qjMore">Add details for a better invite →</a>
 </div>
-
 </div>
-
 <button type="button" class="scroll-hint" id="scrollHint">
 <span>Live demos below — tap, swipe &amp; test STĀGE</span>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h12z"/></svg>
@@ -1387,13 +1308,11 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </header>
 <section class="reveal vidsec" id="watch" aria-label="STĀGE in about a minute">
 <div class="reel-label"><b>Watch it</b> · STĀGE in about a minute</div>
-<video class="vidsec-v" src="assets/stage-explainer-v08.mp4" poster="assets/stage-explainer-v08-poster.jpg" preload="none" muted playsinline controls loop width="270" height="480" aria-label="STĀGE walkthrough: post and get tipped, collab and get paid, scan tickets, build your HQ score"></video>
+<video class="vidsec-v" src="assets/stage-explainer-v09.mp4" poster="assets/stage-explainer-v09-poster.jpg" preload="none" muted playsinline controls loop width="270" height="480" aria-label="STĀGE walkthrough: post and get tipped, collab and get paid, scan tickets, build your HQ score"></video>
 <p class="vidsec-n">Demo footage of the STĀGE phone demo below. No sound, captions are on screen.</p>
 </section>
 <div class="bridge" aria-hidden="true"><span>Try it in 60 seconds. <b>Then lock your spot</b></span><i></i></div>
-
 <div class="explore-wrap" id="explore">
-
 <!-- PLAYGROUND -->
 <section class="reveal play" id="play" aria-label="Playable STĀGE demo">
 <span class="pl-kicker"><span class="live-dot" aria-hidden="true"></span> Playable · no signup</span>
@@ -1423,7 +1342,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <button type="button" class="pl-cta" id="plJoin">Save my spot + founders reward →</button>
 </div>
 </section>
-
 <!-- ETHOS · rendered as a native STĀGE post -->
 <section class="reveal chap-on ethos" id="feed" hidden style="display:none">
 <div class="chap" data-ch="feed"><div class="chap-copy"><span class="pl-kicker">① Post</span><h2>Post it.<br><span class="hl">Get tipped.</span></h2><p>Fans pay you straight to your account.</p>
@@ -1453,12 +1371,10 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <div class="post-meta">📍 North Carolina · pinned · 2 yrs on STĀGE <span class="live"><span class="live-dot"></span>live</span></div>
 </div>
 </div>
-
 <p class="post-lead">You built it. You should own it.</p>
 <p class="manifesto">For decades, the infrastructure of this industry belonged to <span class="em-mut">everyone but the artist</span>. STĀGE rebuilds it to run through you — <span class="em-accent">the tools</span>, <span class="em-green">the audience</span>, <span class="em-gold">the money</span> — all of it, at last, in the hands that earned it.</p>
 <p class="manifesto-punch">You set the terms, you own the room, and everything your work earns stays right where it belongs — with you.</p>
 <p class="hashtags">#OwnYourSound #NoMiddleman #STĀGE</p>
-
 <div class="music-card" id="musicCard">
 <div class="music-art-wrap">
 <div class="albumart" aria-hidden="true">
@@ -1478,7 +1394,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
 </button>
 </div>
-
 <div class="post-actions">
 <button type="button" class="pa pa-like" id="likeBtn" aria-label="Like" aria-pressed="false">❤️ <b id="likeCount" data-base="12400">12.4K</b></button>
 <button type="button" class="pa pa-comment" id="commentBtn" aria-label="Comments" aria-expanded="false">💬 <b id="commentCount">843</b></button>
@@ -1495,7 +1410,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 </div>
 </section>
-
 <!-- STĀGE COLLAB · swipe mini demo -->
 <section class="reveal collapse-section" id="collab">
 <div class="xp" id="xpCollab">
@@ -1531,10 +1445,8 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p class="demo-lab-tagline">Post an opp or apply to one — musicians, engineers, creators, venues &amp; more. Swipe right to peek the next steps.</p>
 <button type="button" class="demo-lab-go" id="demoCollabStart">Start swiping ↓</button>
 </div>
-
 <div class="collab-demo" id="collabDemo">
 <div class="collab-toast" id="collabToast" role="status" aria-live="polite"></div>
-
 <div class="collab-pipeline" id="collabPipeline" aria-label="Collaboration phases">
 <p class="collab-pipe-cap" id="collabPipeCap"><span class="live-dot" aria-hidden="true"></span> Live · your collab path</p>
 <div class="collab-pipe-track"><div class="collab-pipe-fill" id="collabPipeFill"></div></div>
@@ -1546,13 +1458,11 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <div class="collab-node" data-i="4"><span class="collab-node-ic">⚡</span><span class="collab-node-lbl">Rep</span></div>
 </div>
 </div>
-
 <div class="collab-coach" id="collabCoach">
 <span class="coach-hand" aria-hidden="true">👆</span>
 <p id="collabCoachTxt">Swipe the card — pass left · apply right · super up</p>
 <button type="button" id="collabCoachDismiss">Try it</button>
 </div>
-
 <div class="collab-deck" id="collabDeck">
 <div class="collab-card-back" aria-hidden="true"></div>
 <div class="collab-stamp collab-stamp-pass" id="collabStampPass">PASS</div>
@@ -1585,15 +1495,12 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 </div>
 </div>
-
 <div class="collab-actions">
 <button type="button" class="ca-pass" id="collabPassBtn">✕ Pass</button>
 <button type="button" class="ca-super" id="collabSuperBtn">↑ Super</button>
 <button type="button" class="ca-apply" id="collabApplyBtn">Apply →</button>
 </div>
-
 <div class="collab-contract-flash" id="collabContract" hidden>Matched — next step unlocking…</div>
-
 <div class="collab-next" id="collabNext" hidden>
 <div class="collab-next-tabs">
 <button type="button" class="on" data-pane="agree" id="collabTabAgree">Agree · preview</button>
@@ -1634,7 +1541,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 </div>
 </section>
-
 <!-- STĀGE HQ LIVE DEMO -->
 <section class="reveal collapse-section" id="hq">
 <div class="xp" id="xpHq">
@@ -1670,7 +1576,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p class="demo-lab-tagline">Play the track, flip Meeting Mode, tap the board — see how STĀGE runs your career in one place.</p>
 <button type="button" class="demo-lab-go" id="demoHqStart">Open HQ ↓</button>
 </div>
-
 <div class="hq-demo" id="hqDemo">
 <div class="hq-toast" id="hqToast" role="status" aria-live="polite"></div>
 <p class="hq-demo-cap">Interactive HQ preview · highlights show what to tap</p>
@@ -1714,7 +1619,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <span>Meeting mode</span>
 <button type="button" class="hq-switch" id="hqMeetingToggle" role="switch" aria-checked="false" aria-label="Toggle meeting mode"></button>
 </div>
-
 <div class="hq-brief" id="hqBrief">
 <span class="hq-zone-label">Career snapshot</span>
 <p class="hq-score-tip"><b>HQ</b> = Hype Qualifications — your career momentum in one number.</p>
@@ -1794,7 +1698,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 <div class="hq-health">All systems green · 14-day streak</div>
 </div>
-
 <div class="hq-panel" id="hqAnalyticsPanel">
 <div class="hq-h">📈 Your Analytics</div>
 <div class="hq-tabs" id="hqMetricTabs">
@@ -1819,7 +1722,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 <p class="hq-hint">Meeting Mode keeps HQ focused on analytics — turn it off to unlock tabs, fan systems, and the full command center.</p>
 </div>
-
 <div class="hq-panel active" id="hqCommandPanel">
 <div class="hq-tabs" id="hqNavTabs">
 <button type="button" class="hq-tab on" data-tab="overview">Overview</button>
@@ -1846,7 +1748,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 </div>
 </section>
-
 <!-- FEATURE SHOWCASE -->
 <section class="reveal collapse-section" id="inside">
 <button type="button" class="collapse-toggle" id="insideCollapseBtn" aria-expanded="false">
@@ -1863,9 +1764,7 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </div>
 <button type="button" class="demo-lab-go" id="demoInsideScroll">Explore cards ↓</button>
 </div>
-
 <div class="features">
-
 <!-- Collaboration -->
 <div class="fcard" data-e="🤝💜✍️" style="--c:#a78bfa">
 <div class="fmotif">
@@ -1882,7 +1781,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p>Somewhere out there is the collaborator your next record needs. STĀGE turns the search into something that feels like fate — and keeps whatever you build together yours.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-av"><i></i><b>MATCH</b><i></i></div><div class="fp-ms"><u></u><u></u><u></u></div><small>A signed contract, then paid per milestone.</small></div>
 </div>
-
 <!-- Dashboard -->
 <div class="fcard" data-e="📈💸🎧" style="--c:#4dffb4">
 <div class="fmotif">
@@ -1897,7 +1795,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p>Every fan, stream, sale, and dollar surfaced in one living view — your whole career readable at a glance, like a command center built around you.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-bars"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="fp-nums"><span data-to="12400" data-f="k">0<em>FANS</em></span><span data-to="755" data-f="$">0<em>TIPS</em></span><span data-to="8200" data-f="k">0<em>PLAYS</em></span></div><small>Your real numbers in one view. Demo figures here.</small></div>
 </div>
-
 <!-- HQ Score -->
 <div class="fcard" data-e="⚡🏆⭐" style="--c:#f5c842">
 <div class="fmotif">
@@ -1910,7 +1807,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p><b>HQ</b> = Hype Qualifications — one momentum score for your whole career. Create, collab, perform → it moves with you.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-rows"><div><span>New fan scanned in</span><b>+5</b></div><div><span>Collab finished</span><b>+10</b></div><div class="z"><span>Likes and comments</span><b>0</b></div></div><div class="fp-cap"><u></u></div><small>Only verified work counts. Capped at 40 a month.</small></div>
 </div>
-
 <!-- Fan clubs -->
 <div class="fcard" data-e="💜🎟🔥" style="--c:#a78bfa">
 <div class="fmotif">
@@ -1925,7 +1821,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p>Turn the people who love what you do into a community that shows up — and backs you — directly, with no one skimming in between.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-tiers"><span><b>1</b>Supporter</span><span><b>5</b>Insider</span><span><b>10</b>VIP Fan</span><span><b>20</b>Legend</span></div><small>Fans climb four tiers. You pick each unlock from presets.</small></div>
 </div>
-
 <!-- Events -->
 <div class="fcard" data-e="🎟✅🔊" style="--c:#4dffb4">
 <div class="fmotif">
@@ -1938,7 +1833,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p>From the first flyer to the last ticket scanned at the door — host the whole event yourself, and keep every cent it earns.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-tk"><div class="fp-qr"><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#0b0b16" d="M0 0h3v3H0zM8 0h3v3H8zM0 8h3v3H0zM4 0h1v2H4zM5 3h2v1H5zM4 5h3v1H4zM7 5h1v3H7zM4 7h2v1H4zM9 5h2v1H9zM9 8h2v3H9zM6 9h2v2H6z"/><path fill="#fff" d="M1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1z"/></svg></div><div class="fp-adm"><b>✓ ADMITTED</b><em>Door count 1 / 80</em></div></div><small>Every ticket is scanned at the door. Fans pay by card.</small></div>
 </div>
-
 <!-- Catalogue -->
 <div class="fcard" data-e="💿🎶✨" style="--c:#f5c842">
 <div class="fmotif">
@@ -1956,17 +1850,30 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p>Every release in a home that shows it off the way it deserves — front and center, never buried in someone else's feed.</p>
 <div class="fp"><span class="fp-k">Proven by</span><div class="fp-cat"><div class="fp-disc"></div><div class="fp-bars"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><small>Each release plays right there. A release earns +5 HQ.</small></div>
 </div>
-
 </div>
-
 <div class="mid-cta">
 <a href="#join" class="cta-link to-form">Claim your spot + exclusive reward →</a>
 </div>
 </div>
 </section>
-
 </div><!-- /.explore-wrap -->
-
+<section class="reveal trust" id="trust" aria-label="Why artists can trust STĀGE">
+<span class="pl-kicker">Built on proof, not promises</span>
+<h2>The trusted middle ground<br><span class="hl">for creative work.</span></h2>
+<div class="trust-g">
+<div><b>✍️</b><h4>Signed before work starts</h4><p>Every collab begins with a contract inside the app. Both sides know the deal before a single stem moves.</p></div>
+<div><b>🏁</b><h4>Paid per milestone</h4><p>Work is broken into milestones. Payment releases as each one is delivered, and the project room keeps the record.</p></div>
+<div><b>✅</b><h4>Verified, not vanity</h4><p>HQ counts only work a real person verifies. Likes and comments earn zero, and the score is capped at 40 a month.</p></div>
+<div><b>💸</b><h4>Your money, your work</h4><p>Tips go straight to the artist. Hosts keep every cent of their ticket sales. What you build stays yours.</p></div>
+</div>
+<div class="faq">
+<details><summary>Is STĀGE free?</summary><p>Yes. STĀGE is free on iOS, Android and web. Insights Manager is an optional paid add-on.</p></details>
+<details><summary>What do I get for joining the waitlist?</summary><p>The founders gift and a personal invite link. Friends who join through your link get the gift too, and every friend moves you into an earlier wave.</p></details>
+<details><summary>When do the doors open?</summary><p>In three waves. The countdown at the top shows the clock, and inviting friends moves you into Wave 2 or Wave 1.</p></details>
+<details><summary>Does STĀGE hold my money?</summary><p>Tips go straight to the artist, and STĀGE never holds that money. Event fans pay by card and payouts run through Stripe.</p></details>
+</div>
+<a href="#join" class="cta-link to-form">Lock my spot + founders gift →</a>
+</section>
 <!-- JOIN / FORM -->
 <!-- CREW / REFERRAL EXPLAINER -->
 <section class="reveal crew" id="crew" aria-label="Bring your crew">
@@ -1987,20 +1894,17 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <div id="crewCard"></div>
 <button type="button" class="pl-cta crew-cta" id="crewCta">Claim my gift + my link →</button>
 </section>
-
 <section id="join" class="form-section reveal">
 <form class="form-wrap" id="waitlistForm" novalidate>
 <div class="form-kicker">Be first when the doors open</div>
 <div class="form-title">Get on the list</div>
 <p class="form-intro">A few quick questions — your answers shape what we build first. Here's how early access and the founders gift work:</p>
-
 <div class="steps">
 <div class="step"><span class="step-n">1</span><div class="step-tx"><b>Reserve your spot</b><span>Your email locks in your STĀGE account and reserves your exclusive founders gift.</span></div></div>
 <div class="step"><span class="step-n">2</span><div class="step-tx"><b>Get your invite</b><span>At launch we send your private link and download for iOS, Android, or web.</span></div></div>
 <div class="step"><span class="step-n">3</span><div class="step-tx"><b>Step on STĀGE</b><span>Tap the link, finish your profile, and your early access goes live — including your founders gift.</span></div></div>
 </div>
 <p class="form-required-note"><span class="req">*</span> Only email and your role are required. Everything else is optional.</p>
-
 <div class="field">
 <label for="role">What's your role on STĀGE? <span class="req">— required</span></label>
 <div class="help" id="roleHelp">Choose the closest fit — there is no wrong answer.</div>
@@ -2015,7 +1919,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <option value="industry">Other in the industry</option>
 </select>
 </div>
-
 <div class="field">
 <label>What will you use STĀGE for?</label>
 <div class="help">Pick what you're here to do — we build what creators actually need first.</div>
@@ -2029,24 +1932,20 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <button type="button" class="chip" data-val="discover">Discover new talent</button>
 </div>
 </div>
-
 <div class="field">
 <label for="feature">What do you expect from STĀGE? <span class="opt">— optional</span></label>
 <div class="help">Features you need, gaps on other platforms, or honest feedback for our team.</div>
 <textarea id="feature" placeholder="Tell us what would make STĀGE a must-have for your career…"></textarea>
 </div>
-
 <div class="field-grid">
 <div class="field">
 <label for="name">Artist / display name <span class="opt">— optional</span></label>
 <input type="text" id="name" placeholder="What should we call you?" autocomplete="name" />
 </div>
-
 <div class="field">
 <label for="location">Where you're based <span class="opt">— optional</span></label>
 <input type="text" id="location" placeholder="e.g. Atlanta, or just the US" />
 </div>
-
 <div class="field">
 <label for="heard">How'd you hear about us? <span class="opt">— optional</span></label>
 <select id="heard">
@@ -2060,25 +1959,21 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <option value="other">Somewhere else</option>
 </select>
 </div>
-
 <div class="field">
 <label for="phone">Phone number <span class="opt">— optional</span></label>
 <input type="tel" id="phone" placeholder="(555) 123-4567" autocomplete="tel" />
 </div>
 </div>
-
 <div class="field">
 <label for="email">Email <span class="req">— required</span></label>
 <div class="help" id="emailHelp">Use an address you can access — your launch invite and founders gift are tied to it.</div>
 <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="emailHelp" />
 </div>
-
 <button class="submit" id="submitBtn" type="submit">Save my spot →</button>
 <p class="form-note">Early access, locked in — plus your exclusive founders gift.</p>
 <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
 </form>
 </section>
-
 <!-- CONTACT -->
 <section class="reveal contact-section">
 <h2 class="section-title">Get in touch</h2>
@@ -2101,7 +1996,6 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 </a>
 </div>
 </section>
-
 <footer>
 <span class="logo" style="font-size:18px">STĀGE</span>
 <div class="footer-socials">
@@ -2121,11 +2015,9 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p style="margin-top:10px">© <span id="year"></span> STĀGE. The stage is being built.</p>
 </footer>
 </div>
-
 <div class="mobile-cta" id="mobileCta" aria-hidden="true">
 <a href="#join" class="to-form">Claim spot + reward →</a>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
@@ -2135,7 +2027,6 @@ const TARGET_DATE = '2026-09-18T19:00:00';
 const SUPABASE_URL = 'https://ktpyltvdxhnfquorrdsi.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt0cHlsdHZkeGhuZnF1b3JyZHNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxMjIwMTUsImV4cCI6MjA5MDY5ODAxNX0.EYaEYST7pJjowcQUn4IBqwXyv7gnEQJWquTvMKxjQNs';
 /* ========================================================= */
-
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function forceScrollTop(){
@@ -2164,7 +2055,6 @@ unlockPageScroll();
 });
 setTimeout(unlockPageScroll, 800);
 document.getElementById('year').textContent = new Date().getFullYear();
-
 function tickCountdown(){
 const target = new Date(TARGET_DATE).getTime();
 let diff = Math.max(0, target - Date.now());
@@ -2183,16 +2073,13 @@ document.getElementById('cd-mins').textContent  = pad(m);
 document.getElementById('cd-secs').textContent  = pad(s);
 }
 tickCountdown(); setInterval(tickCountdown, 1000);
-
 /* ---- Live waitlist counter (server-persisted: seed + synthetic + real) ---- */
 let displayedCount = 0;
 let serverTarget = 0;
 const WL_STORE = 'onstage_wl_display';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function persistDisplay(n){ try{ sessionStorage.setItem(WL_STORE, String(n)); }catch(e){} }
 function readStoredDisplay(){ try{ return Number(sessionStorage.getItem(WL_STORE)) || 0; }catch(e){ return 0; } }
-
 function renderCount(target, opts){
 const instant = opts === true || (opts && opts.instant);
 const el = document.getElementById('crowd-num');
@@ -2225,7 +2112,6 @@ el.classList.remove('counter-pop'); void el.offsetWidth; el.classList.add('count
 }
 requestAnimationFrame(step);
 }
-
 async function fetchDisplay(opts){
 const rollOnLoad = opts && opts.rollOnLoad;
 const fromRescroll = opts && opts.fromRescroll;
@@ -2235,7 +2121,6 @@ if(error || !data) return;
 const target = Number(data.display) || 0;
 const added = Number(data.added) || 0;
 const stored = readStoredDisplay();
-
 if(fromRescroll && stored > 0 && target > stored){
 displayedCount = stored;
 document.getElementById('liveCount').style.display = 'inline-flex';
@@ -2243,7 +2128,6 @@ document.getElementById('crowd-num').textContent = stored.toLocaleString();
 renderCount(target);
 return;
 }
-
 if(rollOnLoad && !reduceMotion){
 const rollSpan = added > 0 ? Math.min(added, 3) : 0;
 if(rollSpan > 0){
@@ -2258,24 +2142,20 @@ return;
 renderCount(target, !opts || opts.animate === false);
 }catch(e){}
 }
-
 function pollDisplay(){
 if(document.hidden) return setTimeout(pollDisplay, 55000);
 const wait = 45000 + Math.random() * 75000;
 setTimeout(async ()=>{ await fetchDisplay({ animate: true }); pollDisplay(); }, wait);
 }
-
 (async function initCounter(){
 await fetchDisplay({ rollOnLoad: true });
 pollDisplay();
-
 document.addEventListener('visibilitychange', ()=>{
 if(!document.hidden) fetchDisplay({ animate: true, fromRescroll: true });
 });
 window.addEventListener('pageshow', (e)=>{
 if(e.persisted) fetchDisplay({ animate: true, fromRescroll: true });
 });
-
 const lc = document.getElementById('liveCount');
 if(lc && 'IntersectionObserver' in window){
 let wasVisible = false;
@@ -2287,7 +2167,6 @@ wasVisible = en.isIntersecting;
 },{threshold:.6}).observe(lc);
 }
 })();
-
 /* ---- Hero capture: carry the email down to the full form ---- */
 function scrollToForm(){ const j = document.getElementById('join'); if(j) j.scrollIntoView({behavior:'smooth'}); }
 const heroBtn = document.getElementById('heroBtn');
@@ -2308,12 +2187,10 @@ scrollToForm();
 setTimeout(()=>{ const m = document.getElementById('email'); if(m) m.focus({preventScroll:true}); }, 650);
 });
 });
-
 const io = new IntersectionObserver((entries)=>{
 entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
 /* ---- Mobile scroll cues, sticky CTA, collapsible explore ---- */
 (function mobileUx(){
 const hint = document.getElementById('scrollHint');
@@ -2321,10 +2198,8 @@ const mobileCta = document.getElementById('mobileCta');
 const join = document.getElementById('join');
 const header = document.querySelector('header');
 const mq = window.matchMedia('(max-width:680px)');
-
 function isMobile(){ return mq.matches; }
 if(isMobile()) document.body.classList.add('show-scroll-cue');
-
 window.addEventListener('scroll', ()=>{
 if(window.scrollY > 48){
 hint?.classList.add('hidden');
@@ -2342,7 +2217,6 @@ const showCta = pastHero && !formVisible && !inPlay;
 mobileCta.classList.toggle('show', showCta);
 mobileCta.setAttribute('aria-hidden', !showCta);
 }, {passive:true});
-
 function bindCollapse(btnId, sectionId){
 const btn = document.getElementById(btnId);
 const sec = document.getElementById(sectionId);
@@ -2356,7 +2230,6 @@ btn.setAttribute('aria-expanded', open);
 bindCollapse('hqCollapseBtn','hq');
 bindCollapse('insideCollapseBtn','inside');
 bindCollapse('collabCollapseBtn','collab');
-
 const postExpand = document.getElementById('postExpandBtn');
 const ethosSec = document.querySelector('.ethos');
 postExpand?.addEventListener('click', ()=>{
@@ -2364,11 +2237,9 @@ const open = ethosSec?.classList.toggle('expand-post');
 postExpand.setAttribute('aria-expanded', !!open);
 postExpand.textContent = open ? 'Show less' : 'Read full post';
 });
-
 document.getElementById('scrollHint')?.addEventListener('click', ()=>{
 document.getElementById('explore')?.scrollIntoView({behavior:'smooth', block:'start'});
 });
-
 function openMobileSection(secId){
 if(!isMobile()) return;
 const sec = document.getElementById(secId);
@@ -2378,7 +2249,6 @@ sec.classList.add('open');
 btn?.setAttribute('aria-expanded', 'true');
 }
 }
-
 function pulseDemoLab(btn){
 const lab = btn?.closest('.demo-lab');
 if(!lab) return;
@@ -2387,13 +2257,11 @@ void lab.offsetWidth;
 lab.classList.add('demo-lab-pulse');
 setTimeout(()=> lab.classList.remove('demo-lab-pulse'), 650);
 }
-
 function scrollToDemo(targetId, secId){
 if(secId) openMobileSection(secId);
 const el = document.getElementById(targetId);
 if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
 }
-
 document.getElementById('demoFeedPlay')?.addEventListener('click', ()=>{
 scrollToDemo('postCard');
 });
@@ -2423,7 +2291,6 @@ document.getElementById('demoInsideGo')?.addEventListener('click', (e)=>{
 pulseDemoLab(e.currentTarget);
 document.getElementById('demoInsideScroll')?.click();
 });
-
 document.getElementById('unLogo')?.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
 const railLinks = document.querySelectorAll('.explore-rail a[data-sec]');
 railLinks.forEach(a=>{
@@ -2448,7 +2315,6 @@ railLinks.forEach(a=> a.classList.toggle('on', a.dataset.sec === id));
 }, {rootMargin:'-42% 0px -48% 0px', threshold:0});
 watchIds.forEach(id=>{ const el = document.getElementById(id); if(el) railObs.observe(el); });
 }
-
 mq.addEventListener('change', e=>{
 if(!e.matches){
 document.body.classList.remove('show-scroll-cue');
@@ -2459,12 +2325,10 @@ document.body.classList.add('show-scroll-cue');
 }
 });
 })();
-
 /* ---- STĀGE Collab swipe mini demo ---- */
 (function collabDemo(){
 const card = document.getElementById('collabCard');
 if(!card) return;
-
 const CARDS = [
 { emoji:'🎻', match:86, kind:'hire', tags:['#Folk','#Session','#Remote','#Paid'], av:'MR', name:'Mira Rose', handle:'@mirarose · Nashville', hq:698, title:'Session violin — 3 folk singles', desc:'Warm acoustic layers for a folk EP. Sheet music + refs provided. Remote OK — stems synced to click.', proof:'Posted 3h ago · remote welcome', budget:'$200/track', deadline:'May 06', applied:'8 applied', role:'Session violinist', rules:['Deliver synced WAV stems per song','Match reference tone & dynamics','2 revision notes max per track'], termsMet:'all stems approved and uploaded to the project room', banner:'linear-gradient(135deg,#8b6914,#4de8c2)' },
 { emoji:'🎛', match:88, kind:'hire', tags:['#Mixing','#Pop','#Indie','#Paid'], av:'AL', name:'Aloe Lane', handle:'@aloelane · LA', hq:742, title:'Mix engineer — indie pop single', desc:'Radio-ready mix for upcoming single. Stems in Pro Tools — clarity without losing warmth.', proof:'Stems attached · refs linked', budget:'$350 flat', deadline:'Apr 28', applied:'11 applied', role:'Mix engineer', rules:['Final mix in WAV + instrumental','Up to 2 revision rounds','Delivery within agreed timeline'], termsMet:'final mix approved by both parties', banner:'linear-gradient(135deg,#1a1030,#a78bfa)' },
@@ -2479,7 +2343,6 @@ const CARDS = [
 { emoji:'🥁', match:84, kind:'seek', tags:['#Drummer','#Jazz','#Live','#Gig'], av:'JT', name:'Jazz Trio NYC', handle:'@jazztrionyc', hq:710, title:'Drummer — weekly jazz residency', desc:'Club residency, 3 sets/night. Read charts, comfortable with standards & originals. Kit provided.', proof:'Greenwich Village · ongoing', budget:'$200/night', deadline:'Apr 26', applied:'9 applied', role:'Drummer', rules:['Arrive 45 min early for soundcheck','Bring own sticks & snare if preferred','Sub only with 2-week notice'], termsMet:'residency dates fulfilled per contract', banner:'linear-gradient(135deg,#1a1030,#4de8c2)' },
 { emoji:'📸', match:80, kind:'hire', tags:['#Photographer','#Press','#Promo','#Paid'], av:'IV', name:'Ivy Visions', handle:'@ivyvisions · verified', hq:755, title:'Press photos — 25 edited selects', desc:'Promo stills for EPK & streaming. Natural light preferred. Raw + retouched delivery.', proof:'NYC · mood board attached', budget:'$425 flat', deadline:'May 12', applied:'10 applied', role:'Photographer', rules:['25 edited high-res selects','2-hour shoot window','Release forms for all subjects'], termsMet:'gallery delivered & artist approves selects', banner:'linear-gradient(135deg,#ff6b8a,#4de8c2)' }
 ];
-
 let idx = 0;
 let pipePhase = 0;
 let applyCount = 0;
@@ -2489,7 +2352,6 @@ let startX = 0;
 let startY = 0;
 let dx = 0;
 let dy = 0;
-
 const toast = document.getElementById('collabToast');
 const coach = document.getElementById('collabCoach');
 const pipeFill = document.getElementById('collabPipeFill');
@@ -2505,7 +2367,6 @@ pass: document.getElementById('collabStampPass'),
 apply: document.getElementById('collabStampApply'),
 super: document.getElementById('collabStampSuper')
 };
-
 function showToast(msg){
 if(!toast) return;
 toast.textContent = msg;
@@ -2513,7 +2374,6 @@ toast.classList.add('show');
 clearTimeout(showToast._t);
 showToast._t = setTimeout(()=> toast.classList.remove('show'), 2200);
 }
-
 function setPipeline(phase){
 pipePhase = Math.min(4, Math.max(0, phase));
 if(pipeFill) pipeFill.style.width = `${(pipePhase / 4) * 100}%`;
@@ -2527,7 +2387,6 @@ const capEl = document.getElementById('collabPipeCap');
 if(capEl) capEl.innerHTML = `<span class="live-dot" aria-hidden="true"></span> ${caps[pipePhase]}`;
 tabBuild && (tabBuild.disabled = pipePhase < 2);
 }
-
 function showTeasePane(which){
 const agree = which === 'agree';
 tabAgree?.classList.toggle('on', agree);
@@ -2535,7 +2394,6 @@ tabBuild?.classList.toggle('on', !agree);
 paneAgree?.classList.toggle('active', agree);
 paneBuild?.classList.toggle('active', !agree);
 }
-
 function openPhaseTease(phase, cardData){
 if(!collabNext) return;
 collabNext.hidden = false;
@@ -2552,7 +2410,6 @@ if(prog) prog.style.width = phase >= 2 ? '40%' : '20%';
 if(phase >= 2){ showTeasePane('build'); tabBuild && (tabBuild.disabled = false); }
 else showTeasePane('agree');
 }
-
 function renderCard(){
 const c = CARDS[idx % CARDS.length];
 const banner = document.getElementById('collabBanner');
@@ -2582,7 +2439,6 @@ set('collabApplied', c.applied);
 resetCardTransform();
 return c;
 }
-
 function resetCardTransform(){
 dx = 0;
 dy = 0;
@@ -2591,17 +2447,14 @@ card.style.transform = '';
 card.classList.remove('dragging');
 Object.values(stamps).forEach(s=>{ if(s) s.style.opacity = 0; });
 }
-
 function updateStamps(){
 if(stamps.pass) stamps.pass.style.opacity = Math.min(1, Math.max(0, (-dx - 20) / 80));
 if(stamps.apply) stamps.apply.style.opacity = Math.min(1, Math.max(0, (dx - 20) / 80));
 if(stamps.super) stamps.super.style.opacity = Math.min(1, Math.max(0, (-dy - 30) / 80));
 }
-
 function dismissCoach(){
 coach?.classList.add('hidden');
 }
-
 function commitSwipe(dir){
 dismissCoach();
 const current = CARDS[idx % CARDS.length];
@@ -2635,7 +2488,6 @@ renderCard();
 requestAnimationFrame(()=>{ card.style.transition = ''; });
 }, 320);
 }
-
 card.addEventListener('pointerdown', e=>{
 dragging = true;
 startX = e.clientX;
@@ -2663,12 +2515,10 @@ else resetCardTransform();
 }
 card.addEventListener('pointerup', endDrag);
 card.addEventListener('pointercancel', endDrag);
-
 document.getElementById('collabPassBtn')?.addEventListener('click', ()=> commitSwipe(-1));
 document.getElementById('collabApplyBtn')?.addEventListener('click', ()=> commitSwipe(1));
 document.getElementById('collabSuperBtn')?.addEventListener('click', ()=> commitSwipe(2));
 document.getElementById('collabCoachDismiss')?.addEventListener('click', dismissCoach);
-
 tabAgree?.addEventListener('click', ()=>{ if(pipePhase >= 1) showTeasePane('agree'); });
 tabBuild?.addEventListener('click', ()=>{ if(pipePhase >= 2) showTeasePane('build'); else showToast('Apply again to unlock Build preview'); });
 document.getElementById('collabSignTease')?.addEventListener('click', ()=>{
@@ -2700,7 +2550,6 @@ else if(i === 2 && pipePhase >= 2){ showTeasePane('build'); collabNext && (colla
 else if(i >= 3) showToast('Rate & Rep — your collab reputation unlocks inside STĀGE');
 });
 });
-
 const coachTxts = [
 'Swipe the card — pass left · apply right · super up',
 'Hiring or looking for work — real opps for every corner of the industry',
@@ -2713,20 +2562,16 @@ coach_i = (coach_i + 1) % coachTxts.length;
 const el = document.getElementById('collabCoachTxt');
 if(el) el.textContent = coachTxts[coach_i];
 }, 3200);
-
 renderCard();
 setPipeline(0);
 })();
-
 /* ---- STĀGE feed post demo (interactive like the app) ---- */
 (function(){
 const card = document.getElementById('postCard');
 if(!card) return;
-
 const fmt = n => n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : String(n);
 const toast = document.getElementById('postToast');
 let toastTimer;
-
 function showToast(msg){
 if(!toast) return;
 toast.textContent = msg;
@@ -2734,7 +2579,6 @@ toast.classList.add('show');
 clearTimeout(toastTimer);
 toastTimer = setTimeout(()=> toast.classList.remove('show'), 2200);
 }
-
 const likeBtn = document.getElementById('likeBtn');
 const likeEl = document.getElementById('likeCount');
 const likeBase = parseInt(likeEl?.dataset.base || '12400', 10);
@@ -2747,7 +2591,6 @@ likeBtn.setAttribute('aria-pressed', liked);
 likeEl.textContent = fmt(likeBase + (liked ? 1 : 0));
 });
 }
-
 const repBtn = document.getElementById('repBtn');
 const repEl = document.getElementById('repCount');
 const repBase = parseInt(repEl?.dataset.base || '2100', 10);
@@ -2761,7 +2604,6 @@ repEl.textContent = fmt(repBase + (reposted ? 1 : 0));
 showToast(reposted ? 'Reposted to your feed' : 'Repost removed');
 });
 }
-
 const saveBtn = document.getElementById('saveBtn');
 let saved = false;
 if(saveBtn){
@@ -2773,7 +2615,6 @@ saveBtn.textContent = saved ? '🔖 Saved' : '🔖';
 showToast(saved ? 'Saved to your collection' : 'Removed from saved');
 });
 }
-
 const commentBtn = document.getElementById('commentBtn');
 const comments = document.getElementById('postComments');
 if(commentBtn && comments){
@@ -2783,18 +2624,14 @@ commentBtn.setAttribute('aria-expanded', open);
 comments.setAttribute('aria-hidden', !open);
 });
 }
-
 document.getElementById('tipBtn')?.addEventListener('click', ()=> showToast('Tips open at launch 💸'));
-
 document.getElementById('postMore')?.addEventListener('click', ()=> showToast('Pin · Share · Report'));
-
 const play = document.getElementById('playbtn');
 const wave = document.getElementById('wavebar');
 const trackMeta = document.getElementById('trackMeta');
 const musicCard = document.getElementById('musicCard');
 let playing = false;
 let playTimer;
-
 function setPlaying(on){
 playing = on;
 play?.classList.toggle('playing', on);
@@ -2811,7 +2648,6 @@ if(sec >= 146){ setPlaying(false); play?.classList.remove('playing'); }
 play?.addEventListener('click', (e)=>{ e.stopPropagation(); setPlaying(!playing); });
 musicCard?.addEventListener('click', ()=> setPlaying(!playing));
 })();
-
 /* ---- STĀGE HQ live demo ---- */
 (function(){
 const demo = document.getElementById('hqDemo');
@@ -2822,7 +2658,6 @@ const brief = document.getElementById('hqBrief');
 const actionRow = document.getElementById('hqActionRow');
 const toast = document.getElementById('hqToast');
 if(!demo || !toggle) return;
-
 let toastTimer;
 function showHqToast(msg){
 if(!toast) return;
@@ -2831,7 +2666,6 @@ toast.classList.add('show');
 clearTimeout(toastTimer);
 toastTimer = setTimeout(()=> toast.classList.remove('show'), 2400);
 }
-
 const spark = document.getElementById('hqSpark');
 if(spark){
 [3,-2,5,4,6,2,5].forEach(v=>{
@@ -2843,7 +2677,6 @@ else bar.style.opacity = h > 4 ? '1' : '.7';
 spark.appendChild(bar);
 });
 }
-
 const series = {
 plays: {
 '7d': [6200,7100,5800,8400,9100,7800,10200],
@@ -2884,9 +2717,7 @@ peakLabel: 'Sun',
 sum7: false
 }
 };
-
 let metric = 'plays', period = '7d';
-
 function weekDelta(vals){
 if(vals.length < 2) return { text: '—', up: true };
 const first = vals.slice(0,3).reduce((a,b)=>a+b,0)/3;
@@ -2895,7 +2726,6 @@ const pct = first ? Math.round(((last-first)/first)*100) : 0;
 if(pct === 0) return { text: '—', up: true };
 return { text: (pct > 0 ? '▲ ' : '▼ ')+Math.abs(pct)+'%', up: pct > 0 };
 }
-
 function drawChart(values){
 const svg = document.getElementById('hqChart');
 if(!svg || !values.length) return;
@@ -2912,7 +2742,6 @@ const area = `M${pad},${h-pad} L${coords.map(c=>`${c.x},${c.y}`).join(' L')} L${
 const dots = coords.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="2.5" fill="#c4b5fd" opacity=".85"/>`).join('');
 svg.innerHTML = `<defs><linearGradient id="hqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8a9ff" stop-opacity=".45"/><stop offset="100%" stop-color="#b8a9ff" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#hqG)"/><polyline points="${pts}" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
 }
-
 function refreshAnalytics(){
 const vals = series[metric][period];
 if(!vals) return;
@@ -2927,7 +2756,6 @@ deltaEl.textContent = delta.text;
 deltaEl.className = delta.up ? 'up' : 'down';
 drawChart(vals);
 }
-
 const player = document.getElementById('hqPlayer');
 const playBtn = document.getElementById('hqPlayBtn');
 let hqPlaying = false;
@@ -2938,13 +2766,11 @@ player?.classList.toggle('playing', on);
 playBtn?.addEventListener('click', e=>{ e.stopPropagation(); setHqPlay(!hqPlaying); });
 player?.addEventListener('click', ()=> setHqPlay(!hqPlaying));
 player?.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setHqPlay(!hqPlaying); }});
-
 document.getElementById('hqBell')?.addEventListener('click', ()=> showHqToast('5 notifications · unlocks at launch'));
 document.getElementById('hqPlus')?.addEventListener('click', ()=> showHqToast('Create menu · coming with early access'));
 document.getElementById('hqScoreBtn')?.addEventListener('click', ()=> showHqToast('HQ = Hype Qualifications — your career momentum in one number'));
 document.getElementById('hqProPill')?.addEventListener('click', ()=> showHqToast('Insights Manager · Pro subscription unlocks full AI-style nudges'));
 document.getElementById('hqProPill')?.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showHqToast('Insights Manager · Pro subscription unlocks full AI-style nudges'); }});
-
 function setMeeting(on){
 toggle.classList.toggle('on', on);
 toggle.setAttribute('aria-checked', on);
@@ -2954,7 +2780,6 @@ if(actionRow) actionRow.style.display = on ? 'none' : '';
 if(on) refreshAnalytics();
 }
 toggle.addEventListener('click', ()=> setMeeting(!toggle.classList.contains('on')));
-
 document.getElementById('hqMetricTabs')?.addEventListener('click', e=>{
 const btn = e.target.closest('[data-metric]');
 if(!btn) return;
@@ -2970,7 +2795,6 @@ period = btn.dataset.period;
 document.querySelectorAll('#hqPeriodPills .hq-pill').forEach(t=> t.classList.toggle('on', t === btn));
 refreshAnalytics();
 });
-
 document.querySelectorAll('.hq-kpi[data-metric]').forEach(kpi=>{
 kpi.addEventListener('click', ()=>{
 const m = kpi.dataset.metric;
@@ -2986,7 +2810,6 @@ refreshAnalytics();
 }
 });
 });
-
 document.getElementById('hqNavTabs')?.addEventListener('click', e=>{
 const btn = e.target.closest('[data-tab]');
 if(!btn) return;
@@ -2994,7 +2817,6 @@ if(btn.classList.contains('locked')){ showHqToast(btn.title || 'Available at lau
 document.querySelectorAll('#hqNavTabs .hq-tab').forEach(t=> t.classList.toggle('on', t === btn));
 showHqToast(btn.dataset.tab.charAt(0).toUpperCase() + btn.dataset.tab.slice(1) + ' tab · full view in app');
 });
-
 document.querySelectorAll('.hq-tile[data-domain]').forEach(tile=>{
 tile.addEventListener('click', ()=>{
 if(tile.classList.contains('locked')){ showHqToast('Links hub · unlocks at launch'); return; }
@@ -3006,14 +2828,12 @@ else if(d === 'collab') showHqToast('3 open collabs · 2 proposals waiting in yo
 else showHqToast(d.charAt(0).toUpperCase() + d.slice(1) + ' · drill-down in STĀGE HQ');
 });
 });
-
 document.querySelectorAll('.hq-insight[data-insight]').forEach(ins=>{
 ins.addEventListener('click', ()=>{
 if(ins.classList.contains('locked')) showHqToast('Pro insight · upgrade to unlock personalized HQ nudges');
 else showHqToast('Discovery tip · free insight from your HQ profile');
 });
 });
-
 document.querySelectorAll('.hq-move[data-move]').forEach(m=>{
 m.addEventListener('click', ()=>{
 const k = m.dataset.move;
@@ -3022,7 +2842,6 @@ else if(k === 'track') showHqToast('Pin track · keep Own It trending on your fe
 else showHqToast('Launch Night · notify 82 RSVPs before doors');
 });
 });
-
 const HQ_TIPS = [
 { sel: '#hqScoreBtn', label: 'HQ score', text: 'Your momentum number — collabs, drops & shows move it up. Tap the ring.' },
 { sel: '.hq-kpis', label: 'Live KPIs', text: 'Plays, revenue, fans & engagement — your vitals at a glance.' },
@@ -3038,7 +2857,6 @@ const hqGuideStep = document.getElementById('hqGuideStep');
 const hqGuideNext = document.getElementById('hqGuideNext');
 const hqGuideSkip = document.getElementById('hqGuideSkip');
 let hqSpot = null;
-
 function clearHqSpot(){
 if(hqSpot){ hqSpot.classList.remove('hq-spotlight'); hqSpot = null; }
 }
@@ -3073,10 +2891,8 @@ demo.querySelector('.hq-score-tip')?.style.removeProperty('display');
 });
 demo.querySelector('.hq-score-tip')?.style.setProperty('display', 'none');
 showHqTip(0, { scroll: false });
-
 refreshAnalytics();
 })();
-
 const selectedGoals = new Set();
 document.getElementById('goalChips').addEventListener('click', (ev)=>{
 const chip = ev.target.closest('.chip');
@@ -3085,32 +2901,26 @@ const v = chip.dataset.val;
 if(selectedGoals.has(v)){ selectedGoals.delete(v); chip.classList.remove('active'); }
 else { selectedGoals.add(v); chip.classList.add('active'); }
 });
-
 const btn = document.getElementById('submitBtn');
 const msg = document.getElementById('formMsg');
 const waitlistForm = document.getElementById('waitlistForm');
 const emailInput = document.getElementById('email');
 const roleInput = document.getElementById('role');
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
 function showMsg(text, type){
 msg.textContent = text;
 msg.className = 'form-msg show ' + type;
 msg.setAttribute('role', type === 'err' ? 'alert' : 'status');
 }
-
 function setInvalid(input, invalid){
 input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
 }
-
 function validateWaitlist(){
 const email = emailInput.value.trim().toLowerCase();
 const role = roleInput.value;
 const issues = [];
-
 setInvalid(emailInput, false);
 setInvalid(roleInput, false);
-
 if(!email){
 issues.push('enter your email address');
 setInvalid(emailInput, true);
@@ -3118,34 +2928,26 @@ setInvalid(emailInput, true);
 issues.push('enter a complete email like you@example.com');
 setInvalid(emailInput, true);
 }
-
 if(!role){
 issues.push('choose your role on STĀGE');
 setInvalid(roleInput, true);
 }
-
 if(issues.length){
 showMsg('To save your spot, ' + issues.join(' and ') + '.', 'err');
 (emailInput.getAttribute('aria-invalid') === 'true' ? emailInput : roleInput).focus();
 return null;
 }
-
 return { email, role };
 }
-
 emailInput.addEventListener('input', ()=> setInvalid(emailInput, false));
 roleInput.addEventListener('change', ()=> setInvalid(roleInput, false));
-
 waitlistForm.addEventListener('submit', async (event)=>{
 event.preventDefault();
 const required = validateWaitlist();
 if(!required) return;
-
 const { email, role } = required;
 const ref = new URLSearchParams(window.location.search).get('ref') || 'direct';
-
 btn.disabled = true; const original = btn.textContent; btn.textContent = 'Saving…';
-
 let data;
 let error;
 try{
@@ -3170,7 +2972,6 @@ error = requestError;
 btn.disabled = false;
 btn.textContent = original;
 }
-
 if(error){
 const text = navigator.onLine
 ? "We couldn't save your spot. Confirm your email and role, then try again. If it still fails, contact hello@stage-app.com."
@@ -3204,14 +3005,12 @@ selectedGoals.clear();
 document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));
 await fetchDisplay({ animate: true });
 });
-
 /* ===== CINEMATIC LAYER JS ===== */
 (function cinematic(){
 const $ = id => document.getElementById(id);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let joined = false;
 try{ joined = localStorage.getItem('stage_joined') === '1'; }catch(e){}
-
 /* hero spotlight follows the pointer */
 const hdr = document.querySelector('header');
 if(hdr && !reduce){
@@ -3222,7 +3021,6 @@ spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
 spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, {passive:true});
 }
-
 /* ---- the reel ---- */
 const ph = $('reelPhone');
 if(ph){
@@ -3267,7 +3065,6 @@ new IntersectionObserver(es=>{ vis = es[0].isIntersecting; sync(); }, {threshold
 $('reelCta').onclick = ()=>{ const e = $('heroEmail'); e.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>e.focus({preventScroll:true}), 500); };
 go(0); sync();
 }
-
 /* ---- one-tap join (email -> role -> done) ---- */
 const heroBtn = $('heroBtn'), heroEmail = $('heroEmail'), roles = $('qjRoles'), done = $('qjDone');
 const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -3361,7 +3158,6 @@ $('qjCopy').onclick = ()=>{ $('qjLink').select(); (navigator.clipboard ? navigat
 $('qjShare').onclick = ()=>{ const d = {title:'STĀGE', text:'I just got on the STĀGE waitlist — the app where artists own their sound.', url:$('qjLink').value}; navigator.share ? navigator.share(d).catch(()=>{}) : $('qjCopy').click(); };
 $('qjMore').onclick = e=>{ e.preventDefault(); document.getElementById('join').scrollIntoView({behavior:'smooth'}); };
 }
-
 /* ---- nudge after the visitor plays with demos ---- */
 const n = document.createElement('div'); n.className = 'nudge'; n.id = 'nudge'; n.setAttribute('role','status');
 n.innerHTML = '<span>Liking it? Your spot takes 10 seconds.</span><button type="button">Save my spot</button><button type="button" class="x" aria-label="Dismiss">✕</button>';
@@ -3374,7 +3170,6 @@ if(++plays >= 4){ shown = true; n.classList.add('show'); setTimeout(()=>n.classL
 n.children[1].onclick = ()=>{ n.classList.remove('show'); document.getElementById('join').scrollIntoView({behavior:'smooth'}); };
 n.children[2].onclick = ()=> n.classList.remove('show');
 })();
-
 /* ===== PLAYGROUND JS: one shared state across Home / Collab / Events / HQ ===== */
 (function playground(){
 const $ = id => document.getElementById(id), dev = $('plDevice'); if(!dev) return;
@@ -3411,19 +3206,19 @@ closeSheet(); if(t === 'hq'){ mission('hq'); renderHQ(); }
 dev.querySelector('.pl-app').onclick = e => { if(e.target.closest('#plLogo')) go('home'); };
 $('plTabs').onclick = e => { const b = e.target.closest('button'); if(b) go(b.dataset.t); };
 const dot = t => document.querySelector(`#plTabs [data-t="${t}"]`)?.classList.add('dot');
-
 /* ---- HOME ---- */
 scr.insertAdjacentHTML('beforeend', `<div class="pl-screen on" data-s="home"><div class="pl-h"><h3>Home</h3><span class="pl-pill">Feed</span></div>
 <div class="stories">${[["You","u10"],["Nia","u9"],["Kojo","u2"],["Luna","u7"],["Mira","u3"],["Night Shift","u4"]].map(x=>`<div><i style="--img:url(assets/demo/${x[1]}.jpg)"></i><span>${x[0]}</span></div>`).join('')}</div>
 <button type="button" class="pl-cta" id="plPost">✍️ Post a snippet</button>
 <div id="plFeed" style="margin-top:12px">
 <div class="sn" id="plSn"><div class="sn-top"><div class="pl-av" style="--img:url(assets/demo/u9.jpg)"></div><div><div class="pl-name">Nia Vale <span style="color:var(--green)">✓</span></div><div class="pl-meta">new single · demo</div></div><span class="sn-live">● 41 LISTENING</span></div>
+<div class="sn-np"><b>NOW PLAYING</b> Lights Down · Nia Vale</div>
 <div class="sn-disc" id="plDisc"></div>
 <div class="sn-ly" id="plLy"><b>Lights down</b> <b>the city hums</b> <b>this one's mine</b></div>
 <div class="sn-meta"><span id="plT">0:00</span><span>Tap the disc to play · hold to loop</span><span>0:12</span></div>
 <div class="pl-acts"><button type="button" class="pl-btn" id="plLike">♥ 128</button><button type="button" class="pl-btn" id="plTip">💸 Tip</button></div>
 <div class="sn-fans"><u style="--c1:#f5c842;--c2:#ff6b8a"></u><u style="--c1:#23b6e0;--c2:#a78bfa"></u><u style="--c1:#4dffb4;--c2:#7c5cff"></u><span>Maya, Dre +39 hearing it now</span></div></div>
-<div class="pl-card"><div class="pl-name">🎟 Late Night Sessions · Fri</div><div class="pl-meta" style="margin:3px 0 10px">Hosted on STĀGE · 80 tickets</div><button type="button" class="pl-btn" style="width:100%" id="plGoEv">See event →</button></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u2.jpg)"></div><div><div class="pl-name">Kojo Beats <span style="color:var(--green)">✓</span></div><div class="pl-meta">beat preview · 2h</div></div></div><div class="fp2-ph" style="--ph:url(assets/demo/c6.jpg)"><span>▶</span><em>0:15</em></div><div class="fp2-a"><button type="button" data-l="842">♥ 842</button><span>💬 64</span><span>💸 Tip</span></div><div class="fp2-c"><b>maya</b> this slaps 🔥<br><b>dre</b> need the stems</div></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u7.jpg)"></div><div><div class="pl-name">Luna Park <span style="color:var(--green)">✓</span></div><div class="pl-meta">live clip · 5h</div></div></div><div class="fp2-ph" style="--ph:url(assets/demo/c7.jpg)"><span>▶</span><em>0:30</em></div><div class="fp2-a"><button type="button" data-l="1.2K">♥ 1.2K</button><span>💬 131</span><span>💸 Tip</span></div><div class="fp2-c"><b>jay</b> the lights!!<br><b>kojo</b> that transition is clean</div></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u3.jpg)"></div><div><div class="pl-name">Mira Rose <span style="color:var(--green)">✓</span></div><div class="pl-meta">session violin · 1d</div></div></div><div class="fp2-ph" style="--ph:url(assets/demo/c5.jpg)"><span>▶</span><em>0:22</em></div><div class="fp2-a"><button type="button" data-l="615">♥ 615</button><span>💬 48</span><span>💸 Tip</span></div><div class="fp2-c"><b>nia</b> booking you next<br><b>tomi</b> goosebumps</div></div>
+<div class="pl-card"><div class="pl-name">🎟 Late Night Sessions · Fri</div><div class="pl-meta" style="margin:3px 0 10px">Hosted on STĀGE · 80 tickets</div><button type="button" class="pl-btn" style="width:100%" id="plGoEv">See event →</button></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u2.jpg)"></div><div><div class="pl-name">Kojo Beats <span style="color:var(--green)">✓</span></div><div class="pl-meta">beat preview · 2h</div></div></div><div class="trk" style="--g:#ff6b8a"><div class="trk-v"><i class="trk-sl" style="--ph:url(assets/demo/c6.jpg)"></i><i class="trk-d"><u style="--ph:url(assets/demo/c6.jpg)"></u></i></div><div class="trk-b"><span class="trk-live">● NOW PLAYING</span><div class="trk-n">Dusk Loop</div><div class="trk-a">Kojo Beats ✓ · beat preview</div><div class="trk-eq"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="trk-t"><span>0:00</span><em><u></u></em><span>0:15</span></div></div><button type="button" class="trk-p" aria-label="Play Dusk Loop by Kojo Beats">▶</button></div><div class="fp2-a"><button type="button" data-l="842">♥ 842</button><span>💬 64</span><span>💸 Tip</span></div><div class="fp2-c"><b>maya</b> this slaps 🔥<br><b>dre</b> need the stems</div></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u7.jpg)"></div><div><div class="pl-name">Luna Park <span style="color:var(--green)">✓</span></div><div class="pl-meta">live clip · 5h</div></div></div><div class="fp2-ph" style="--ph:url(assets/demo/c7.jpg)"><span>▶</span><em>0:30</em></div><div class="fp2-a"><button type="button" data-l="1.2K">♥ 1.2K</button><span>💬 131</span><span>💸 Tip</span></div><div class="fp2-c"><b>jay</b> the lights!!<br><b>kojo</b> that transition is clean</div></div><div class="pl-card fp2"><div class="pl-row"><div class="pl-av" style="--img:url(assets/demo/u3.jpg)"></div><div><div class="pl-name">Mira Rose <span style="color:var(--green)">✓</span></div><div class="pl-meta">session violin · 1d</div></div></div><div class="trk" style="--g:#23b6e0"><div class="trk-v"><i class="trk-sl" style="--ph:url(assets/demo/c5.jpg)"></i><i class="trk-d"><u style="--ph:url(assets/demo/c5.jpg)"></u></i></div><div class="trk-b"><span class="trk-live">● NOW PLAYING</span><div class="trk-n">Violin Session</div><div class="trk-a">Mira Rose ✓ · session violin</div><div class="trk-eq"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="trk-t"><span>0:00</span><em><u></u></em><span>0:22</span></div></div><button type="button" class="trk-p" aria-label="Play Violin Session by Mira Rose">▶</button></div><div class="fp2-a"><button type="button" data-l="615">♥ 615</button><span>💬 48</span><span>💸 Tip</span></div><div class="fp2-c"><b>nia</b> booking you next<br><b>tomi</b> goosebumps</div></div>
 </div></div>`);
 const sn = $('plSn'), disc = $('plDisc'); let snAudio, snT = 0, snIv, an, buf;
 disc.innerHTML = Array.from({length:48},(_,i)=>`<i style="--a:${i*7.5}"></i>`).join('') + '<button type="button" class="sn-core" aria-label="Play preview"><span>▶</span></button>';
@@ -3452,7 +3247,7 @@ if(an){ an.getByteFrequencyData(buf); bars_.forEach((b,i)=>b.style.setProperty('
 else bars_.forEach((b,i)=>b.style.setProperty('--s', .5 + Math.abs(Math.sin(snT*5+i*.6))*2));
 }, 80);
 }
-core.onclick = snPlay;
+core.onclick = snPlay; window.__snBeat = snBeat; window.__snStop = snStop;
 $('plLike').onclick = e => { const b = e.currentTarget, on = b.classList.toggle('on'); b.textContent = '♥ ' + (on ? 129 : 128); if(on) vib(10); };
 $('plTip').onclick = () => openSheet(`<h4>Tip Nia</h4><div class="pl-opts">${[1,5,10,20].map(a=>`<button type="button" class="pl-btn" data-a="${a}">$${a}</button>`).join('')}</div><p class="pl-note">Tips go straight to the artist. STĀGE never holds the money.</p>`);
 $('plGoEv').onclick = () => go('events');
@@ -3462,13 +3257,12 @@ const b = e.target.closest('button'); if(!b) return;
 if(b.dataset.a){ closeSheet(); toast(`💸 Sent $${b.dataset.a} to Nia. Straight to her account.`); }
 if(b.dataset.p){
 closeSheet(); S.posts++;
-$('plFeed').insertAdjacentHTML('afterbegin', `<div class="pl-card new"><div class="pl-row"><div class="pl-av" style="--c1:#f5c842;--c2:#ff6b8a"></div><div><div class="pl-name">You</div><div class="pl-meta">just now</div></div></div><div style="margin:10px 0 4px;font-weight:700">${b.dataset.p}</div><div class="pl-wave">${bars(34)}</div></div>`);
+$('plFeed').insertAdjacentHTML('afterbegin', `<div class="pl-card new"><div class="pl-row"><div class="pl-av" style="--c1:#f5c842;--c2:#ff6b8a"></div><div><div class="pl-name">You</div><div class="pl-meta">just now</div></div></div><div style="margin:10px 0 4px;font-weight:700">${b.dataset.p}</div>${window.trkHTML('Fresh take', 'You', 'You · just now', 'c8')}</div>`);
 scr.querySelector('[data-s=home]').scrollTo({top:0, behavior:'smooth'}); addPts(1); toast('✅ Posted · +1 HQ (a post counts, likes do not)');
 setTimeout(()=>{ addPts(0, 5); toast('💸 <b>Jaylen</b> tipped you $5 on your post'); mission('post'); }, 1700);
 }
 if(b.dataset.buy){ closeSheet(); setTimeout(()=>{ S.fans++; $('plTicket').hidden = false; $('plPub').hidden = true; $('plEvSold').textContent = '1 / 80 sold'; toast('🎟 <b>Jaylen</b> bought a ticket · $15'); dot('events'); }, 200); }
 });
-
 /* ---- DISCOVER ---- */
 const W='rgba(255,255,255,.',
 ART={
@@ -3489,7 +3283,6 @@ scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="discover"><d
 ${ACTS.map((a,i)=>`<div class="pl-card pl-prof" style="--c1:${a[2]};--c2:${a[3]}">${art(a[4],a[5],['c1','c6','c7','c5','c2'][i])}<div class="row2"><div class="pl-av" style="--c1:${a[2]};--c2:${a[3]};--img:url(assets/demo/${['u9','u2','u7','u3','u4'][i]}.jpg)"></div><div style="flex:1"><div class="pl-name">${a[0]} <span style="color:var(--green)">✓</span></div><div class="pl-meta">${a[1]} · demo</div></div><button type="button" class="pl-btn pl-fol" data-i="${i}" style="flex:none;width:86px">Follow</button></div></div>`).join('')}
 <p class="pl-note">Find artists, producers and fans by city and sound. Follows are free; nothing here earns HQ points.</p></div>`);
 scr.querySelector('[data-s=discover]').addEventListener('click', e => { const b = e.target.closest('.pl-fol'); if(!b) return; const on = b.classList.toggle('on'); b.textContent = on ? 'Following' : 'Follow'; if(on) { vib(10); toast('Following ' + ACTS[b.dataset.i][0]); } });
-
 /* ---- MARKET ---- */
 const GOODS=[['Condenser mic','Like new · Raleigh','$85','#23b6e0','#a78bfa','mic','Gear'],['Sample pack vol. 1','Instant download','$20','#ff6b8a','#f5c842','pack','Digital'],['Pedalboard','Local pickup · Durham','$140','#7c5cff','#1dd3b0','pedals','Gear'],['Studio hour · Raleigh','Mix + master session','$60','#f5c842','#ff6b8a','faders','Service']], SELLART={'Sample pack vol. 2':['pack','#4dffb4','#7c5cff'],'Drum loops':['loops','#ff6b8a','#a78bfa']};
 scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="market"><div class="pl-h"><h3>Market</h3><span class="pl-pill">Local pickup</span></div>
@@ -3506,7 +3299,6 @@ if(b.dataset.res){ const r = scr.querySelector(`.pl-res[data-i="${b.dataset.res}
 if(b.dataset.sell){ closeSheet(); $('plGoods').insertAdjacentHTML('afterbegin', `<div class="pl-card pl-good new" style="--c1:${SELLART[b.dataset.sell][1]};--c2:${SELLART[b.dataset.sell][2]}">${art(SELLART[b.dataset.sell][0],'Just listed')}<div class="row2"><div style="flex:1"><div class="pl-name">${b.dataset.sell}</div><div class="pl-meta">You · just listed</div></div><button type="button" class="pl-btn on" style="flex:none;width:78px">$20</button></div></div>`);
 setTimeout(()=>{ S.buyers++; addPts(5, 20); toast('✅ <b>Jaylen</b> bought it · +5 HQ (a new buyer, paid with their own card) · +$20'); dot('hq'); }, 1800); }
 });
-
 /* ---- COLLAB ---- */
 const COLORS = [['#7c5cff','#1dd3b0','Mira Rose','Session violin · EP, 4 tracks','$750','violin','c5','u3'],['#ff6b8a','#f5c842','Kojo Beats','Needs a mix engineer · single','$400','faders','c6','u2'],['#23b6e0','#a78bfa','Luna Park','Hype video editor · tour reel','$600','film','c7','u7'],['#f5c842','#ff6b8a','The Night Shift','Opening act wanted · Fri show','$300','lights','c2','u4']];
 scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="collab"><div class="pl-h"><h3>Collab</h3><span class="pl-pill">Swipe → match</span></div>
@@ -3553,7 +3345,6 @@ const m = e.target.closest('.pl-ms'); if(!m || m.classList.contains('done')) ret
 m.classList.add('done'); addPts(0, 250); vib(15); toast('💸 <b>$250</b> released to you');
 if(scr.querySelectorAll('#plCRoom .pl-ms.done').length === 3){ S.collabs++; addPts(10); toast('🏁 Collab finished · +10 HQ (real work, verified by the other person)'); mission('collab'); dot('hq'); }
 });
-
 (function(){ const room = $('plCRoom'), chat = $('plChat'), say = (t, c) => { chat.insertAdjacentHTML('beforeend', `<div class="m ${c}">${t}</div>`); chat.scrollTop = chat.scrollHeight; };
 const REPLIES = ['Got it 🙌', 'Love that, adding it to the goals', 'Sending a take in an hour', 'Perfect, on it 🎻'], NAMES = ['Stems delivered', 'Mix approved', 'Master + release'];
 $('plPrSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; $('plPrSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); room.querySelectorAll('.pr-pn').forEach(x => x.hidden = x.dataset.v !== b.dataset.v); });
@@ -3563,7 +3354,6 @@ room.addEventListener('click', e => { const m = e.target.closest('.pl-ms'); if(!
 $('plPrBar').style.width = (n / 3 * 100) + '%'; $('plPrPct').textContent = Math.round(n / 3 * 100) + '% delivered'; $('plPrLog').textContent = NAMES[m.dataset.k] + ' · $250 released';
 say('✓ ' + NAMES[m.dataset.k] + ' · $250 released', 'sys'); if(n === 3) setTimeout(() => say('That is a wrap. Thank you! 🎉', 'them'), 700); });
 })();
-
 /* ---- EVENTS ---- */
 scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="events"><div class="pl-h"><h3>Events</h3><span class="pl-pill" id="plEvSold">0 / 80 sold</span></div>
 <div class="pl-card"><div class="pl-name">Late Night Sessions</div><div class="pl-meta" style="margin:3px 0 10px">Fri · Raleigh, NC · $15</div>
@@ -3587,7 +3377,6 @@ const q = $('plQr'), vf = $('plVf'); q.classList.remove('scan'); void q.offsetWi
 $('plAdm').innerHTML = '<span class="pl-meta">Scanning…</span>';
 setTimeout(()=>{ vf.classList.add('ok'); $('plAdm').innerHTML = '<span style="color:var(--green)"><span class="ring">✓</span>ADMITTED · new fan</span>'; $('plDoor').textContent = '1 / 80'; vib([20,40,20]); addPts(5, 15); toast('🎟 +5 HQ: a new fan was scanned in at the door · +$15'); mission('event'); dot('hq'); }, 1150);
 };
-
 /* ---- HQ ---- */
 scr.insertAdjacentHTML('beforeend', `<div class="pl-screen" data-s="hq"><div class="pl-h"><h3>Headquarters</h3><span class="pl-pill" id="plTier">Bronze</span></div>
 <div class="hq-an"><div><small>VIEWS · 30D</small><b>48.2K</b><s>▲ 12%</s></div><div><small>REVENUE · 30D</small><b id="plRev">$2,340</b><s>▲ 8%</s></div><div><small>FANS</small><b>12.4K</b><s>▲ 340</s></div><div><small>ENGAGEMENT</small><b>6.8%</b><s>▲ 0.9</s></div></div>
@@ -3682,5 +3471,16 @@ let p = ''; for(let i = 0; i < N; i++) for(let j = 0; j < N; j++){ const f = fin
 q.innerHTML = `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" style="display:block;width:100%;height:100%"><path d="${p}" fill="#0b0b16"/></svg>`; })();
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.fp2-a button[data-l]');if(!b)return;const on=b.classList.toggle('on');const raw=b.dataset.l,k=/K$/.test(raw),n=parseFloat(raw);b.textContent='♥ '+(on?(k?(n+.1).toFixed(1)+'K':n+1):raw);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}});</script>
+<script>
+window.trkHTML = (t, a, sub, c) => `<div class="trk" style="--g:#4dffb4"><div class="trk-v"><i class="trk-sl" style="--ph:url(assets/demo/${c}.jpg)"></i><i class="trk-d"><u style="--ph:url(assets/demo/${c}.jpg)"></u></i></div><div class="trk-b"><span class="trk-live">● NOW PLAYING</span><div class="trk-n">${t}</div><div class="trk-a">${sub}</div><div class="trk-eq">${'<s></s>'.repeat(10)}</div><div class="trk-t"><span>0:00</span><em><u></u></em><span>0:12</span></div></div><button type="button" class="trk-p" aria-label="Play ${t} by ${a}">▶</button></div>`;
+(function(){ let cur = null;
+  const stop = t => { clearTimeout(t._to); t.classList.remove('on'); t.querySelector('.trk-p').textContent = '▶'; if(cur === t) cur = null; };
+  document.addEventListener('click', e => { const b = e.target.closest('.trk-p'); if(!b) return; const t = b.closest('.trk');
+    if(t.classList.contains('on')){ stop(t); window.__snStop && window.__snStop(); return; }
+    if(cur) stop(cur); window.__snStop && window.__snStop();
+    t.classList.add('on'); b.textContent = '❚❚'; cur = t; window.__snBeat && window.__snBeat(); t._to = setTimeout(() => { stop(t); window.__snStop && window.__snStop(); }, 12000);
+    window.dispatchEvent(new Event('stage-play')); if(navigator.vibrate) try{ navigator.vibrate(10); }catch(_){} });
+})();
+</script>
 </body>
 </html>
