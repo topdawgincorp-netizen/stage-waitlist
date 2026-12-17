@@ -204,7 +204,7 @@ function inviteText(cfg: MailConfig, r: MailRecipient): string[] {
     "YOUR PERSONAL LINKS",
     claim ? `- Your private claim link (keep it to yourself): ${claim}` : "",
     "- At launch we email you a one-tap magic link to create your account.",
-    share ? `- Invite friends: ${share} (3 friends = Wave 2, 5 friends = Wave 1 invites)` : "",
+    share ? `- Pass one on: ${share} (friends who join through it get the founders gift too; 3 friends = Wave 2 invites, 5 friends = Wave 1, first through the door)` : "",
     ""
   ].filter((x, i, a) => x !== "" || a[i - 1] !== "");
 }
@@ -217,7 +217,7 @@ function inviteBlock(cfg: MailConfig, r: MailRecipient): string {
     '<p style="margin:0 0 6px;color:#f4f3ff;"><strong>Your personal links</strong></p>',
     '<p style="margin:0 0 10px;color:#b8b4d1;font-size:13px;">At launch we email you a one-tap magic link to create your account. Your claim page keeps your spot:</p>',
     claim ? `<p style="margin:0 0 12px;"><a href="${escapeHtml(claim)}" style="color:#4dffb4;word-break:break-all;font-size:13px;">${escapeHtml(claim)}</a></p>` : "",
-    share ? `<p style="margin:0 0 4px;color:#f4f3ff;font-size:13px;"><strong>Invite friends</strong> — 3 friends move you to Wave 2, 5 to Wave 1 (first invites):</p><p style="margin:0;"><a href="${escapeHtml(share)}" style="color:#a78bfa;word-break:break-all;font-size:13px;">${escapeHtml(share)}</a></p>` : "",
+    share ? `<p style="margin:0 0 4px;color:#f4f3ff;font-size:13px;"><strong>Pass one on</strong> — friends who join through your link get the founders gift too. 3 friends = Wave 2 invites, 5 = Wave 1 (first through the door):</p><p style="margin:0;"><a href="${escapeHtml(share)}" style="color:#a78bfa;word-break:break-all;font-size:13px;">${escapeHtml(share)}</a></p>` : "",
     "</div>"
   ].join("");
 }

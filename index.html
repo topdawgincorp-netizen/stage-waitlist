@@ -848,6 +848,26 @@
   .capture.hide,.capture-note.hide{display:none}
   .demo-lab{background:linear-gradient(160deg,rgba(32,32,54,.72),rgba(12,12,24,.78));backdrop-filter:blur(10px);border-color:rgba(167,139,250,.26);box-shadow:0 36px 90px -44px rgba(167,139,250,.55),inset 0 1px 0 rgba(255,255,255,.05)}
   .demo-lab-title{background:linear-gradient(90deg,#fff,#cfc6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .qj-gift{font-size:34px;line-height:1;margin-bottom:6px;animation:giftPop .8s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes giftPop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+  .qj-ladder{position:relative;display:flex;justify-content:space-between;margin:14px 4px 16px;text-align:center}
+  .qj-ladder::before,.qj-ladder::after{content:"";position:absolute;top:13px;left:8%;height:3px;border-radius:2px}
+  .qj-ladder::before{right:8%;background:rgba(255,255,255,.12)}
+  .qj-ladder::after{width:var(--fill,0%);max-width:84%;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .qj-step{position:relative;z-index:1;flex:1;font-size:11px;color:var(--muted)}
+  .qj-step i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 5px;border-radius:50%;font-style:normal;font-size:13px;background:var(--bg);border:2px solid rgba(255,255,255,.2)}
+  .qj-step.on i{border-color:var(--green);background:var(--green);color:var(--bg);box-shadow:0 0 18px -2px var(--green)}
+  .qj-step b{display:block;color:var(--text);font-family:var(--display);font-size:12px}
+  .qj-chan{display:flex;gap:6px;margin-top:8px}
+  .qj-chan a{flex:1;text-align:center;font-family:var(--display);font-weight:700;font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 4px;background:rgba(255,255,255,.04)}
+  .crew{margin:10px 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .crew h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,38px);line-height:1.08}
+  .crew-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+  .crew-steps div{background:linear-gradient(160deg,rgba(32,32,54,.8),rgba(16,16,30,.85));border:1px solid var(--line);border-radius:16px;padding:14px 10px}
+  .crew-steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--green));color:var(--bg);font-family:var(--display);margin-bottom:6px}
+  .crew-steps h4{font-family:var(--display);font-size:15px;margin-bottom:3px}.crew-steps p{font-size:12px;color:var(--muted);line-height:1.4}
+  .crew-cta{max-width:340px}
+  @media(max-width:560px){.crew-steps{grid-template-columns:1fr}.crew-steps div{display:grid;grid-template-columns:34px 1fr;text-align:left;align-items:center;column-gap:10px}.crew-steps b{grid-row:span 2}}
   .claim-banner{position:relative;z-index:40;text-align:center;font-size:13px;font-weight:600;padding:10px 14px;background:linear-gradient(90deg,rgba(167,139,250,.25),rgba(77,255,180,.25));color:var(--text)}
   .nudge{position:fixed;left:50%;bottom:84px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(26,26,40,.96);border:1px solid rgba(77,255,180,.45);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 14px 40px -10px #000;transition:.35s;max-width:92vw}
   .nudge.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -909,7 +929,7 @@
   .pl-sheet h4{font-family:var(--display);font-size:17px;margin-bottom:10px}
   .pl-opts{display:flex;gap:8px;flex-wrap:wrap}.pl-opts .pl-btn{flex:1 1 40%}
   .pl-toast{position:absolute;top:50px;left:12px;right:12px;z-index:13;background:rgba(21,21,42,.96);border:1px solid rgba(77,255,180,.4);border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:600;transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,1.1,.3,1);box-shadow:0 16px 40px -10px #000}
-  .pl-toast.show{transform:none}
+  .pl-toast{opacity:0;pointer-events:none}.pl-toast.show{transform:none;opacity:1}
   .pl-stack{position:relative;height:300px;margin-bottom:12px}
   .pl-swipe{position:absolute;inset:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,var(--c1),var(--c2));touch-action:pan-y;cursor:grab;user-select:none;box-shadow:0 20px 40px -18px #000;transition:transform .3s}
   .pl-swipe.drag{transition:none;cursor:grabbing}
@@ -1059,9 +1079,12 @@
         </div>
       </div>
       <div class="qj-done" id="qjDone" hidden>
-        <h3>You're on the list. 🎉</h3>
-        <p id="qjLine">Your founders reward is reserved. Bring a friend — every signup through your link is tracked to you.</p>
+        <div class="qj-gift" aria-hidden="true">🎁</div>
+        <h3>Your founders gift is locked in.</h3>
+        <p id="qjLine">You're on the list. Now pass one on: friends who join through your link get the founders gift too, and you get in sooner.</p>
+        <div class="qj-ladder" id="qjLadder" aria-label="Invite waves"></div>
         <div class="qj-link"><input id="qjLink" readonly aria-label="Your invite link"><button type="button" id="qjCopy">Copy</button><button type="button" id="qjShare">Share</button></div>
+        <div class="qj-chan" id="qjChan"><a id="qjWa" target="_blank" rel="noopener">WhatsApp</a><a id="qjSms">Text</a><a id="qjX" target="_blank" rel="noopener">X</a></div>
         <a class="qj-more" href="#join" id="qjMore">Add details for a better invite →</a>
       </div>
 
@@ -1600,6 +1623,19 @@
   </div><!-- /.explore-wrap -->
 
   <!-- JOIN / FORM -->
+  <!-- CREW / REFERRAL EXPLAINER -->
+  <section class="reveal crew" id="crew" aria-label="Bring your crew">
+    <span class="pl-kicker">🎁 Everyone gets the founders gift</span>
+    <h2>Bring your crew.<br><span class="hl">Get in sooner.</span></h2>
+    <p class="pl-sub">Your founders gift is yours the moment you join. No catch. Sharing your link just gets everyone through the doors faster.</p>
+    <div class="crew-steps">
+      <div><b>1</b><h4>Join</h4><p>You get the founders gift and a personal link.</p></div>
+      <div><b>2</b><h4>Share</h4><p>A friend joins through it. They get the founders gift too.</p></div>
+      <div><b>3</b><h4>Move up</h4><p>3 friends = Wave 2 invites. 5 friends = Wave 1, first through the door.</p></div>
+    </div>
+    <button type="button" class="pl-cta crew-cta" id="crewCta">Claim my gift + my link →</button>
+  </section>
+
   <section id="join" class="form-section reveal">
     <form class="form-wrap" id="waitlistForm" novalidate>
       <div class="form-kicker">Be first when the doors open</div>
@@ -2882,24 +2918,52 @@ waitlistForm.addEventListener('submit', async (event)=>{
   const refCode = e => { let h = 5381; for(const c of e.toLowerCase()) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return 'r' + h.toString(36); };
   let pendingEmail = '';
   function hideCapture(){ document.querySelector('.capture').classList.add('hide'); document.querySelector('.capture-note').classList.add('hide'); }
-  function showDone(email, dup, d, inForm){
+  function renderLadder(refs){
+    const r = refs || 0, steps = [[0,'Wave 3','You\'re in'],[3,'Wave 2','3 friends'],[5,'Wave 1','5 friends']];
+    $('qjLadder').style.setProperty('--fill', Math.min(r / 5, 1) * 84 + '%');
+    $('qjLadder').innerHTML = steps.map(x=>`<div class="qj-step${r >= x[0] ? ' on' : ''}"><i>${r >= x[0] ? '✓' : (x[0] ? '🎁' : '')}</i><b>${x[1]}</b>${x[2]}</div>`).join('');
+  }
+  function showDone(email, dup, d, inForm, quiet){
     hideCapture(); roles.hidden = true; done.hidden = false;
     if(inForm) $('formMsg').after(done);
     const code = (d && d.referral_code) || refCode(email);
     const link = location.origin + location.pathname + '?ref=' + code;
-    const st = d && d.status;
-    if(st && st.wave){
-      $('qjLine').textContent = st.next_at
-        ? "You're in Wave " + st.wave + ". Bring " + (st.next_at - st.referrals) + " more friend" + (st.next_at - st.referrals > 1 ? "s" : "") + " through your link to reach Wave " + (st.wave - 1) + " — first invites. We also emailed you your private claim link."
-        : "You're in Wave 1 — first invites. We emailed you your private claim link.";
-    }
+    const st = d && d.status, refs = st ? st.referrals : 0;
+    const need = st && st.next_at ? st.next_at - refs : 0;
+    $('qjLine').textContent = st && st.wave
+      ? (st.next_at
+          ? "You're in Wave " + st.wave + ". " + need + " more friend" + (need > 1 ? "s" : "") + " through your link = Wave " + (st.wave - 1) + " invites. Each friend gets the founders gift too. Your private claim link is in your inbox."
+          : "You're in Wave 1: first through the door. Your private claim link is in your inbox.")
+      : (dup ? "You're already on the list and your gift is waiting. Pass one on: friends get the founders gift too." : "You're on the list. Pass one on: friends who join through your link get the founders gift too, and you get in sooner.");
+    renderLadder(refs);
     $('qjLink').value = link;
-    if(dup && !(st && st.wave)) $('qjLine').textContent = "You're already on the list — your reward is waiting. Here is your invite link.";
-    try{ localStorage.setItem('stage_joined', '1'); }catch(e){}
+    const msg = "I'm on the STĀGE waitlist, the app where artists own their sound and their money. Join through my link and you get the founders gift too: ";
+    $('qjWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + link);
+    $('qjSms').href = 'sms:?&body=' + encodeURIComponent(msg + link);
+    $('qjX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(link);
+    try{ localStorage.setItem('stage_joined', '1'); localStorage.setItem('stage_code', code); }catch(e){}
     joined = true; document.getElementById('mobileCta')?.remove(); $('nudge')?.classList.remove('show');
-    done.scrollIntoView({behavior:'smooth', block:'center'});
-    if(!inForm) return;
+    if(!quiet) done.scrollIntoView({behavior:'smooth', block:'center'});
   }
+  // returning visitor: show their live wave progress
+  try{
+    const saved = localStorage.getItem('stage_code');
+    if(saved) sb.rpc('waitlist_status', {p_code: saved}).then(r=>{ if(r.data) showDone('', false, {referral_code: saved, status: r.data}, false, true); });
+  }catch(e){}
+  // invited visitor: say who invited them
+  (function invited(){
+    const rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
+    if(!/^[a-f0-9]{8}$/.test(rc) || joined) return;
+    sb.rpc('waitlist_referrer_name', {p_code: rc}).then(r=>{
+      const who = r.data || 'A friend';
+      const b = document.createElement('div'); b.className = 'claim-banner'; b.setAttribute('role','status');
+      b.innerHTML = '🎁 <b></b> saved you a spot. Join through their link and your founders gift is waiting. <a href="#" style="color:var(--green);font-weight:800">Claim it →</a>';
+      b.querySelector('b').textContent = who;
+      b.querySelector('a').onclick = e=>{ e.preventDefault(); const h = $('heroEmail'); h.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>h.focus({preventScroll:true}), 500); };
+      document.body.prepend(b);
+    }).catch(()=>{});
+  })();
+  $('crewCta')?.addEventListener('click', ()=>{ const h = $('heroEmail'); h.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>h.focus({preventScroll:true}), 500); });
   window.__stageDone = showDone;
   const claim = new URLSearchParams(location.search).get('claim');
   if(claim){
@@ -3006,7 +3070,7 @@ waitlistForm.addEventListener('submit', async (event)=>{
   $('plLike').onclick = e => { const b = e.currentTarget, on = b.classList.toggle('on'); b.textContent = '♥ ' + (on ? 129 : 128); if(on) vib(10); };
   $('plTip').onclick = () => openSheet(`<h4>Tip Nia</h4><div class="pl-opts">${[1,5,10,20].map(a=>`<button type="button" class="pl-btn" data-a="${a}">$${a}</button>`).join('')}</div><p class="pl-note">Tips go straight to the artist. STĀGE never holds the money.</p>`);
   $('plGoEv').onclick = () => go('events');
-  $('plPost').onclick = () => openSheet(`<h4>What are you sharing?</h4><div class="pl-opts"><button type="button" class="pl-btn" data-p="Studio snippet 🎚">Studio snippet 🎚</button><button type="button" class="pl-btn" data-p="New beat preview 🥁">New beat preview 🥁</button><button type="button" class="pl-btn" data-p="Live clip 🎤">Live clip 🎤</button></div>`);
+  $('plPost').onclick = () => openSheet(`<h4>What are you sharing?</h4><div class="pl-opts"><button type="button" class="pl-btn" data-p="Studio snippet 🎧">Studio snippet 🎧</button><button type="button" class="pl-btn" data-p="New beat preview 🥁">New beat preview 🥁</button><button type="button" class="pl-btn" data-p="Live clip 🎤">Live clip 🎤</button></div>`);
   sheet.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     if(b.dataset.a){ closeSheet(); toast(`💸 Sent $${b.dataset.a} to Nia. Straight to her account.`); }
