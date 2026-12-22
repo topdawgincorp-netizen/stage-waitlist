@@ -1012,7 +1012,7 @@ h2{text-wrap:balance}p{text-wrap:pretty}
 .hero-form input{font-size:16px!important;min-height:46px}.hero-form button{white-space:nowrap}
 .hero-note{font-size:12px;color:var(--muted);margin:8px 0 0}
 .film{padding:0!important}
-.film-f{position:relative;width:min(330px,82vw,calc((100svh - 130px)*.5625));aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#080810;box-shadow:0 0 0 1px rgba(184,169,255,.28),0 50px 110px -40px rgba(167,139,250,.75)}
+.film-f{margin:0 auto;position:relative;width:min(330px,82vw,calc((100svh - 130px)*.5625));aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#080810;box-shadow:0 0 0 1px rgba(184,169,255,.28),0 50px 110px -40px rgba(167,139,250,.75)}
 .film-f video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .film-p{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;cursor:pointer;background:rgba(244,243,255,.94);display:grid;place-items:center;transition:opacity .25s,transform .25s}
 .film-p svg{width:32px;height:32px;fill:#080810}.film-f.on .film-p{opacity:0;pointer-events:none;transform:scale(1.3)}
@@ -1113,6 +1113,7 @@ h2{text-wrap:balance}p{text-wrap:pretty}
 .finale .form-title{margin-bottom:14px}.more{border-top:1px solid var(--line);margin:4px 0 16px}.more summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
 @media(min-width:900px){.finale{grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}}
 @media(prefers-reduced-motion:reduce){.bp,.tour .rs{transition:none}.beam,.crowd g,.vin ellipse,.tryme,.hud-h i{animation:none!important}.trust-g path.g{stroke-dashoffset:0!important;animation:none!important}.pp-s svg{clip-path:none!important}.hud-s .b{stroke-dasharray:42 100;animation:none!important}}
+.vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto;max-width:520px;padding:0 14px;text-align:left;font-size:13px}.vsr div{border:1px solid #ff6b8a;border-radius:14px;padding:12px}.vsr div+div{border-color:#4de8c2}.vsr b{display:block;margin-bottom:6px;font-family:var(--display)}
 </style>
 <script>
 (function(){
@@ -1150,10 +1151,11 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <p class="hero-note">Free on iOS, Android and web.</p>
 </div>
 <section class="film" id="watch" aria-label="Watch STĀGE in one minute">
-<div class="film-f"><video id="film" src="assets/stage-explainer-v09.mp4" poster="assets/stage-explainer-v09-poster.jpg" preload="none" muted playsinline loop width="540" height="960" aria-label="One-minute film: release a song and get tipped, sign a collab and get paid, scan a ticket at the door, watch your HQ grow"></video>
+<div class="film-f"><video id="film" src="assets/stage-explainer-v17.mp4" poster="assets/stage-explainer-v17-poster.jpg" preload="none" muted playsinline loop width="720" height="1280" aria-label="Short film: release a song and get tipped, sign a collab and get paid, scan a ticket at the door, watch your HQ grow"></video>
 <button type="button" class="film-p" id="filmPlay" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 <button type="button" class="film-s" id="filmSound" aria-pressed="false">Sound on</button><i class="film-b"><u id="filmBar"></u></i></div>
-<div class="film-ch" hidden role="group" aria-label="Jump to a chapter"><button type="button" data-t="7">1 Release</button><button type="button" data-t="18.9">2 Collab</button><button type="button" data-t="31.5">3 Events</button><button type="button" data-t="39.9">4 HQ</button><button type="button" data-t="48.3">Join</button></div>
+<div class="film-ch" role="group" aria-label="Jump to a chapter"><button type="button" data-t="7">1 Release</button><button type="button" data-t="22.5">2 Collab</button><button type="button" data-t="35.1">3 Events</button><button type="button" data-t="47.1">4 HQ</button><button type="button" data-t="55.5">Join</button></div>
+<div class="vsr" role="group" aria-label="The Industry compared with STĀGE"><div><b>The Industry</b><p>✕ Takes a cut of your tips<p>✕ Deals at the door<p>✕ Pays for hype</div><div><b>On STĀGE</b><p>✓ Fans tip you directly<p>✓ You scan fans in<p>✓ Real work counts</div></div>
 <div class="mq" aria-hidden="true"><div><img src="assets/screens/home.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/collab.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/contract.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/room.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/events.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/ticket.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/discover.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/studio.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/market.jpg" alt="" width="130" height="281" loading="lazy"><img src="assets/screens/fanclub.jpg" alt="" width="130" height="281" loading="lazy"></div></div>
 </section>
 </header>
@@ -3239,7 +3241,7 @@ const ui = () => v.parentElement.classList.toggle('on', !v.paused);
 ['play','pause'].forEach(e => v.addEventListener(e, ui));
 const chs = [...document.querySelectorAll('.film-ch button')];
 let nudged = false;
-v.addEventListener('timeupdate', () => { if(!nudged && v.currentTime >= 62){ nudged = true; const hf = document.querySelector('.hero-form'); if(hf) hf.classList.add('glow'); } bar.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; chs.forEach((c, i) => c.classList.toggle('on', v.currentTime >= +c.dataset.t && (!chs[i+1] || v.currentTime < +chs[i+1].dataset.t))); });
+v.addEventListener('timeupdate', () => { if(!nudged && v.currentTime >= 69){ nudged = true; const hf = document.querySelector('.hero-form'); if(hf) hf.classList.add('glow'); } bar.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; chs.forEach((c, i) => c.classList.toggle('on', v.currentTime >= +c.dataset.t && (!chs[i+1] || v.currentTime < +chs[i+1].dataset.t))); });
 chs.forEach(c => c.onclick = () => { const go = () => { v.currentTime = +c.dataset.t; }; if(v.readyState >= 1) go(); else { v.preload = 'auto'; v.addEventListener('loadedmetadata', go, {once:true}); v.load(); } held = false; v.play().catch(() => {}); if(window.track) track('film_progress', {ch: c.textContent.slice(2)}); });
 const tap = () => { if(v.paused){ held = false; v.play().catch(() => {}); } else { held = true; v.pause(); } };
 b.onclick = tap; v.onclick = tap;
