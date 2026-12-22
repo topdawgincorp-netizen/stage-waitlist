@@ -1113,6 +1113,9 @@ h2{text-wrap:balance}p{text-wrap:pretty}
 .finale .form-title{margin-bottom:14px}.more{border-top:1px solid var(--line);margin:4px 0 16px}.more summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
 @media(min-width:900px){.finale{grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}}
 @media(prefers-reduced-motion:reduce){.bp,.tour .rs{transition:none}.beam,.crowd g,.vin ellipse,.tryme,.hud-h i{animation:none!important}.trust-g path.g{stroke-dashoffset:0!important;animation:none!important}.pp-s svg{clip-path:none!important}.hud-s .b{stroke-dasharray:42 100;animation:none!important}}
+/* iOS zooms in on fields under 16px and leaves the page shifted */
+input,select,textarea{font-size:16px!important}
+@media(max-width:360px){.early{grid-template-columns:minmax(0,1fr)}.early>*{min-width:0}.unit{min-width:0;flex:1}}
 .vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto;max-width:520px;padding:0 14px;text-align:left;font-size:13px}.vsr div{border:1px solid #ff6b8a;border-radius:14px;padding:12px}.vsr div+div{border-color:#4de8c2}.vsr b{display:block;margin-bottom:6px;font-family:var(--display)}
 </style>
 <script>
