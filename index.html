@@ -669,7 +669,7 @@ html{scroll-behavior:auto}
 .hq-sp{display:flex;align-items:flex-end;gap:4px;height:46px;margin:2px 0 8px}.hq-sp i{flex:1;background:linear-gradient(180deg,var(--green),rgba(77,255,180,.2));border-radius:3px 3px 0 0;display:block}
   
   .sn-np{font-size:11px;color:var(--muted);margin:2px 0 -4px;text-align:center}.sn-np b{color:var(--green);letter-spacing:.12em;font:800 9.5px var(--display);margin-right:4px}
-  .sn-core{background:radial-gradient(circle,#0b0b16 0 11%,transparent 12%),repeating-radial-gradient(circle,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),url(assets/demo/c1.jpg) center/cover!important}
+  .sn-core{background:radial-gradient(circle,#0b0b16 0 11%,transparent 12%),repeating-radial-gradient(circle,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),url(assets/demo/c7.jpg) center/cover!important}
   .sn.on .sn-core{box-shadow:0 0 0 6px rgba(8,8,16,.9),0 0 46px rgba(77,255,180,.55),0 0 90px rgba(167,139,250,.45)}
   .trk{position:relative;display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 30%,#0c0c18),#0c0c18 70%);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);box-shadow:0 14px 40px -22px var(--g)}
   .trk-v{position:relative;width:88px;height:70px;flex:none}
@@ -798,7 +798,7 @@ header h1,header .sub,.reel,.hl{animation:none;background-size:100% 100%}
 .pl-card.new{animation:plIn .5s cubic-bezier(.2,1.2,.3,1)}
 @keyframes plIn{from{opacity:0;transform:translateY(-14px) scale(.96)}}
 .pl-row{display:flex;align-items:center;gap:9px}
-.pl-av{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--c1,#a78bfa),var(--c2,#4dffb4))}
+.pl-av{width:34px;height:34px;border-radius:50%;flex:none;background-image:linear-gradient(135deg,var(--c1,#a78bfa),var(--c2,#4dffb4))}
 .pl-name{font-weight:700;font-size:13px;line-height:1.2}.pl-meta{font-size:11px;color:var(--muted)}
 .pl-wave{display:flex;align-items:center;gap:2px;height:32px;margin:10px 0 6px;cursor:pointer}
 .pl-wave i{flex:1;border-radius:2px;background:rgba(167,139,250,.55);height:var(--h)}
@@ -1115,7 +1115,10 @@ h2{text-wrap:balance}p{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){.bp,.tour .rs{transition:none}.beam,.crowd g,.vin ellipse,.tryme,.hud-h i{animation:none!important}.trust-g path.g{stroke-dashoffset:0!important;animation:none!important}.pp-s svg{clip-path:none!important}.hud-s .b{stroke-dasharray:42 100;animation:none!important}}
 /* iOS zooms in on fields under 16px and leaves the page shifted */
 input,select,textarea{font-size:16px!important}
-@media(max-width:360px){.early{grid-template-columns:minmax(0,1fr)}.early>*{min-width:0}.unit{min-width:0;flex:1}}
+/* Safari widens a 1fr column to its widest child: these columns never exceed the screen */
+.wrap>header{grid-template-columns:minmax(0,1fr)!important}.wrap>header>*,.early>*{min-width:0;max-width:100%}
+@media(max-width:899px){.early{grid-template-columns:minmax(0,1fr)!important}.mq{width:100%;margin-left:0;margin-right:0}.hero-form{flex-wrap:wrap}}
+@media(max-width:360px){.unit{min-width:0;flex:1}}
 .vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto;max-width:520px;padding:0 14px;text-align:left;font-size:13px}.vsr div{border:1px solid #ff6b8a;border-radius:14px;padding:12px}.vsr div+div{border-color:#4de8c2}.vsr b{display:block;margin-bottom:6px;font-family:var(--display)}
 </style>
 <script>
@@ -2986,7 +2989,7 @@ scr.insertAdjacentHTML('beforeend', `<div class="pl-screen on" data-s="home"><di
 <div class="stories">${[["You","u10"],["Nia","u9"],["Kojo","u2"],["Luna","u7"],["Mira","u3"],["Night Shift","u4"]].map(x=>`<div><i style="--img:url(assets/demo/${x[1]}.jpg)"></i><span>${x[0]}</span></div>`).join('')}</div>
 <button type="button" class="pl-cta" id="plPost">✍️ Post a snippet</button>
 <div id="plFeed" style="margin-top:12px">
-<div class="sn" id="plSn"><div class="sn-top"><div class="pl-av" style="--img:url(assets/demo/u9.jpg)"></div><div><div class="pl-name">Marcus Cole <span style="color:var(--green)">✓</span></div><div class="pl-meta">new single · demo</div></div><span class="sn-live">● 41 LISTENING</span></div>
+<div class="sn" id="plSn"><div class="sn-top"><div class="pl-av" style="--img:url(assets/demo/u6.jpg)"></div><div><div class="pl-name">Marcus Cole <span style="color:var(--green)">✓</span></div><div class="pl-meta">new single · demo</div></div><span class="sn-live">● 41 LISTENING</span></div>
 <div class="sn-np"><b>NOW PLAYING</b> Neon Dreams · Marcus Cole</div>
 <div class="sn-disc" id="plDisc"></div>
 <div class="sn-ly" id="plLy"><b>Lights down</b> <b>the city hums</b> <b>this one's mine</b></div>
