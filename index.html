@@ -1120,8 +1120,7 @@ input,select,textarea{font-size:16px!important}
 @media(max-width:899px){.early{grid-template-columns:minmax(0,1fr)!important}.mq{width:100%;margin-left:0;margin-right:0}.hero-form{flex-wrap:wrap}}
 @media(max-width:360px){.unit{min-width:0;flex:1}}
 .vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto;max-width:520px;padding:0 14px;text-align:left;font-size:13px}.vsr div{border:1px solid #ff6b8a;border-radius:14px;padding:12px}.vsr div+div{border-color:#4de8c2}.vsr b{display:block;margin-bottom:6px;font-family:var(--display)}
-.bs .beam{opacity:1;transform-box:view-box;animation:none}.bs .beam:nth-of-type(odd){animation:glow 3s ease-in-out infinite alternate}.bs .beam:nth-of-type(even){animation:glow 3s -1.5s ease-in-out infinite alternate}@keyframes glow{from{opacity:.55}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.bs .beam{animation:none!important}}
+.bs .beam{opacity:1}
 </style>
 <script>
 (function(){
@@ -1790,6 +1789,7 @@ requestAnimationFrame(function(){ requestAnimationFrame(top); });
 <a href="#join" class="to-form">Claim my spot</a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/stage/live.js"></script>
 <script>
 /* =========================================================
 CONFIG — edit these, then you're done
@@ -2832,7 +2832,7 @@ function sync(){
 const want = vis && !userPaused && !document.hidden;
 if(want && !playing){ playing = true; t0 = 0; raf = requestAnimationFrame(loop); }
 if(!want && playing){ playing = false; cancelAnimationFrame(raf); }
-pp.textContent = userPaused ? '▶' : '❚❚'; pp.setAttribute('aria-label', userPaused ? 'Play tour' : 'Pause tour');
+ph.classList.toggle('paused', !want); pp.textContent = userPaused ? '▶' : '❚❚'; pp.setAttribute('aria-label', userPaused ? 'Play tour' : 'Pause tour');
 }
 pp.onclick = ()=>{ userPaused = !userPaused; sync(); };
 $('reelPrev').onclick = ()=>go(i - 1);
